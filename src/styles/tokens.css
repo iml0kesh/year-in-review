@@ -1,0 +1,83 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --yir-toc-space: 15rem;
+  --yir-max: 1200px;
+  --yir-lede: 18px;
+  --yir-body: 15px;
+  --yir-small: 13px;
+  --yir-caption: 12px;
+  --yir-tick: 11px;
+
+  --yir-radius-xs: 2px;
+  --yir-radius-sm: 4px;
+  --yir-radius-md: 8px;
+  --yir-radius-lg: 12px;
+  --yir-radius-pill: 999px;
+
+  --mk-accent: #ff5e1f;
+  --mk-accent-hover: #ffa04d;
+  --mk-green: #22c55e;
+  --mk-blue: #60a5fa;
+  --mk-red: #ef4444;
+  --mk-amber: #eab308;
+  --mk-purple: #8b5cf6;
+  --mk-teal: #14b8a6;
+
+  --gta-sunset: linear-gradient(
+    172deg,
+    #1d3fcf 0%,
+    #3f45c6 22%,
+    #6a4bbd 42%,
+    #9a52b4 60%,
+    #c95aa9 78%,
+    #ec60a3 100%
+  );
+}
+
+html[data-mode='dark'] {
+  color-scheme: dark;
+  --mk-bg: #111111;
+  --mk-card: #1c1c1c;
+  --mk-card-elevated: rgba(255, 255, 255, 0.05);
+  --mk-surface: #181818;
+  --mk-thumb: #2b2b2b;
+  --mk-line: #333333;
+  --www-border: #262626;
+  --yir-rule: rgba(255, 255, 255, 0.12);
+  --yir-rule-dashed: rgba(255, 255, 255, 0.16);
+  --mk-fg: #ededed;
+  --mk-fg-strong: #ffffff;
+  --www-text-2: #a6a6a6;
+  --www-text-3: #a3a3a3;
+  --mk-accent-text: #ff5e1f;
+  --mk-accent-fill: #ff5e1f;
+  --mk-soft: 0 24px 32px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --yir-paper: #111111;
+  --yir-menu-bg: #161616;
+  --yir-ink: 255 255 255;
+}
+
+html[data-mode='light'] {
+  color-scheme: light;
+  --mk-bg: #ffffff;
+  --mk-card: #ffffff;
+  --mk-card-elevated: #fafafa;
+  --mk-surface: #f4f4f5;
+  --mk-thumb: #ffffff;
+  --mk-line: #e5e5e5;
+  --www-border: #e5e5e5;
+  --yir-rule: rgba(0, 0, 0, 0.1);
+  --yir-rule-dashed: rgba(0, 0, 0, 0.14);
+  --mk-fg: #1f2937;
+  --mk-fg-strong: #111111;
+  --www-text-2: #52525b;
+  --www-text-3: #71717a;
+  --mk-accent-text: #d63c01;
+  --mk-accent-fill: #d63c01;
+  --mk-soft: 0 16px 32px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --yir-paper: #ffffff;
+  --yir-menu-bg: #fafafa;
+  --yir-ink: 0 0 0;
+}
