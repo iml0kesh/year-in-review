@@ -25,13 +25,14 @@ export interface AIReadinessMetric {
   series: number[];
 }
 
-export interface ServiceScopeItem {
+export interface VitScopeItem {
   id: string;
   name: string;
   domain: string;
   sharePct: number;
-  eventsPerDay: string;
-  mttrMin: number;
+  vitsClosed: string;
+  slaPct: string;
+  medianAgeDays: number;
   changePct: string;
 }
 
@@ -40,8 +41,8 @@ export type IncidentCause =
   | 'Non-Prod Promotion'
   | 'Carrier / Upstream'
   | 'IAM / Policy Drift'
-  | 'DDoS / Traffic Surge'
-  | 'SIEM / Tooling';
+  | 'Patch Window'
+  | 'Tooling';
 
 export interface IncidentRecord {
   id: string;
@@ -74,56 +75,55 @@ export interface MitigatedVulnRow {
 
 /**
  * ============================================================================
- * WIPRO × nbn AUSTRALIA SECOPS — 2026 YEAR IN REVIEW DATA
- * Replace dummy numbers in this single file with your Jira / ServiceNow / SIEM exports.
+ * SECOPS & VULNERABILITY MANAGEMENT — 2026 YEAR IN REVIEW DATA
+ * Replace dummy numbers in this single file with your Jira / ServiceNow / VIT exports.
  * ============================================================================
  */
 export const companyStats = {
   company: {
     brandName: 'Wipro',
     productLabel: 'nbn SecOps',
-    eyebrow: 'WIPRO × nbn AUSTRALIA · SECOPS TELEMETRY',
     year: 2026,
     heroTitle: 'Year in Review',
     heroSubtitle:
-      'How Wipro’s nbn SecOps squads delivered change safely, closed record story points, and defended national broadband infrastructure in 2026.',
+      'How our SecOps and Vulnerability Management teams closed story points, executed Prod and Non-Prod changes, and remediated VITs in 2026.',
     heroHighlights: [
       { label: 'Story Points Closed', value: '11,480 pts' },
       { label: 'Prod + Non-Prod Changes', value: '3,842' },
       { label: 'Change Success Rate', value: '98.6%' },
-      { label: 'SecOps SLA Compliance', value: '99.98%' },
+      { label: 'VITs Remediated', value: '18,420' },
     ],
-    copyright: '© 2026 Wipro · nbn Australia SecOps Delivery Team',
+    copyright: '© 2026 Wipro · nbn SecOps & Vulnerability Management',
   },
 
   overview: {
-    title: 'nbn SecOps 2026, in five chapters',
+    title: 'Our 2026, in five chapters',
     lede:
-      'Across 26 sprints and 3,842 production and non-production changes, security operations is measured in both delivery velocity and zero-impact execution. Here is what changed across our squads in 2026.',
+      'Across 26 sprints, 3,842 ServiceNow changes, and 18,420 closed Vulnerable Items (VITs), here is how our delivery and vulnerability teams performed in 2026.',
     chapters: [
       {
         num: '01',
         id: 'delivery',
-        title: 'Delivery & Changes',
-        subtitle: 'Story points & change success',
+        title: 'Story Points',
+        subtitle: 'Sprints, epics & deliveries',
         description:
-          '11,480 story points closed, 1,412 Prod & 2,430 Non-Prod changes executed at a 98.6% success rate.',
+          '11,480 story points closed across 26 two-week sprints, major epics, and platform hardening milestones.',
       },
       {
         num: '02',
         id: 'ai-automation',
-        title: 'SOAR & AI',
-        subtitle: 'Automated triage & playbooks',
+        title: 'Changes',
+        subtitle: 'Prod & Non-Prod CRQs',
         description:
-          'How SOAR playbooks and AI copilot workflows accelerated alert triage, pre-CAB checks, and patching.',
+          '1,412 Prod (97.9% success) and 2,430 Non-Prod (99.2% success) changes delivered cleanly through CAB.',
       },
       {
         num: '03',
         id: 'architecture',
-        title: 'Coverage',
-        subtitle: 'Protected nbn platforms',
+        title: 'VITs & Vulns',
+        subtitle: 'Vulnerability team impact',
         description:
-          'Workload distribution across IAM, Cloud SecOps, Edge WAF, SIEM, and core telco environments.',
+          '18,420 VITs remediated across Critical, High, and Medium tiers with 97.4% SLA compliance.',
       },
       {
         num: '04',
@@ -131,101 +131,97 @@ export const companyStats = {
         title: 'Incidents',
         subtitle: 'Change impact & MTTR',
         description:
-          'Every P1/P2/P3 incident traced across Prod and Non-Prod environments, with 0 P1 SLA breaches.',
+          '18 total incidents across Prod and Non-Prod environments, 0 P1 SLA breaches, and 21m median MTTR.',
       },
       {
         num: '05',
         id: 'security',
-        title: 'Defenses',
-        subtitle: 'Vulnerabilities & posture',
+        title: 'Patching & CVEs',
+        subtitle: 'Remediation & posture',
         description:
-          'Zero-trust MFA/PAM rollout, annual CVE remediation volume, and blocked edge exploits.',
+          'Year-over-year vulnerability volume, daily patch heatmap, and top mitigated CVE families.',
       },
     ],
   },
 
   chapter01: {
-    title: 'Delivery & Changes',
+    title: 'Story Points & Delivery',
     lede:
-      'In 2026, Wipro’s nbn SecOps squads closed 11,480 story points across 26 sprints and completed 3,842 ServiceNow changes — 1,412 in Production (97.9% success) and 2,430 in Non-Production (99.2% success).',
-    milestonesTitle: 'Key SecOps deliveries',
+      'In 2026, our SecOps and Vulnerability Management squads closed 11,480 story points across 26 sprints (+24% YoY) while maintaining 98.6% overall change success.',
+    milestonesTitle: 'Key deliveries & milestones',
     milestonesDescription:
-      'Major security engineering milestones delivered across Prod and Non-Prod environments from January to November — filterable by squad or ticket.',
+      'Major Jira epics and operational initiatives completed across Prod and Non-Prod environments from January to November.',
     milestones: [
       { id: 'm1', month: 'Jan', code: 'SEC-104', title: 'SIEM Log Pipeline v3', storyPoints: 89, team: 'SOC Eng', env: 'Prod', impact: '-38% ingest lag' },
       { id: 'm2', month: 'Jan', code: 'SEC-118', title: 'PAM Break-Glass Vault', storyPoints: 144, team: 'IAM & PAM', env: 'Prod', impact: '100% JIT rotation' },
-      { id: 'm3', month: 'Jan', code: 'SEC-132', title: 'Non-Prod WAF Staging Sync', storyPoints: 55, team: 'Edge Sec', env: 'Non-Prod', impact: 'Zero prod drift' },
+      { id: 'm3', month: 'Jan', code: 'VUL-132', title: 'Qualys → ServiceNow VIT Sync', storyPoints: 55, team: 'Vuln Mgmt', env: 'Prod', impact: 'Auto-routing live' },
       { id: 'm4', month: 'Feb', code: 'SEC-201', title: 'CrowdStrike EDR Policy v4', storyPoints: 112, team: 'Endpoint Sec', env: 'Prod', impact: '18k hosts covered' },
-      { id: 'm5', month: 'Feb', code: 'SEC-219', title: 'Pre-CAB Automated Validator', storyPoints: 76, team: 'ChangeOps', env: 'Non-Prod', impact: '-45% CAB lead time' },
-      { id: 'm6', month: 'Feb', code: 'SEC-240', title: 'SOAR Phishing Triage Bot', storyPoints: 68, team: 'Automation', env: 'Prod', impact: '4m median triage' },
+      { id: 'm5', month: 'Feb', code: 'CHG-219', title: 'Pre-CAB Change Validator', storyPoints: 76, team: 'ChangeOps', env: 'Non-Prod', impact: '-45% CAB wait' },
+      { id: 'm6', month: 'Feb', code: 'VUL-240', title: 'Critical VIT 14-Day SLA Rule', storyPoints: 68, team: 'Vuln Mgmt', env: 'Both', impact: '97.4% SLA hit' },
       { id: 'm7', month: 'Mar', code: 'SEC-310', title: 'AWS Sydney Guardrails Cutover', storyPoints: 210, team: 'Cloud SecOps', env: 'Prod', impact: '100% SCP coverage' },
-      { id: 'm8', month: 'Mar', code: 'SEC-328', title: 'DDoS BGP FlowSpec Tuning', storyPoints: 52, team: 'NetSec', env: 'Prod', impact: '<15s mitigation' },
-      { id: 'm9', month: 'Apr', code: 'SEC-402', title: 'Zero-Trust Admin Gateway', storyPoints: 128, team: 'IAM & PAM', env: 'Prod', impact: 'FIDO2 enforced' },
-      { id: 'm10', month: 'Apr', code: 'SEC-419', title: 'Essential Eight Audit Pack', storyPoints: 64, team: 'GRC & SecOps', env: 'Both', impact: 'Maturity Level 3' },
-      { id: 'm11', month: 'May', code: 'SEC-508', title: 'CNAPP Container Scanner', storyPoints: 165, team: 'AppSec', env: 'Non-Prod', impact: 'Pre-merge gating' },
+      { id: 'm8', month: 'Mar', code: 'NET-328', title: 'DDoS BGP FlowSpec Tuning', storyPoints: 52, team: 'NetSec', env: 'Prod', impact: '<15s mitigation' },
+      { id: 'm9', month: 'Apr', code: 'IAM-402', title: 'Zero-Trust Admin Gateway', storyPoints: 128, team: 'IAM & PAM', env: 'Prod', impact: 'FIDO2 enforced' },
+      { id: 'm10', month: 'Apr', code: 'GRC-419', title: 'Essential Eight Patch Audit', storyPoints: 64, team: 'Vuln Mgmt', env: 'Both', impact: 'Maturity Level 3' },
+      { id: 'm11', month: 'May', code: 'VUL-508', title: 'Container Image VIT Gate', storyPoints: 165, team: 'AppSec & Vuln', env: 'Non-Prod', impact: 'Pre-prod blocking' },
       { id: 'm12', month: 'May', code: 'SEC-522', title: 'DNS RPZ Threat Feed Sync', storyPoints: 84, team: 'Threat Intel', env: 'Prod', impact: '2.1M IoCs live' },
-      { id: 'm13', month: 'Jun', code: 'SEC-601', title: 'TLS 1.3 Legacy Deprecation', storyPoints: 118, team: 'NetSec', env: 'Prod', impact: '100% external APIs' },
-      { id: 'm14', month: 'Jun', code: 'SEC-624', title: 'Splunk Indexer Tier Split', storyPoints: 92, team: 'SOC Eng', env: 'Prod', impact: '2.4x query speed' },
-      { id: 'm15', month: 'Jul', code: 'SEC-704', title: 'Q3 Core Firewall Consolidation', storyPoints: 340, team: 'NetSec', env: 'Prod', impact: '0 outage cutover' },
-      { id: 'm16', month: 'Jul', code: 'SEC-739', title: 'Non-Prod Chaos Sec Drills', storyPoints: 63, team: 'Cloud SecOps', env: 'Non-Prod', impact: '14 playbooks verified' },
-      { id: 'm17', month: 'Aug', code: 'SEC-805', title: '24/7 Shift Handover Portal', storyPoints: 135, team: 'SOC Tier 2', env: 'Both', impact: '-52% handover gaps' },
-      { id: 'm18', month: 'Aug', code: 'SEC-842', title: 'AI Alert Summarizer v2', storyPoints: 108, team: 'Automation', env: 'Prod', impact: '64% auto-enriched' },
-      { id: 'm19', month: 'Sep', code: 'SEC-911', title: 'API Schema WAF Enforcement', storyPoints: 130, team: 'Edge Sec', env: 'Prod', impact: '99.4% clean traffic' },
-      { id: 'm20', month: 'Sep', code: 'SEC-945', title: 'Secrets Vault Auto-Lease', storyPoints: 74, team: 'AppSec', env: 'Both', impact: '0 static keys' },
-      { id: 'm21', month: 'Oct', code: 'SEC-1012', title: 'K8s Admission Policy v3', storyPoints: 96, team: 'Cloud SecOps', env: 'Non-Prod', impact: 'Signed images only' },
-      { id: 'm22', month: 'Oct', code: 'SEC-1044', title: 'DR Failover Security Audit', storyPoints: 156, team: 'GRC & SecOps', env: 'Prod', impact: 'RTO < 30m pass' },
-      { id: 'm23', month: 'Nov', code: 'SEC-1120', title: 'Peak Season WAF Lock & Shield', storyPoints: 240, team: 'All Squads', env: 'Prod', impact: '99.6% change success' },
-      { id: 'm24', month: 'Nov', code: 'SEC-1168', title: 'CVE Auto-Patch Pipeline', storyPoints: 112, team: 'Vuln Mgmt', env: 'Both', impact: '-41% SLA breach' },
+      { id: 'm13', month: 'Jun', code: 'NET-601', title: 'TLS 1.3 Legacy Deprecation', storyPoints: 118, team: 'NetSec', env: 'Prod', impact: '100% external APIs' },
+      { id: 'm14', month: 'Jun', code: 'VUL-624', title: 'Windows Server Patch Ring v2', storyPoints: 92, team: 'Vuln Mgmt', env: 'Both', impact: '4,200 VITs closed' },
+      { id: 'm15', month: 'Jul', code: 'NET-704', title: 'Q3 Core Firewall Consolidation', storyPoints: 340, team: 'NetSec', env: 'Prod', impact: '0 outage cutover' },
+      { id: 'm16', month: 'Jul', code: 'CLD-739', title: 'Non-Prod Patch Verification', storyPoints: 63, team: 'Cloud SecOps', env: 'Non-Prod', impact: '99.2% pass rate' },
+      { id: 'm17', month: 'Aug', code: 'SOC-805', title: '24/7 Shift Handover Portal', storyPoints: 135, team: 'SecOps', env: 'Both', impact: '-52% handover lag' },
+      { id: 'm18', month: 'Aug', code: 'VUL-842', title: 'Overdue VIT Backlog Burn', storyPoints: 108, team: 'Vuln Mgmt', env: 'Prod', impact: '-62% aging VITs' },
+      { id: 'm19', month: 'Sep', code: 'EDG-911', title: 'API Schema WAF Enforcement', storyPoints: 130, team: 'Edge Sec', env: 'Prod', impact: '99.4% clean traffic' },
+      { id: 'm20', month: 'Sep', code: 'APP-945', title: 'Secrets Vault Auto-Lease', storyPoints: 74, team: 'AppSec', env: 'Both', impact: '0 static keys' },
+      { id: 'm21', month: 'Oct', code: 'VUL-1012', title: 'K8s Base Image CVE Sweep', storyPoints: 96, team: 'Vuln Mgmt', env: 'Non-Prod', impact: '2,840 VITs closed' },
+      { id: 'm22', month: 'Oct', code: 'GRC-1044', title: 'DR Failover Security Audit', storyPoints: 156, team: 'SecOps', env: 'Prod', impact: 'RTO < 30m pass' },
+      { id: 'm23', month: 'Nov', code: 'CHG-1120', title: 'Peak Season Freeze Hardening', storyPoints: 240, team: 'All Squads', env: 'Prod', impact: '99.6% change success' },
+      { id: 'm24', month: 'Nov', code: 'VUL-1168', title: 'Q4 Critical VIT Zero-Backlog', storyPoints: 112, team: 'Vuln Mgmt', env: 'Prod', impact: '0 overdue P1 VITs' },
     ] as MilestoneTile[],
 
-    leaderboardTitle: 'Change & delivery performance leaders',
+    leaderboardTitle: 'Story points & sprint leaders',
     leaderboardTabs: {
-      Changes: {
-        description:
-          'Top 10 high-complexity Production and Non-Production ServiceNow change tracks executed by Wipro nbn SecOps with zero rollback incidents.',
-        items: [
-          { rank: '01', date: 'Prod · Jul', title: 'CHG-2026-0704 Core Firewall Rule Consolidation', subtitle: '418 rule objects · NetSec · 0 dropped packets', delta: '100% pass' },
-          { rank: '02', date: 'Prod · Mar', title: 'CHG-2026-0310 AWS Sydney Guardrails Rollout', subtitle: '64 accounts · Cloud SecOps · Zero drift', delta: '100% pass' },
-          { rank: '03', date: 'Non-Prod', title: 'CHG-2026-0508 CNAPP Pre-Prod Gate Enforcement', subtitle: '2,430 Non-Prod builds validated across CI', delta: '99.2% pass' },
-          { rank: '04', date: 'Prod · Nov', title: 'CHG-2026-1120 Peak Retail Event WAF Lockdown', subtitle: 'Edge Sec · 142 policies promoted from staging', delta: '99.6% pass' },
-          { rank: '05', date: 'Prod · Jan', title: 'CHG-2026-0118 Privileged Access JIT Vault Cutover', subtitle: 'IAM & PAM · 1,180 admin accounts onboarded', delta: '99.1% pass' },
-          { rank: '06', date: 'Prod · Jun', title: 'CHG-2026-0601 External API TLS 1.3 Enforcement', subtitle: 'NetSec · 86 edge endpoints upgraded', delta: '98.8% pass' },
-          { rank: '07', date: 'Non-Prod', title: 'CHG-2026-0219 Automated Pre-CAB Change Linter', subtitle: 'ChangeOps · 1,890 CRQs pre-validated', delta: '99.5% pass' },
-          { rank: '08', date: 'Prod · Feb', title: 'CHG-2026-0201 CrowdStrike Sensor Ring Promotion', subtitle: 'Endpoint Sec · Non-Prod → Prod canary rings', delta: '98.9% pass' },
-          { rank: '09', date: 'Prod · Sep', title: 'CHG-2026-0911 Edge API Schema Validation Rules', subtitle: 'Edge Sec · Zero false-positive rollbacks', delta: '99.4% pass' },
-          { rank: '10', date: 'Prod · Oct', title: 'CHG-2026-1044 Multi-Region DR Security Failover', subtitle: 'GRC & Cloud SecOps · Full Melbourne/Sydney test', delta: '100% pass' },
-        ] as RankedHighlight[],
-      },
       Sprints: {
         description:
-          'Top 10 two-week SecOps sprints ranked by story points closed above our 2025 baseline (365 pts/sprint).',
+          'Top 10 two-week sprints ranked by story points closed above our 2025 baseline (365 pts/sprint).',
         items: [
-          { rank: '01', date: 'Sprint 22', title: 'Peak Season WAF Hardening & Freeze Prep', subtitle: 'Nov 2–15 · 562 pts closed · 99.4% change success', delta: '+54.0%' },
+          { rank: '01', date: 'Sprint 22', title: 'Peak Season Freeze & Critical VIT Closure', subtitle: 'Nov 2–15 · 562 pts closed · 99.4% change success', delta: '+54.0%' },
           { rank: '02', date: 'Sprint 14', title: 'Q3 Core Firewall Consolidation Cutover', subtitle: 'Jul 13–26 · 538 pts closed · 0 P1 incidents', delta: '+47.4%' },
           { rank: '03', date: 'Sprint 06', title: 'AWS Sydney Guardrails Production Push', subtitle: 'Mar 23–Apr 5 · 516 pts closed · 148 CRQs', delta: '+41.4%' },
-          { rank: '04', date: 'Sprint 20', title: 'DR Failover & K8s Admission Sprint', subtitle: 'Oct 5–18 · 498 pts closed · 98.9% change success', delta: '+36.4%' },
-          { rank: '05', date: 'Sprint 16', title: 'AI Triage & Shift Handover Automation', subtitle: 'Aug 10–23 · 486 pts closed · -52% handover lag', delta: '+33.2%' },
-          { rank: '06', date: 'Sprint 10', title: 'CNAPP & Threat Feed Integration', subtitle: 'May 18–31 · 474 pts closed · 162 CRQs', delta: '+29.9%' },
+          { rank: '04', date: 'Sprint 20', title: 'K8s VIT Sweep & DR Failover Sprint', subtitle: 'Oct 5–18 · 498 pts closed · 2,840 VITs closed', delta: '+36.4%' },
+          { rank: '05', date: 'Sprint 16', title: 'Overdue VIT Burn & Shift Handover', subtitle: 'Aug 10–23 · 486 pts closed · -62% aging VITs', delta: '+33.2%' },
+          { rank: '06', date: 'Sprint 10', title: 'Container VIT Gate & Threat Feed Sync', subtitle: 'May 18–31 · 474 pts closed · 162 CRQs', delta: '+29.9%' },
           { rank: '07', date: 'Sprint 18', title: 'API WAF & Vault Auto-Lease Sprint', subtitle: 'Sep 7–20 · 462 pts closed · 99.1% change success', delta: '+26.6%' },
           { rank: '08', date: 'Sprint 08', title: 'Essential Eight & Zero-Trust Sprint', subtitle: 'Apr 20–May 3 · 451 pts closed · 134 CRQs', delta: '+23.6%' },
-          { rank: '09', date: 'Sprint 03', title: 'EDR Ring Rollout & SOAR Phishing Bot', subtitle: 'Feb 9–22 · 438 pts closed · 98.7% change success', delta: '+20.0%' },
-          { rank: '10', date: 'Sprint 01', title: 'SIEM Pipeline & PAM Vault Kickoff', subtitle: 'Jan 12–25 · 424 pts closed · 119 CRQs', delta: '+16.2%' },
+          { rank: '09', date: 'Sprint 03', title: 'EDR Ring Rollout & Critical VIT SLA', subtitle: 'Feb 9–22 · 438 pts closed · 98.7% change success', delta: '+20.0%' },
+          { rank: '10', date: 'Sprint 01', title: 'SIEM Pipeline & Qualys VIT Sync Kickoff', subtitle: 'Jan 12–25 · 424 pts closed · 119 CRQs', delta: '+16.2%' },
         ] as RankedHighlight[],
       },
       Epics: {
         description:
-          'Top 10 SecOps epics ranked by total story points closed across Wipro’s nbn Australia delivery squads.',
+          'Top 10 Jira epics ranked by total story points closed across SecOps and Vulnerability Management.',
         items: [
           { rank: '01', date: 'Jul–Sep', title: 'Core Perimeter & Firewall Consolidation', subtitle: 'NetSec · 340 story points · 112 CRQs', delta: '+340 pts' },
-          { rank: '02', date: 'Oct–Nov', title: 'Peak Season WAF & Edge Shielding', subtitle: 'All SecOps Squads · 240 story points', delta: '+240 pts' },
+          { rank: '02', date: 'Oct–Nov', title: 'Peak Season Freeze & Patch Hardening', subtitle: 'All Squads · 240 story points', delta: '+240 pts' },
           { rank: '03', date: 'Feb–Mar', title: 'AWS Sydney Cloud Guardrails (SCP)', subtitle: 'Cloud SecOps · 210 story points', delta: '+210 pts' },
-          { rank: '04', date: 'Apr–May', title: 'CNAPP Pre-Prod Container Gating', subtitle: 'AppSec · 165 story points', delta: '+165 pts' },
-          { rank: '05', date: 'Sep–Oct', title: 'Multi-Region DR Security Compliance', subtitle: 'GRC & SecOps · 156 story points', delta: '+156 pts' },
+          { rank: '04', date: 'Apr–May', title: 'Container & OS VIT Pre-Prod Gating', subtitle: 'Vuln Mgmt · 165 story points', delta: '+165 pts' },
+          { rank: '05', date: 'Sep–Oct', title: 'Multi-Region DR Security Compliance', subtitle: 'SecOps · 156 story points', delta: '+156 pts' },
           { rank: '06', date: 'Jan', title: 'Privileged Access Management (PAM) Vault', subtitle: 'IAM & PAM · 144 story points', delta: '+144 pts' },
-          { rank: '07', date: 'Aug', title: '24/7 Follow-the-Sun Handover Portal', subtitle: 'SOC Tier 2 · 135 story points', delta: '+135 pts' },
+          { rank: '07', date: 'Aug', title: '24/7 Follow-the-Sun Handover Portal', subtitle: 'SOC & Ops · 135 story points', delta: '+135 pts' },
           { rank: '08', date: 'Aug–Sep', title: 'Edge API Schema WAF Enforcement', subtitle: 'Edge Sec · 130 story points', delta: '+130 pts' },
           { rank: '09', date: 'Mar–Apr', title: 'Zero-Trust Admin FIDO2 Gateway', subtitle: 'IAM & PAM · 128 story points', delta: '+128 pts' },
           { rank: '10', date: 'May–Jun', title: 'External TLS 1.3 Legacy Decommission', subtitle: 'NetSec · 118 story points', delta: '+118 pts' },
+        ] as RankedHighlight[],
+      },
+      Squads: {
+        description:
+          'Story points closed per engineering squad across the 26 sprints of 2026.',
+        items: [
+          { rank: '01', date: '26 Sprints', title: 'Vulnerability Management (VITs & Patching)', subtitle: '18,420 VITs closed · 97.4% SLA', delta: '2,840 pts' },
+          { rank: '02', date: '26 Sprints', title: 'Network & Perimeter Security (NetSec)', subtitle: '612 Prod & Non-Prod CRQs', delta: '2,310 pts' },
+          { rank: '03', date: '26 Sprints', title: 'Cloud SecOps (AWS & Landing Zones)', subtitle: '64 cloud accounts hardened', delta: '1,980 pts' },
+          { rank: '04', date: '26 Sprints', title: 'IAM & Privileged Access (PAM)', subtitle: '1,180 privileged accounts onboarded', delta: '1,640 pts' },
+          { rank: '05', date: '26 Sprints', title: 'SOC Engineering & SIEM Operations', subtitle: '42 TB/day telemetry pipeline', delta: '1,420 pts' },
+          { rank: '06', date: '26 Sprints', title: 'Edge WAF & AppSec Hardening', subtitle: 'API schema & pre-prod scanning', delta: '1,290 pts' },
         ] as RankedHighlight[],
       },
     },
@@ -233,23 +229,23 @@ export const companyStats = {
     deepDives: {
       changesFlow: {
         title: 'Prod vs. Non-Prod Change Execution',
-        subtitle: 'Monthly Change Volume & Success Rate across SecOps Squads',
+        subtitle: 'Monthly Change Volume & Success Rate across Squads',
         description:
-          'Every production change followed a strict Non-Prod validation gate first. Out of 3,842 total changes in 2026, 2,430 were validated in Non-Prod (99.2% success) before 1,412 Production promotions (97.9% success).',
-        teams: ['All SecOps', 'NetSec', 'Cloud SecOps', 'IAM & PAM', 'SOC Eng', 'Edge Sec', 'AppSec'],
-        stages: ['Q1 BASELINE', 'Q2 AUTOMATION', 'Q3 CONSOLIDATION', 'Q4 PEAK FREEZE'],
+          'Every production change followed a Non-Prod validation gate first. Out of 3,842 total ServiceNow changes in 2026, 2,430 ran in Non-Prod (99.2% success) before 1,412 Production promotions (97.9% success).',
+        teams: ['All Teams', 'Vuln Mgmt', 'NetSec', 'Cloud SecOps', 'IAM & PAM', 'SOC Eng', 'Edge Sec'],
+        stages: ['Q1 BASELINE', 'Q2 PATCH RINGS', 'Q3 CONSOLIDATION', 'Q4 PEAK FREEZE'],
         prodTrace: [92, 108, 124, 118, 132, 146, 158, 134, 126, 138, 144, 112],
         nonProdTrace: [164, 188, 210, 196, 224, 248, 260, 232, 218, 228, 240, 186],
       },
       followTheSun: {
-        title: '24/7 Follow-the-Sun SecOps Coverage',
-        subtitle: 'Continuous shift handover across Melbourne/Sydney (AEST) and Bengaluru (IST)',
+        title: '24/7 Follow-the-Sun Operations',
+        subtitle: 'Shift handover across Melbourne/Sydney (AEST) and Bengaluru (IST)',
         description:
-          'Wipro’s Melbourne/Sydney onshore leads and Bengaluru offshore SecOps pods maintained uninterrupted 24/7 monitoring, change execution during AEST maintenance windows, and zero-gap shift handovers.',
+          'Onshore leads in Melbourne/Sydney and offshore pods in Bengaluru maintained uninterrupted 24/7 coverage across AEST maintenance windows, patch rollouts, and VIT escalations.',
         hubs: [
           { name: 'Melbourne & Sydney (AEST)', window: '22:00–08:00 UTC', changes: '1,620 CRQs', points: '4,890 pts' },
-          { name: 'Bengaluru SecOps Pod (IST)', window: '03:30–14:30 UTC', changes: '1,840 CRQs', points: '5,210 pts' },
-          { name: 'Off-Peak / Weekend Maintenance', window: '14:00–22:00 UTC', changes: '382 CRQs', points: '1,380 pts' },
+          { name: 'Bengaluru Operations Pod (IST)', window: '03:30–14:30 UTC', changes: '1,840 CRQs', points: '5,210 pts' },
+          { name: 'Off-Peak Maintenance Windows', window: '14:00–22:00 UTC', changes: '382 CRQs', points: '1,380 pts' },
         ],
         utcMonths: ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'],
         utcLoad: [68, 82, 91, 88, 79, 84, 72, 64, 48, 42, 54, 66],
@@ -258,9 +254,9 @@ export const companyStats = {
         title: 'Change Success Rate by Environment & Risk Tier',
         subtitle: '3,842 ServiceNow CRQs segmented by environment and change class',
         description:
-          'Standard pre-approved changes and Non-Prod promotions exceeded 99% first-time success, while high-risk Emergency and Normal Prod changes maintained 96.4%–97.8% success with rapid automated rollback.',
+          'Standard pre-approved changes and Non-Prod promotions exceeded 99% first-time success, while Normal and Emergency Prod changes achieved 96.4%–97.8% success.',
         tiers: [
-          { label: 'Automated Pre-CAB / Standard', count: '1,180 CRQs', successPct: 99.6 },
+          { label: 'Standard / Pre-Approved Changes', count: '1,180 CRQs', successPct: 99.6 },
           { label: 'Non-Prod (Dev / Staging / SVT)', count: '2,430 CRQs', successPct: 99.2 },
           { label: 'Normal Production Changes', count: '1,284 CRQs', successPct: 97.8 },
           { label: 'Overall Combined Success Rate', count: '3,842 CRQs', successPct: 98.6 },
@@ -271,83 +267,82 @@ export const companyStats = {
   },
 
   chapter02: {
-    title: 'SOAR & AI',
+    title: 'Changes (Prod & Non-Prod)',
     lede:
-      'Automated SOAR playbooks, pre-CAB validation bots, and AI triage assistants took over repetitive alert enrichment so SecOps engineers could focus on high-severity threats.',
+      'ServiceNow change execution across Development, Staging, SVT, and Production — 3,842 total changes completed at a 98.6% overall success rate.',
     flow: {
-      title: 'Playbooks and analysts',
-      subtitle: '64% of tier-1 alerts & pre-CAB checks automated',
+      title: 'Non-Prod validation to Prod release',
+      subtitle: '98.6% combined change success rate',
       description:
-        'Across 48,600 SIEM alerts and 3,842 change requests, SOAR playbooks and AI triage handled 64% of initial enrichment and non-prod verification, cutting median alert triage time by 48%.',
-      automatedCount: 31104,
-      analystCount: 17496,
-      automatedGrowth: '+88%',
-      humanGrowth: '+19%',
+        'Out of 3,842 changes executed in 2026, 2,430 were tested in Non-Prod environments (99.2% success) prior to 1,412 Production promotions (97.9% success). Rollbacks stayed under 1.4%.',
+      nonProdCount: 2430,
+      prodCount: 1412,
+      nonProdSuccess: '99.2%',
+      prodSuccess: '97.9%',
     },
-    trendTitle: 'SecOps automation share across 2026',
+    trendTitle: 'Monthly Prod vs. Non-Prod change success rate (%)',
     trendMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
     trendSeries: [
-      { name: 'SOAR + AI Auto-Triage', color: '#ff5e1f', data: [38, 41, 45, 48, 52, 55, 58, 61, 63, 65, 67] },
-      { name: 'CI / Pre-CAB Bots', color: '#60a5fa', data: [29, 31, 33, 35, 36, 38, 40, 41, 42, 43, 44] },
-      { name: 'Manual Only', color: '#52525b', data: [33, 28, 22, 17, 12, 7, 5, 4, 3, 2, 2] },
+      { name: 'Non-Prod Success %', color: '#60a5fa', data: [98.4, 98.7, 98.9, 99.0, 99.1, 99.3, 99.2, 99.4, 99.3, 99.5, 99.6] },
+      { name: 'Combined Success %', color: '#ff5e1f', data: [97.6, 97.9, 98.1, 98.3, 98.5, 98.6, 98.4, 98.8, 98.9, 99.0, 99.2] },
+      { name: 'Prod Success %', color: '#22c55e', data: [96.8, 97.1, 97.4, 97.6, 97.8, 97.9, 97.5, 98.1, 98.3, 98.5, 98.8] },
     ],
-    readinessTitle: 'SecOps automation readiness across 84 protected services',
+    readinessTitle: 'Change hygiene & CAB KPIs across 2026',
     readiness: [
-      { id: 'r1', label: 'SOAR Playbook Coverage', value: '91%', previous: 'up from 58% in Jan', series: [58, 63, 68, 74, 79, 84, 88, 91] },
-      { id: 'r2', label: 'Pre-CAB Automated Checks', value: '96%', previous: 'up from 74% in Jan', series: [74, 78, 82, 86, 89, 92, 94, 96] },
-      { id: 'r3', label: 'EDR Sensor Health', value: '99.4%', previous: 'up from 96% in Jan', series: [96, 97, 97.5, 98, 98.5, 99, 99.2, 99.4] },
-      { id: 'r4', label: 'IaC Security Gates', value: '88%', previous: 'up from 51% in Jan', series: [51, 57, 63, 69, 75, 80, 85, 88] },
-      { id: 'r5', label: 'SIEM Detection Tests', value: '82%', previous: 'up from 44% in Jan', series: [44, 50, 56, 63, 69, 74, 78, 82] },
-      { id: 'r6', label: 'Automated Rollback Guard', value: '85%', previous: 'up from 62% in Jan', series: [62, 66, 70, 74, 77, 80, 83, 85] },
+      { id: 'r1', label: 'Overall Change Success', value: '98.6%', previous: 'up from 96.4% in Jan', series: [96.4, 96.9, 97.3, 97.7, 98.0, 98.2, 98.4, 98.6] },
+      { id: 'r2', label: 'Non-Prod First-Pass Rate', value: '99.2%', previous: '2,430 Non-Prod CRQs', series: [98.1, 98.3, 98.6, 98.8, 99.0, 99.1, 99.2, 99.2] },
+      { id: 'r3', label: 'Prod First-Pass Rate', value: '97.9%', previous: '1,412 Prod CRQs', series: [95.8, 96.2, 96.7, 97.0, 97.3, 97.5, 97.7, 97.9] },
+      { id: 'r4', label: 'Zero-Incident Changes', value: '99.5%', previous: 'only 18 caused incidents', series: [98.8, 99.0, 99.1, 99.2, 99.3, 99.4, 99.5, 99.5] },
+      { id: 'r5', label: 'CAB On-Time Approval', value: '96.8%', previous: 'up from 84% in Jan', series: [84, 87, 90, 92, 94, 95, 96, 96.8] },
+      { id: 'r6', label: 'Rollback Readiness', value: '100%', previous: 'every Prod CRQ tested', series: [94, 96, 97, 98, 99, 100, 100, 100] },
     ] as AIReadinessMetric[],
 
-    aiGatewayTitle: 'Top security automation & AI workflows',
-    aiTabs: {
-      Playbooks: [
-        { rank: '01', date: 'SOAR', title: 'Phishing Email Quarantine & Header Parse', subtitle: '9,420 alerts auto-closed · 3.8m MTTR', delta: '28.4%' },
-        { rank: '02', date: 'ChangeOps', title: 'Non-Prod → Prod CRQ Pre-Flight Linter', subtitle: '2,430 Non-Prod changes verified before CAB', delta: '19.6%' },
-        { rank: '03', date: 'Cloud', title: 'AWS IAM Misconfiguration Auto-Remediate', subtitle: 'Public S3 / permissive SG auto-blocked', delta: '14.2%' },
-        { rank: '04', date: 'Threat', title: 'IOC Enrichment & Firewall RPZ Sync', subtitle: '2.1M threat indicators correlated daily', delta: '11.8%' },
-        { rank: '05', date: 'Endpoint', title: 'EDR Host Isolation on High-Risk Signal', subtitle: 'Zero lateral spread across 18k endpoints', delta: '8.5%' },
-        { rank: '06', date: 'AppSec', title: 'PR Secret & Token Leak Blocker', subtitle: '314 leaked keys caught pre-merge', delta: '6.1%' },
-        { rank: '07', date: 'IAM', title: 'Stale Privileged Token Auto-Revoke', subtitle: 'JIT lease expiry across PAM vault', delta: '4.4%' },
-        { rank: '08', date: 'Vuln', title: 'CVE Severity Prioritization & Ticket Routing', subtitle: 'Auto-assigned by squad ownership map', delta: '3.2%' },
-        { rank: '09', date: 'SOC', title: 'Incident Shift Handover Summary Gen', subtitle: 'AEST ↔ IST 24/7 context brief', delta: '2.3%' },
-        { rank: '10', date: 'Audit', title: 'Essential Eight Evidence Collector', subtitle: 'Daily compliance snapshot export', delta: '1.5%' },
+    changesLeaderboardTitle: 'Top Production & Non-Production change tracks',
+    changeTabs: {
+      'Prod Changes': [
+        { rank: '01', date: 'Prod · Jul', title: 'CHG-2026-0704 Core Firewall Rule Consolidation', subtitle: '418 rule objects · NetSec · 0 dropped packets', delta: '100% pass' },
+        { rank: '02', date: 'Prod · Mar', title: 'CHG-2026-0310 AWS Sydney Guardrails Cutover', subtitle: '64 accounts · Cloud SecOps · Zero drift', delta: '100% pass' },
+        { rank: '03', date: 'Prod · Nov', title: 'CHG-2026-1120 Peak Retail Freeze WAF Lockdown', subtitle: 'Edge Sec · 142 policies promoted from staging', delta: '99.6% pass' },
+        { rank: '04', date: 'Prod · Aug', title: 'CHG-2026-0842 Prod Critical VIT Patch Wave', subtitle: 'Vuln Mgmt · 1,840 Critical VITs closed', delta: '99.4% pass' },
+        { rank: '05', date: 'Prod · Jan', title: 'CHG-2026-0118 Privileged Access JIT Vault Cutover', subtitle: 'IAM & PAM · 1,180 admin accounts onboarded', delta: '99.1% pass' },
+        { rank: '06', date: 'Prod · Jun', title: 'CHG-2026-0601 External API TLS 1.3 Enforcement', subtitle: 'NetSec · 86 edge endpoints upgraded', delta: '98.8% pass' },
+        { rank: '07', date: 'Prod · Feb', title: 'CHG-2026-0201 CrowdStrike Sensor Ring Promotion', subtitle: 'Endpoint Sec · 18k hosts updated smoothly', delta: '98.9% pass' },
+        { rank: '08', date: 'Prod · Sep', title: 'CHG-2026-0911 Edge API Schema Validation Rules', subtitle: 'Edge Sec · Zero false-positive rollbacks', delta: '99.4% pass' },
+        { rank: '09', date: 'Prod · Oct', title: 'CHG-2026-1044 Multi-Region DR Security Failover', subtitle: 'SecOps · Full Melbourne/Sydney verification', delta: '100% pass' },
+        { rank: '10', date: 'Prod · May', title: 'CHG-2026-0522 DNS RPZ Threat Feed Production Sync', subtitle: 'Threat Intel · 2.1M IoCs live', delta: '99.5% pass' },
       ] as RankedHighlight[],
-      Tools: [
-        { rank: '01', date: 'SIEM', title: 'Splunk Enterprise Security', subtitle: 'Core log correlation & incident queues', delta: '32.0%' },
-        { rank: '02', date: 'SOAR', title: 'Palo Alto XSOAR / Playbooks', subtitle: 'Automated enrichment & containment', delta: '21.5%' },
-        { rank: '03', date: 'EDR', title: 'CrowdStrike Falcon', subtitle: 'Endpoint telemetry & host isolation', delta: '15.8%' },
-        { rank: '04', date: 'Cloud', title: 'Wiz / AWS Security Hub', subtitle: 'CNAPP & cloud posture guardrails', delta: '10.4%' },
-        { rank: '05', date: 'ITSM', title: 'ServiceNow SecOps & Change', subtitle: 'CRQ approvals, Prod/Non-Prod tracking', delta: '7.9%' },
-        { rank: '06', date: 'PAM', title: 'CyberArk / Vault JIT', subtitle: 'Privileged session brokering', delta: '4.8%' },
-        { rank: '07', date: 'Edge', title: 'Cloudflare WAF & DDoS', subtitle: 'L7 filtering & API schema shield', delta: '3.4%' },
-        { rank: '08', date: 'Copilot', title: 'AI Log & Postmortem Summarizer', subtitle: 'Internal RAG over runbooks', delta: '2.1%' },
-        { rank: '09', date: 'AppSec', title: 'Snyk & Container Signing', subtitle: 'CI dependency & image gates', delta: '1.3%' },
-        { rank: '10', date: 'Agile', title: 'Jira SecOps Delivery Boards', subtitle: '11,480 story points tracked', delta: '0.8%' },
+      'Non-Prod Changes': [
+        { rank: '01', date: 'Non-Prod', title: 'CHG-2026-0508 Container VIT Pre-Prod Gate', subtitle: '2,430 Non-Prod builds validated before release', delta: '99.2% pass' },
+        { rank: '02', date: 'Non-Prod', title: 'CHG-2026-0219 Pre-CAB Automated CRQ Linter', subtitle: 'ChangeOps · 1,890 staging CRQs checked', delta: '99.5% pass' },
+        { rank: '03', date: 'Non-Prod', title: 'CHG-2026-0624 Windows Server Patch Ring 1 (SVT)', subtitle: 'Vuln Mgmt · 4,200 VITs tested prior to Prod', delta: '99.4% pass' },
+        { rank: '04', date: 'Non-Prod', title: 'CHG-2026-0132 Non-Prod WAF Staging Mirror', subtitle: 'Edge Sec · Eliminated Prod policy drift', delta: '99.7% pass' },
+        { rank: '05', date: 'Non-Prod', title: 'CHG-2026-1012 K8s Base Image CVE Rebuild Ring', subtitle: 'Vuln Mgmt · 2,840 Non-Prod VITs cleared', delta: '99.1% pass' },
+        { rank: '06', date: 'Non-Prod', title: 'CHG-2026-0739 Cloud Patch Rollback Chaos Drills', subtitle: 'Cloud SecOps · 14 failure scenarios verified', delta: '100% pass' },
+        { rank: '07', date: 'Non-Prod', title: 'CHG-2026-0412 IAM Policy Simulation Sandbox', subtitle: 'IAM & PAM · Least-privilege diffs tested', delta: '99.3% pass' },
+        { rank: '08', date: 'Non-Prod', title: 'CHG-2026-0318 SIEM Parser Upgrade in Staging', subtitle: 'SOC Eng · Zero log drops during soak test', delta: '99.6% pass' },
+        { rank: '09', date: 'Non-Prod', title: 'CHG-2026-0819 Qualys Scanner Credential Rotation', subtitle: 'Vuln Mgmt · Verified across 60 Non-Prod subnets', delta: '99.8% pass' },
+        { rank: '10', date: 'Non-Prod', title: 'CHG-2026-1102 Freeze-Window Dry Run Validation', subtitle: 'All Squads · Pre-peak load & rollback check', delta: '100% pass' },
       ] as RankedHighlight[],
     },
   },
 
   chapter03: {
-    title: 'Coverage & Scope',
+    title: 'Vulnerability Management (VITs)',
     lede:
-      'Where SecOps story points, monitoring coverage, and change activity focused across nbn Australia’s core domains and cloud environments.',
+      'How our Vulnerability Management team tracked, prioritized, and closed 18,420 Vulnerable Items (VITs) across Critical, High, and Medium SLAs.',
     headlineStats: [
-      { value: '84', label: 'Protected production & platform services' },
-      { value: '98.6%', label: 'Combined Prod + Non-Prod change success rate' },
-      { value: '14m', label: 'Median alert-to-triage response time (-48% YoY)' },
+      { value: '18,420', label: 'Total VITs closed across Prod & Non-Prod in 2026' },
+      { value: '97.4%', label: 'Critical & High VIT SLA compliance rate' },
+      { value: '-62%', label: 'Reduction in overdue Critical VIT backlog YoY' },
     ],
     services: [
-      { id: 's1', name: 'Core Edge WAF & DDoS Shield', domain: 'Perimeter & Edge', sharePct: 22.4, eventsPerDay: '680M/day', mttrMin: 11, changePct: '+38%' },
-      { id: 's2', name: 'IAM & Privileged Access (PAM)', domain: 'Identity & Zero-Trust', sharePct: 17.8, eventsPerDay: '145M/day', mttrMin: 14, changePct: '+29%' },
-      { id: 's3', name: 'AWS Sydney Landing Zones', domain: 'Cloud SecOps', sharePct: 16.2, eventsPerDay: '310M/day', mttrMin: 18, changePct: '+64%' },
-      { id: 's4', name: 'SIEM Ingestion & Log Analytics', domain: 'SOC Engineering', sharePct: 14.5, eventsPerDay: '42 TB/day', mttrMin: 16, changePct: '+52%' },
-      { id: 's5', name: 'Endpoint EDR & Server Fleet', domain: 'Endpoint Sec', sharePct: 11.3, eventsPerDay: '18k hosts', mttrMin: 13, changePct: '+21%' },
-      { id: 's6', name: 'CI/CD AppSec & Container Gates', domain: 'Non-Prod / DevSecOps', sharePct: 9.6, eventsPerDay: '2,430 CRQs', mttrMin: 9, changePct: '+74%' },
-      { id: 's7', name: 'GRC & Essential Eight Audits', domain: 'Compliance', sharePct: 8.2, eventsPerDay: 'Continuous', mttrMin: 19, changePct: '+41%' },
-    ] as ServiceScopeItem[],
+      { id: 'v1', name: 'OS & Server Patching VITs', domain: 'Windows & Linux Fleet', sharePct: 31.4, vitsClosed: '5,784 VITs', slaPct: '98.1% SLA', medianAgeDays: 11, changePct: '+44%' },
+      { id: 'v2', name: 'Container & Kubernetes Base Images', domain: 'Cloud & Registry', sharePct: 22.8, vitsClosed: '4,200 VITs', slaPct: '97.6% SLA', medianAgeDays: 9, changePct: '+68%' },
+      { id: 'v3', name: 'Third-Party Runtime & Middleware', domain: 'OpenSSL, Java, Node', sharePct: 16.5, vitsClosed: '3,039 VITs', slaPct: '96.9% SLA', medianAgeDays: 14, changePct: '+35%' },
+      { id: 'v4', name: 'Network & Perimeter Appliance CVEs', domain: 'Firewalls, Routers, Load Balancers', sharePct: 12.1, vitsClosed: '2,229 VITs', slaPct: '98.8% SLA', medianAgeDays: 8, changePct: '+29%' },
+      { id: 'v5', name: 'Web & API Application Findings', domain: 'DAST / SAST / WAF Rules', sharePct: 9.8, vitsClosed: '1,805 VITs', slaPct: '95.4% SLA', medianAgeDays: 16, changePct: '+52%' },
+      { id: 'v6', name: 'Endpoint & Browser Advisories', domain: 'Workstations & Virtual Desktops', sharePct: 7.4, vitsClosed: '1,363 VITs', slaPct: '99.1% SLA', medianAgeDays: 6, changePct: '+22%' },
+    ] as VitScopeItem[],
   },
 
   chapter04: {
@@ -358,11 +353,11 @@ export const companyStats = {
     summaryDetail: '0 P1 SLA breaches · 5 P2 · 13 P3 · 21m median MTTR',
     incidents: [
       { id: 'i1', title: 'WAF Regex False Positive on Portal API', environment: 'Prod', squad: 'Edge Sec', date: '14 Feb', durationMin: 18, severity: 'P2', cause: 'Prod Change', storyPointsToFix: 13 },
-      { id: 'i2', title: 'Non-Prod SIEM Forwarder Buffer Spill', environment: 'Non-Prod', squad: 'SOC Eng', date: '03 Apr', durationMin: 26, severity: 'P3', cause: 'SIEM / Tooling', storyPointsToFix: 8 },
+      { id: 'i2', title: 'Non-Prod SIEM Forwarder Buffer Spill', environment: 'Non-Prod', squad: 'SOC Eng', date: '03 Apr', durationMin: 26, severity: 'P3', cause: 'Tooling', storyPointsToFix: 8 },
       { id: 'i3', title: 'Upstream Carrier BGP Flaps on Sydney PoP', environment: 'Prod', squad: 'NetSec', date: '19 May', durationMin: 24, severity: 'P2', cause: 'Carrier / Upstream', storyPointsToFix: 13 },
       { id: 'i4', title: 'PAM JIT Token Renewal Latency Spike', environment: 'Prod', squad: 'IAM & PAM', date: '28 Jun', durationMin: 15, severity: 'P2', cause: 'IAM / Policy Drift', storyPointsToFix: 13 },
       { id: 'i5', title: 'Core Firewall Rule Order Cutover Warning', environment: 'Non-Prod', squad: 'NetSec', date: '12 Jul', durationMin: 29, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 21 },
-      { id: 'i6', title: 'Volumetric HTTP Flood Absorbed at Edge', environment: 'Prod', squad: 'Edge Sec', date: '12 Aug', durationMin: 11, severity: 'P2', cause: 'DDoS / Traffic Surge', storyPointsToFix: 8 },
+      { id: 'i6', title: 'Windows Patch Ring Reboot Window Overrun', environment: 'Prod', squad: 'Vuln Mgmt', date: '12 Aug', durationMin: 17, severity: 'P2', cause: 'Patch Window', storyPointsToFix: 8 },
       { id: 'i7', title: 'K8s Staging Admission Webhook Timeout', environment: 'Non-Prod', squad: 'Cloud SecOps', date: '04 Sep', durationMin: 22, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 8 },
       { id: 'i8', title: 'Splunk Heavy Forwarder Cert Expiry Alert', environment: 'Prod', squad: 'SOC Eng', date: '18 Oct', durationMin: 19, severity: 'P2', cause: 'IAM / Policy Drift', storyPointsToFix: 13 },
       { id: 'i9', title: 'Peak Freeze Staging Policy Diff Blocked', environment: 'Non-Prod', squad: 'ChangeOps', date: '14 Nov', durationMin: 14, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 5 },
@@ -371,33 +366,33 @@ export const companyStats = {
   },
 
   chapter05: {
-    title: 'Defenses & Posture',
+    title: 'Patching & CVEs',
     lede:
-      'Stronger zero-trust identity controls, Essential Eight compliance gains, and faster vulnerability remediation across every tier.',
+      'Stronger zero-trust identity defaults, Essential Eight compliance progress, and annual VIT & CVE remediation trends.',
     passkeyTrend: {
-      title: 'Zero-trust MFA & PAM enrollment',
-      startPct: 61,
-      endPct: 94,
+      title: 'Zero-trust MFA & patch compliance coverage',
+      startPct: 68,
+      endPct: 96,
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
-      series: [61, 65, 69, 73, 77, 81, 84, 87, 90, 92, 94],
+      series: [68, 71, 74, 78, 81, 84, 87, 90, 92, 94, 96],
     },
     yearlyVulns: [
-      { year: 2020, critical: 14, high: 52, medium: 124, low: 110, info: 32 },
-      { year: 2021, critical: 19, high: 74, medium: 168, low: 142, info: 40 },
-      { year: 2022, critical: 24, high: 96, medium: 210, low: 165, info: 48 },
-      { year: 2023, critical: 32, high: 122, medium: 254, low: 195, info: 55 },
-      { year: 2024, critical: 46, high: 164, medium: 312, low: 228, info: 62 },
-      { year: 2025, critical: 62, high: 210, medium: 380, low: 264, info: 70 },
-      { year: 2026, critical: 118, high: 364, medium: 540, low: 342, info: 84 },
+      { year: 2020, critical: 140, high: 620, medium: 1420, low: 1180, info: 320 },
+      { year: 2021, critical: 195, high: 840, medium: 1860, low: 1450, info: 410 },
+      { year: 2022, critical: 260, high: 1120, medium: 2410, low: 1890, info: 490 },
+      { year: 2023, critical: 340, high: 1540, medium: 3180, low: 2340, info: 580 },
+      { year: 2024, critical: 480, high: 2120, medium: 4150, low: 2910, info: 670 },
+      { year: 2025, critical: 640, high: 2890, medium: 5340, low: 3620, info: 790 },
+      { year: 2026, critical: 1120, high: 4680, medium: 7420, low: 4380, info: 820 },
     ] as YearlySecurityBar[],
     dailyHeatmapNote:
-      'Each cell represents one day from January 1 to November 30, shaded by total automated patches, WAF rule updates, and vulnerability closures.',
+      'Each square represents one day from January 1 to November 30, shaded by total VITs closed and patch deployments completed.',
     mitigatedRows: [
-      { id: 'v1', name: 'Edge API Path Traversal Signature', cve: 'CVE-2026-39104', peakValue: '18.4k', series: [0, 0, 1, 9, 18, 11, 6, 4, 3, 2, 2, 1] },
-      { id: 'v2', name: 'React / RSC Payload Inspection Guard', cve: 'CVE-2026-28410', peakValue: '11.2k', series: [0, 0, 0, 1, 4, 11, 8, 5, 3, 2, 1, 1] },
-      { id: 'v3', name: 'JWT Algorithm Confusion Block', cve: 'CVE-2026-51209', peakValue: '5.6k', series: [0, 1, 1, 2, 3, 6, 4, 3, 2, 2, 1, 1] },
-      { id: 'v4', name: 'Cloud Metadata SSRF Filter', cve: 'NBN-WAF-04', peakValue: '3.4k', series: [1, 1, 2, 2, 1, 3, 4, 3, 2, 2, 2, 2] },
-      { id: 'v5', name: 'Credential Stuffing Bot Shield', cve: 'EDGE-BOT-11', peakValue: '9.1k', series: [2, 3, 4, 3, 5, 9, 7, 5, 4, 4, 3, 3] },
+      { id: 'v1', name: 'OpenSSL & TLS Stack Advisories', cve: 'VIT-GRP-OPENSSL', peakValue: '1,420 VITs', series: [120, 140, 210, 480, 620, 390, 240, 180, 150, 130, 110, 95] },
+      { id: 'v2', name: 'Windows Server Cumulative Patching', cve: 'VIT-GRP-WIN2026', peakValue: '2,180 VITs', series: [240, 310, 280, 420, 510, 640, 490, 410, 380, 350, 320, 290] },
+      { id: 'v3', name: 'Kubernetes & Container Base Images', cve: 'VIT-GRP-K8S', peakValue: '1,640 VITs', series: [90, 130, 180, 240, 390, 520, 470, 360, 410, 330, 280, 240] },
+      { id: 'v4', name: 'Network Firewall & Appliance CVEs', cve: 'VIT-GRP-NETSEC', peakValue: '840 VITs', series: [40, 60, 95, 140, 110, 290, 210, 120, 95, 85, 70, 60] },
+      { id: 'v5', name: 'Browser & Endpoint Runtime Updates', cve: 'VIT-GRP-EDR', peakValue: '1,190 VITs', series: [110, 140, 160, 190, 220, 310, 280, 240, 210, 195, 180, 165] },
     ] as MitigatedVulnRow[],
   },
 };

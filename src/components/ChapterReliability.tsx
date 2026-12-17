@@ -8,8 +8,8 @@ const CAUSE_COLORS: Record<IncidentCause, string> = {
   'Non-Prod Promotion': '#60a5fa',
   'Carrier / Upstream': '#2563eb',
   'IAM / Policy Drift': '#d97706',
-  'DDoS / Traffic Surge': '#0ea5e9',
-  'SIEM / Tooling': '#8b5cf6',
+  'Patch Window': '#0ea5e9',
+  Tooling: '#8b5cf6',
 };
 
 export function ChapterReliability() {

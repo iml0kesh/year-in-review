@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Search, Layers, Zap, GitCommitHorizontal } from 'lucide-react';
+import { Search, Layers, Zap, Users } from 'lucide-react';
 import { companyStats, type MilestoneTile } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
-type LeaderboardTab = 'Changes' | 'Sprints' | 'Epics';
+type LeaderboardTab = 'Sprints' | 'Epics' | 'Squads';
 
 export function ChapterDelivery() {
   const [search, setSearch] = useState('');
   const [selectedMilestone, setSelectedMilestone] = useState<MilestoneTile | null>(null);
-  const [activeTab, setActiveTab] = useState<LeaderboardTab>('Changes');
-  const [selectedTeam, setSelectedTeam] = useState('All SecOps');
+  const [activeTab, setActiveTab] = useState<LeaderboardTab>('Sprints');
+  const [selectedTeam, setSelectedTeam] = useState('All Teams');
 
   const filteredMilestones = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -61,7 +61,7 @@ export function ChapterDelivery() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">01</span>
-            <span>Delivery &amp; Changes</span>
+            <span>Story Points</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter01.title}</h2>
           <p className="yir-lede">{companyStats.chapter01.lede}</p>
@@ -173,8 +173,8 @@ export function ChapterDelivery() {
             methodology="Tracks ServiceNow change success rates (Prod vs. Non-Prod), two-week sprint story point velocity vs. 2025 baseline, and highest-volume epics."
             rightSlot={
               <div className="yir-seg" role="tablist" aria-label="Delivery category">
-                {(['Changes', 'Sprints', 'Epics'] as LeaderboardTab[]).map((tab) => {
-                  const Icon = tab === 'Changes' ? GitCommitHorizontal : tab === 'Sprints' ? Zap : Layers;
+                {(['Sprints', 'Epics', 'Squads'] as LeaderboardTab[]).map((tab) => {
+                  const Icon = tab === 'Sprints' ? Zap : tab === 'Epics' ? Layers : Users;
                   return (
                     <button
                       key={tab}

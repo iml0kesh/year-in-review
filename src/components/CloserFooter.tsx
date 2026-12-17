@@ -20,7 +20,7 @@ export function CloserFooter({
           <div className="yir-closer__left">
             <h2 className="yir-closer__title">Ready for 2027</h2>
             <p style={{ margin: 0, maxWidth: 460, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
-              Every metric on this site can be updated with final Wipro × nbn Australia Jira, ServiceNow, and SIEM figures in{' '}
+              Replace the placeholder story points, Prod/Non-Prod change counts, and VIT closure figures in{' '}
               <code className="mono" style={{ fontSize: 13, color: 'var(--mk-accent)' }}>
                 src/data/companyStats.ts
               </code>
@@ -98,11 +98,11 @@ export function CloserFooter({
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', alignItems: 'center' }}>
             <span>{companyStats.company.copyright}</span>
-            <a href="#delivery">Delivery &amp; Changes</a>
-            <a href="#ai-automation">SOAR &amp; AI</a>
-            <a href="#architecture">Coverage</a>
+            <a href="#delivery">Story Points</a>
+            <a href="#ai-automation">Changes</a>
+            <a href="#architecture">VITs &amp; Vulns</a>
             <a href="#reliability">Incidents</a>
-            <a href="#security">Defenses</a>
+            <a href="#security">Patching &amp; CVEs</a>
           </div>
         </footer>
       </div>
@@ -158,14 +158,13 @@ export function CloserFooter({
               }}
             >
 {`// src/data/companyStats.ts
-companyStats.company.heroHighlights   // Story points, Prod/Non-Prod changes, Success rate, SLA
-companyStats.chapter01.milestones       // Monthly SecOps deliveries with Prod/Non-Prod tags
-companyStats.chapter01.leaderboardTabs  // Top 10 Changes, Sprints & Epics
-companyStats.chapter01.deepDives        // Prod vs Non-Prod trace, AEST/IST handover, Success tiers
-companyStats.chapter02.flow / aiTabs    // SOAR playbooks vs analysts & top workflows
-companyStats.chapter03.services         // Protected nbn platforms & triage MTTR
+companyStats.company.heroHighlights   // Story points, Prod/Non-Prod changes, Success rate, VITs
+companyStats.chapter01.milestones       // Monthly deliveries with story points & Prod/Non-Prod tags
+companyStats.chapter01.leaderboardTabs  // Top Sprints, Epics & Squads
+companyStats.chapter02.flow / readin..  // Non-Prod -> Prod CRQs, success rates & CAB KPIs
+companyStats.chapter03.services         // VIT closures by category, SLA % & median age
 companyStats.chapter04.incidents        // Prod & Non-Prod incidents by root cause
-companyStats.chapter05.yearlyVulns      // Vulnerability remediation & mitigated exposures`}
+companyStats.chapter05.yearlyVulns      // Annual VIT/CVE closures & top remediated families`}
             </pre>
           </div>
         </div>

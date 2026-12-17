@@ -324,27 +324,20 @@ button {
 }
 
 .yir-hero__title {
-  margin: 0 0 6px;
-  font-family: var(--font-editorial);
-  font-size: clamp(32px, 3.6vw, 48px);
+  margin: 0 0 22px;
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.4vw, 48px);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.96);
 }
 
-.yir-hero__year-editorial {
-  margin: 4px 0 22px;
-  font-family: var(--font-editorial);
-  font-size: clamp(112px, 17vw, 224px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  font-weight: 300;
-  background: linear-gradient(180deg, #ffffff 15%, #ffd2b8 62%, #ff7a45 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  user-select: none;
+.yir-hero__doodle-wrap {
+  width: 100%;
+  max-width: 740px;
+  height: clamp(160px, 24vw, 220px);
+  margin: 0 0 24px;
 }
 
 .yir-hero__subtitle {
@@ -420,10 +413,10 @@ button {
 
 .yir-cc__title {
   margin: 0 0 18px;
-  font-family: var(--font-editorial);
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.4vw, 48px);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 400;
   color: var(--mk-fg-strong);
 }
@@ -565,10 +558,10 @@ button {
 
 .yir-h2 {
   margin: 0 0 14px;
-  font-family: var(--font-editorial);
-  font-size: clamp(34px, 3.8vw, 54px);
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.6vw, 50px);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 400;
   color: var(--mk-fg-strong);
 }
@@ -931,10 +924,10 @@ button {
 
 .yir-closer__title {
   margin: 0 0 18px;
-  font-family: var(--font-editorial);
-  font-size: clamp(36px, 3.8vw, 54px);
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 3.6vw, 50px);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 400;
   color: var(--mk-fg-strong);
 }

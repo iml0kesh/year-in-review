@@ -13,30 +13,30 @@ export const TOC_SECTIONS: TocSection[] = [
   {
     id: 'delivery',
     num: '01',
-    title: 'Delivery & Changes',
+    title: 'Story Points',
     subs: [
-      { id: 'milestones', label: 'Key SecOps deliveries' },
-      { id: 'velocity-leaders', label: 'Changes, sprints & epics' },
-      { id: 'deep-dives', label: 'Change deep dives' },
+      { id: 'milestones', label: 'Key deliveries' },
+      { id: 'velocity-leaders', label: 'Sprints, epics & squads' },
+      { id: 'deep-dives', label: 'Execution deep dives' },
     ],
   },
   {
     id: 'ai-automation',
     num: '02',
-    title: 'SOAR & AI',
+    title: 'Changes',
     subs: [
-      { id: 'agents-engineers', label: 'Playbooks and analysts' },
-      { id: 'repo-readiness', label: 'Automation readiness' },
-      { id: 'ai-models', label: 'Top workflows & tools' },
+      { id: 'agents-engineers', label: 'Prod vs. Non-Prod' },
+      { id: 'repo-readiness', label: 'Change hygiene & CAB' },
+      { id: 'ai-models', label: 'Top change tracks' },
     ],
   },
   {
     id: 'architecture',
     num: '03',
-    title: 'Coverage',
+    title: 'VITs & Vulns',
     subs: [
-      { id: 'service-concentration', label: 'Scope summary' },
-      { id: 'regional-map', label: 'Protected platforms' },
+      { id: 'service-concentration', label: 'VIT summary' },
+      { id: 'regional-map', label: 'Remediation by category' },
     ],
   },
   {
@@ -48,11 +48,11 @@ export const TOC_SECTIONS: TocSection[] = [
   {
     id: 'security',
     num: '05',
-    title: 'Defenses',
+    title: 'Patching & CVEs',
     subs: [
-      { id: 'passkey-adoption', label: 'Zero-trust MFA & PAM' },
-      { id: 'cve-yearly', label: 'Vulnerabilities patched' },
-      { id: 'cve-mitigations', label: 'Mitigated exposures' },
+      { id: 'passkey-adoption', label: 'Compliance & MFA' },
+      { id: 'cve-yearly', label: 'VITs & CVEs closed' },
+      { id: 'cve-mitigations', label: 'Top remediated families' },
     ],
   },
 ];
@@ -129,7 +129,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
 
   return (
     <>
-      {/* Mobile-Only Sticky Bar (Hidden on Desktop >= 1200px) */}
+      {/* Mobile-Only Sticky Bar (Hidden on Desktop >= 1024px) */}
       <header className="yir-mobile-bar">
         <button
           type="button"
@@ -158,7 +158,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
         </button>
       </header>
 
-      {/* Desktop Left Sticky TOC (Appears after Hero, includes brand lockup — no top navbar) */}
+      {/* Desktop Left Sticky TOC (No top navbar) */}
       <aside className={`yir-otp ${tocVisible ? 'is-visible' : ''}`} aria-label="Table of contents">
         <a href="#top" className="yir-otp__brand">
           <svg width="20" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true">

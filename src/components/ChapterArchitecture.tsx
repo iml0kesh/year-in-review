@@ -21,7 +21,7 @@ export function ChapterArchitecture() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">03</span>
-            <span>Coverage</span>
+            <span>VITs &amp; Vulns</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter03.title}</h2>
           <p className="yir-lede">{companyStats.chapter03.lede}</p>
@@ -47,12 +47,12 @@ export function ChapterArchitecture() {
           ))}
         </div>
 
-        {/* Protected Platforms Distribution (Executive Bar Chart / Table Toggle) */}
+        {/* VIT Remediation Breakdown */}
         <div id="regional-map" className="yir-rule-top">
           <SectionToolbar
-            title="Protected nbn platforms &amp; SecOps workload"
+            title="VITs remediated by infrastructure &amp; app category"
             anchorId="regional-map"
-            methodology="Share of SecOps engineering effort, telemetry volume, and median alert triage time across core nbn Australia security domains."
+            methodology="Closed Vulnerable Items (VITs) tracked in ServiceNow Vulnerability Response across OS, containers, network appliances, and endpoints."
             rightSlot={
               <div className="yir-seg">
                 {(['Bar chart', 'Table'] as const).map((mode) => {
@@ -80,28 +80,28 @@ export function ChapterArchitecture() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search platform or security domain..."
+                placeholder="Search VIT category or platform..."
               />
             </div>
           </div>
 
           {view === 'Bar chart' ? (
             <div className="yir-card" style={{ display: 'grid', gap: 16 }}>
-              {filtered.map((svc) => (
-                <div key={svc.id}>
+              {filtered.map((item) => (
+                <div key={item.id}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13, gap: 12, flexWrap: 'wrap' }}>
                     <span>
-                      <strong style={{ color: 'var(--mk-fg-strong)' }}>{svc.name}</strong>{' '}
-                      <span style={{ color: 'var(--www-text-3)' }}>· {svc.domain}</span>
+                      <strong style={{ color: 'var(--mk-fg-strong)' }}>{item.name}</strong>{' '}
+                      <span style={{ color: 'var(--www-text-3)' }}>· {item.domain}</span>
                     </span>
                     <span className="mono" style={{ color: 'var(--mk-accent)' }}>
-                      {svc.sharePct}% · {svc.eventsPerDay} · {svc.mttrMin}m MTTR
+                      {item.vitsClosed} · {item.slaPct} · {item.medianAgeDays}d avg age
                     </span>
                   </div>
                   <div style={{ height: 10, borderRadius: 999, background: 'var(--mk-surface)', overflow: 'hidden' }}>
                     <div
                       style={{
-                        width: `${(svc.sharePct / 24) * 100}%`,
+                        width: `${(item.sharePct / 34) * 100}%`,
                         height: '100%',
                         background: 'linear-gradient(90deg, #ff5e1f, #ffa04d)',
                         borderRadius: 999,
@@ -113,15 +113,15 @@ export function ChapterArchitecture() {
             </div>
           ) : (
             <div className="yir-lb yir-lb--single" style={{ gridTemplateRows: 'none', gridAutoFlow: 'row', gridTemplateColumns: '1fr' }}>
-              {filtered.map((svc, idx) => (
-                <div key={svc.id} className="yir-lb__row" style={{ borderBottom: idx === filtered.length - 1 ? 0 : undefined }}>
+              {filtered.map((item, idx) => (
+                <div key={item.id} className="yir-lb__row" style={{ borderBottom: idx === filtered.length - 1 ? 0 : undefined }}>
                   <span className="yir-lb__rank">{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="yir-lb__date">{svc.eventsPerDay}</span>
+                  <span className="yir-lb__date">{item.vitsClosed}</span>
                   <div>
-                    <div className="yir-lb__title">{svc.name}</div>
-                    <span className="yir-lb__sub">{svc.domain} · {svc.mttrMin}m median triage</span>
+                    <div className="yir-lb__title">{item.name}</div>
+                    <span className="yir-lb__sub">{item.domain} · {item.slaPct} · {item.medianAgeDays}d median age</span>
                   </div>
-                  <span className="yir-lb__delta">{svc.changePct} YoY</span>
+                  <span className="yir-lb__delta">{item.changePct} YoY</span>
                 </div>
               ))}
             </div>

@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { ShieldCheck, Workflow } from 'lucide-react';
+import { CheckCircle2, GitCommitHorizontal } from 'lucide-react';
 import { companyStats } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
 export function ChapterAI() {
   const [hoverMonthIdx, setHoverMonthIdx] = useState<number>(companyStats.chapter02.trendMonths.length - 1);
-  const [aiTab, setAiTab] = useState<'Playbooks' | 'Tools'>('Playbooks');
+  const [changeTab, setChangeTab] = useState<'Prod Changes' | 'Non-Prod Changes'>('Prod Changes');
 
-  const { flow, trendMonths, trendSeries, readiness, aiTabs } = companyStats.chapter02;
+  const { flow, trendMonths, trendSeries, readiness, changeTabs } = companyStats.chapter02;
 
   return (
     <section id="ai-automation" className="yir-chapter-wrap">
@@ -15,20 +15,20 @@ export function ChapterAI() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">02</span>
-            <span>SOAR &amp; AI</span>
+            <span>Changes</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter02.title}</h2>
           <p className="yir-lede">{companyStats.chapter02.lede}</p>
         </div>
 
-        {/* Playbooks vs Analysts Flow Diagram */}
+        {/* Non-Prod Validation to Prod Release Flow Diagram */}
         <div id="agents-engineers" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
           <div className="yir-deepdive__split">
             <div>
               <SectionToolbar
                 title={flow.title}
                 anchorId="agents-engineers"
-                methodology="SIEM alert dispositions and ServiceNow pre-CAB verification runs classified by automated SOAR playbook execution vs. SecOps analyst handling."
+                methodology="ServiceNow Change Request (CRQ) telemetry comparing Non-Production staging/SVT executions against Production promotions."
               />
               <p style={{ color: 'var(--www-text-2)', lineHeight: '22px', marginTop: 12 }}>
                 <strong style={{ color: 'var(--mk-accent)' }}>{flow.subtitle}.</strong> {flow.description}
@@ -37,20 +37,20 @@ export function ChapterAI() {
               <div style={{ display: 'flex', gap: 24, marginTop: 24 }}>
                 <div>
                   <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
-                    {flow.automatedGrowth}
+                    {flow.nonProdSuccess}
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>SOAR playbook volume</div>
+                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Non-Prod change success</div>
                 </div>
                 <div>
                   <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
-                    {flow.humanGrowth}
+                    {flow.prodSuccess}
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Tier-2/3 analyst capacity</div>
+                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Prod change success</div>
                 </div>
               </div>
             </div>
 
-            {/* Clean SIEM/Ticket Node -> Dotted Paths -> SOAR vs Analyst */}
+            {/* Clean Change Pipeline -> Non-Prod vs Prod */}
             <div className="yir-card" style={{ padding: '24px 20px', overflow: 'hidden' }}>
               <svg viewBox="0 0 600 280" width="100%" height="260">
                 <rect x="24" y="54" width="136" height="124" rx="8" fill="var(--mk-surface)" stroke="var(--mk-line)" />
@@ -74,14 +74,14 @@ export function ChapterAI() {
                 {Array.from({ length: 10 }).map((_, idx) => {
                   const yEnd = 22 + idx * 26;
                   const yStart = 96 + idx * 4.5;
-                  const isAuto = idx % 2 === 0 || idx === 3 || idx === 7;
+                  const isProd = idx >= 6;
                   return (
                     <g key={idx}>
                       <path
                         d={`M 164 ${yStart} C 300 ${yStart}, 340 ${yEnd}, 530 ${yEnd}`}
                         fill="none"
-                        stroke={isAuto ? '#ff5e1f' : 'var(--www-text-3)'}
-                        strokeOpacity={isAuto ? 0.65 : 0.25}
+                        stroke={isProd ? '#22c55e' : '#60a5fa'}
+                        strokeOpacity={0.65}
                         strokeWidth="1.6"
                         strokeDasharray="2 5"
                       />
@@ -89,43 +89,43 @@ export function ChapterAI() {
                         cx="552"
                         cy={yEnd}
                         r="9"
-                        fill={isAuto ? 'rgba(255,94,31,0.16)' : 'var(--mk-surface)'}
-                        stroke={isAuto ? '#ff5e1f' : 'var(--mk-line)'}
+                        fill={isProd ? 'rgba(34,197,94,0.16)' : 'rgba(96,165,250,0.16)'}
+                        stroke={isProd ? '#22c55e' : '#60a5fa'}
                       />
                       <text
                         x="552"
                         y={yEnd + 3}
                         textAnchor="middle"
-                        fontSize="8.5"
+                        fontSize="8"
                         fontFamily="JetBrains Mono, monospace"
-                        fill={isAuto ? '#ff5e1f' : 'var(--www-text-2)'}
+                        fill={isProd ? '#22c55e' : '#60a5fa'}
                       >
-                        {isAuto ? 'SO' : 'AN'}
+                        {isProd ? 'PR' : 'NP'}
                       </text>
                     </g>
                   );
                 })}
 
                 <text x="24" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.automatedCount.toLocaleString()}
+                  {flow.nonProdCount.toLocaleString()}
                 </text>
-                <rect x="24" y="232" width="8" height="8" rx="2" fill="#ff5e1f" />
+                <rect x="24" y="232" width="8" height="8" rx="2" fill="#60a5fa" />
                 <text x="38" y="240" fill="var(--www-text-2)" fontSize="11">
-                  SOAR &amp; AI triage
+                  Non-Prod changes
                 </text>
 
-                <text x="158" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.analystCount.toLocaleString()}
+                <text x="164" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
+                  {flow.prodCount.toLocaleString()}
                 </text>
-                <rect x="158" y="232" width="8" height="8" rx="2" fill="#7c3a1e" />
-                <text x="172" y="240" fill="var(--www-text-2)" fontSize="11">
-                  SecOps analysts
+                <rect x="164" y="232" width="8" height="8" rx="2" fill="#22c55e" />
+                <text x="178" y="240" fill="var(--www-text-2)" fontSize="11">
+                  Prod changes
                 </text>
               </svg>
             </div>
           </div>
 
-          {/* Monthly Automation Share Chart */}
+          {/* Monthly Change Success Trend Chart */}
           <div className="yir-card" style={{ marginTop: 28 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <span style={{ fontWeight: 500, color: 'var(--mk-fg-strong)' }}>
@@ -143,11 +143,11 @@ export function ChapterAI() {
             </div>
 
             <svg viewBox="0 0 700 180" width="100%" height="180" style={{ overflow: 'visible' }}>
-              {[20, 40, 60].map((val) => {
-                const y = 150 - (val / 75) * 130;
+              {[96, 98, 100].map((val) => {
+                const y = 150 - ((val - 95) / 5.5) * 130;
                 return (
                   <g key={val}>
-                    <line x1="28" y1={y} x2="690" y2={y} stroke="var(--yir-rule)" />
+                    <line x1="34" y1={y} x2="690" y2={y} stroke="var(--yir-rule)" />
                     <text x="0" y={y + 4} fontSize="10" fill="var(--www-text-3)" fontFamily="JetBrains Mono, monospace">
                       {val}%
                     </text>
@@ -158,8 +158,8 @@ export function ChapterAI() {
               {trendSeries.map((series) => {
                 const points = series.data
                   .map((v, i) => {
-                    const x = 36 + (i / (trendMonths.length - 1)) * 644;
-                    const y = 150 - (v / 75) * 130;
+                    const x = 42 + (i / (trendMonths.length - 1)) * 638;
+                    const y = 150 - ((v - 95) / 5.5) * 130;
                     return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
                   })
                   .join(' ');
@@ -175,7 +175,7 @@ export function ChapterAI() {
               })}
 
               {trendMonths.map((mo, i) => {
-                const x = 36 + (i / (trendMonths.length - 1)) * 644;
+                const x = 42 + (i / (trendMonths.length - 1)) * 638;
                 return (
                   <g key={mo} onMouseEnter={() => setHoverMonthIdx(i)} style={{ cursor: 'pointer' }}>
                     <rect x={x - 24} y="10" width="48" height="150" fill="transparent" />
@@ -199,12 +199,12 @@ export function ChapterAI() {
           </div>
         </div>
 
-        {/* 6-Card SecOps Automation Readiness */}
+        {/* 6-Card Change Hygiene Sparklines */}
         <div id="repo-readiness" className="yir-rule-top">
           <SectionToolbar
             title={companyStats.chapter02.readinessTitle}
             anchorId="repo-readiness"
-            methodology="Continuous telemetry across 84 protected nbn platforms tracking SOAR playbook enrollment, pre-CAB automated validation, and EDR agent health."
+            methodology="Change management KPIs tracked across ServiceNow CAB reviews, rollback readiness checks, and post-change verification."
           />
 
           <div
@@ -219,8 +219,8 @@ export function ChapterAI() {
               const path = card.series
                 .map((v, i) => {
                   const x = (i / (card.series.length - 1)) * 220;
-                  const y = 52 - (v / 100) * 44;
-                  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+                  const y = 52 - (Math.max(0, v - 80) / 22) * 44;
+                  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${Math.max(4, Math.min(50, y)).toFixed(1)}`;
                 })
                 .join(' ');
               return (
@@ -244,22 +244,22 @@ export function ChapterAI() {
           </div>
         </div>
 
-        {/* Top Workflows & Security Platforms */}
+        {/* Top Prod & Non-Prod Change Tracks */}
         <div id="ai-models" className="yir-rule-top">
           <SectionToolbar
-            title={companyStats.chapter02.aiGatewayTitle}
+            title={companyStats.chapter02.changesLeaderboardTitle}
             anchorId="ai-models"
-            methodology="Share of automated SecOps actions and detections across Wipro nbn Australia’s security tooling stack."
+            methodology="Highest-impact ServiceNow Change Requests segmented by Production and Non-Production execution."
             rightSlot={
               <div className="yir-seg">
-                {(['Playbooks', 'Tools'] as const).map((tab) => {
-                  const Icon = tab === 'Playbooks' ? Workflow : ShieldCheck;
+                {(['Prod Changes', 'Non-Prod Changes'] as const).map((tab) => {
+                  const Icon = tab === 'Prod Changes' ? CheckCircle2 : GitCommitHorizontal;
                   return (
                     <button
                       key={tab}
                       type="button"
-                      className={`yir-seg__btn ${aiTab === tab ? 'is-active' : ''}`}
-                      onClick={() => setAiTab(tab)}
+                      className={`yir-seg__btn ${changeTab === tab ? 'is-active' : ''}`}
+                      onClick={() => setChangeTab(tab)}
                     >
                       <Icon size={13} />
                       <span>{tab}</span>
@@ -271,15 +271,15 @@ export function ChapterAI() {
           />
 
           <div className="yir-lb" style={{ marginTop: 18 }}>
-            {aiTabs[aiTab].map((item) => (
-              <div key={`${aiTab}-${item.rank}`} className="yir-lb__row">
+            {changeTabs[changeTab].map((item) => (
+              <div key={`${changeTab}-${item.rank}`} className="yir-lb__row">
                 <span className="yir-lb__rank">{item.rank}</span>
                 <span className="yir-lb__date">{item.date}</span>
                 <div style={{ minWidth: 0 }}>
                   <div className="yir-lb__title">{item.title}</div>
                   <span className="yir-lb__sub">{item.subtitle}</span>
                 </div>
-                <span className="yir-lb__delta yir-lb__delta--orange">{item.delta}</span>
+                <span className="yir-lb__delta">{item.delta}</span>
               </div>
             ))}
           </div>

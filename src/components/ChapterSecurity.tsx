@@ -39,22 +39,22 @@ export function ChapterSecurity() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">05</span>
-            <span>Security</span>
+            <span>Patching &amp; CVEs</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter05.title}</h2>
           <p className="yir-lede">{companyStats.chapter05.lede}</p>
         </div>
 
-        {/* Passkey & MFA Adoption */}
+        {/* Compliance & MFA Adoption */}
         <div id="passkey-adoption" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
           <SectionToolbar
             title={passkeyTrend.title}
             anchorId="passkey-adoption"
-            methodology="Share of employee & enterprise customer logins verified via FIDO2 passkeys or hardware security keys between Jan and Nov 2026."
+            methodology="Combined percentage of production assets meeting Essential Eight patch compliance and zero-trust MFA requirements."
           />
           <p style={{ color: 'var(--www-text-2)', margin: '4px 0 18px', maxWidth: 660 }}>
-            Adoption rose from <strong style={{ color: 'var(--mk-fg-strong)' }}>{passkeyTrend.startPct}%</strong> in January to{' '}
-            <strong style={{ color: 'var(--mk-accent)' }}>{passkeyTrend.endPct}%</strong> by November 30, cutting phishing-susceptible sessions by over half.
+            Coverage rose from <strong style={{ color: 'var(--mk-fg-strong)' }}>{passkeyTrend.startPct}%</strong> in January to{' '}
+            <strong style={{ color: 'var(--mk-accent)' }}>{passkeyTrend.endPct}%</strong> by November 30 across Production and Non-Production estates.
           </p>
 
           <div className="yir-card">
@@ -97,12 +97,12 @@ export function ChapterSecurity() {
           </div>
         </div>
 
-        {/* Stacked Annual Vulnerabilities Bar Chart + Interactive Play Scrubber */}
+        {/* Stacked Annual VITs & CVEs Bar Chart + Interactive Play Scrubber */}
         <div id="cve-yearly" className="yir-rule-top">
           <SectionToolbar
-            title="Vulnerabilities detected & patched by severity"
+            title="VITs &amp; CVEs closed by severity"
             anchorId="cve-yearly"
-            methodology="Annual count of dependency & container advisories detected by SAST/SCA scanners across internal repositories, grouped by CVSS severity."
+            methodology="Annual count of Vulnerable Items (VITs) and CVE advisories remediated across internal and production estates, grouped by severity."
           />
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, margin: '10px 0 18px', fontSize: 12 }} className="mono">
@@ -222,7 +222,7 @@ export function ChapterSecurity() {
           {/* Daily Patch Heatmap */}
           <div style={{ marginTop: 32 }}>
             <h4 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 400, color: 'var(--mk-fg-strong)' }}>
-              Automated dependency patches each day
+              VITs closed &amp; patches applied each day
             </h4>
             <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--www-text-2)' }}>{dailyHeatmapNote}</p>
             <div className="yir-card" style={{ overflowX: 'auto' }}>
@@ -257,9 +257,9 @@ export function ChapterSecurity() {
         {/* Small-Multiple Mitigated Exposures Sparklines */}
         <div id="cve-mitigations" className="yir-rule-top">
           <SectionToolbar
-            title="Blocked exploit attempts by rule"
+            title="Top remediated VIT &amp; CVE families"
             anchorId="cve-mitigations"
-            methodology="Each row shows blocked requests per week on our edge WAF & API Gateway, scaled to each signature's own peak."
+            methodology="Each row shows monthly VIT closures for a major vulnerability family, scaled to its peak remediation month."
           />
 
           <div className="yir-card" style={{ marginTop: 18, display: 'grid', gap: 14 }}>
