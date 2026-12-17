@@ -35,6 +35,9 @@ export function ChapterAI() {
               </div>
             }
           />
+          <p className="yir-sec-intro">
+            Every Production release started with disciplined validation in Non-Production environments first. Compare monthly Non-Prod and Prod ServiceNow change volumes alongside our 98.6% combined success rate below.
+          </p>
 
           <div className="yir-card" style={{ padding: '24px 24px 18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
@@ -90,6 +93,9 @@ export function ChapterAI() {
               title="Change success rate by environment &amp; tier"
               methodology="First-attempt change completion without rollback or incident across 3,842 ServiceNow CRQs."
             />
+            <p className="yir-sec-intro" style={{ color: 'rgba(255,255,255,0.78)' }}>
+              By adopting tighter pre-CAB validation and automated checks in Non-Prod, first-pass execution stayed above 99% in staging and 97.9% in Production across all risk tiers.
+            </p>
             <div style={{ display: 'grid', gap: 16, marginTop: 18 }}>
               {tiers.map((tier) => (
                 <div key={tier.label}>
@@ -138,8 +144,11 @@ export function ChapterAI() {
               </div>
             }
           />
+          <p className="yir-sec-intro">
+            From core firewall consolidations to cloud guardrails and pre-prod container gates, these standout change tracks were delivered smoothly across both environments.
+          </p>
 
-          <div className="yir-lb" style={{ marginTop: 18 }}>
+          <div className="yir-lb">
             {changeTabs[changeTab].map((item) => (
               <div key={`${changeTab}-${item.rank}`} className="yir-lb__row">
                 <span className="yir-lb__rank">{item.rank}</span>

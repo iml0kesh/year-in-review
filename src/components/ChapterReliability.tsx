@@ -85,8 +85,11 @@ export function ChapterReliability() {
               </div>
             }
           />
+          <p className="yir-sec-intro">
+            Across 3,842 Prod and Non-Prod changes, only 18 incidents occurred — with zero P1 SLA breaches and a 21-minute median MTTR. Filter by environment or root cause below.
+          </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, margin: '12px 0 18px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, margin: '0 0 18px' }}>
             <div className="mono" style={{ fontSize: 13 }}>
               <strong style={{ color: 'var(--mk-fg-strong)' }}>{companyStats.chapter04.summaryCount}</strong>{' '}
               <span style={{ color: 'var(--www-text-3)' }}>· {companyStats.chapter04.summaryDetail}</span>

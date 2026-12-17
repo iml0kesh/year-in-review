@@ -17,7 +17,7 @@ export const TOC_SECTIONS: TocSection[] = [
     subs: [
       { id: 'sprint-velocity', label: 'Monthly story points' },
       { id: 'velocity-leaders', label: 'Sprints, epics & squads' },
-      { id: 'deep-dives', label: 'Operations & coverage' },
+      { id: 'deep-dives', label: 'Onshore & offshore' },
     ],
   },
   {

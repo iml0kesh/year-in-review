@@ -71,6 +71,9 @@ export function ChapterArchitecture() {
               </div>
             }
           />
+          <p className="yir-sec-intro">
+            Our Vulnerability Management team closed 18,420 Vulnerable Items (VITs) in 2026 while cutting the overdue Critical backlog by 62%. Explore closures by platform category, SLA rate, and median age below.
+          </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, margin: '14px 0 18px' }}>
             <div className="yir-search-input">

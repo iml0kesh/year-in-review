@@ -179,16 +179,15 @@ export const companyStats = {
         { rank: '06', date: '26 Sprints', title: 'Edge WAF & AppSec Hardening', subtitle: 'API schema & pre-prod scanning', delta: '1,290 pts' },
       ] as RankedHighlight[],
     },
-    followTheSun: {
-      title: '24/7 Follow-the-Sun Coverage',
-      description: 'Melbourne/Sydney (AEST) and Bengaluru (IST) pods maintained continuous shift handover across maintenance windows.',
-      hubs: [
-        { name: 'Melbourne & Sydney (AEST)', window: '22:00–08:00 UTC', changes: '1,620 CRQs', points: '4,890 pts' },
-        { name: 'Bengaluru Operations Pod (IST)', window: '03:30–14:30 UTC', changes: '1,840 CRQs', points: '5,210 pts' },
-        { name: 'Off-Peak Maintenance Windows', window: '14:00–22:00 UTC', changes: '382 CRQs', points: '1,380 pts' },
+    collaboration: {
+      title: 'Onshore & offshore delivery alignment',
+      description:
+        'Our onshore and offshore teams worked seamlessly within agreed timings and maintenance windows, keeping handovers smooth and delivering consistent performance across all 26 sprints.',
+      highlights: [
+        { label: 'Shift Alignment', value: 'Onshore + Offshore' },
+        { label: 'Window Adherence', value: '100% On-Time' },
+        { label: 'Delivery Cadence', value: '26 Sprints' },
       ],
-      utcLabels: ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'],
-      utcLoad: [68, 82, 91, 88, 79, 84, 72, 64, 48, 42, 54, 66],
     },
   },
 

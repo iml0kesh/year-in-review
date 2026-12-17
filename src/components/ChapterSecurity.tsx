@@ -45,6 +45,9 @@ export function ChapterSecurity() {
             title="VITs &amp; CVEs closed by year"
             methodology="Annual count of Vulnerable Items (VITs) and CVE advisories remediated across Production and Non-Production estates."
           />
+          <p className="yir-sec-intro">
+            Remediation volume grew again in 2026 as faster scanner-to-ticket routing and structured patch windows cleared vulnerabilities across every severity tier.
+          </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, margin: '8px 0 18px', fontSize: 12 }} className="mono">
             {[
@@ -164,8 +167,11 @@ export function ChapterSecurity() {
             title="Top remediated VIT &amp; CVE families"
             methodology="Largest vulnerability families closed across Windows, Kubernetes, OpenSSL, Network, and Endpoint estates in 2026."
           />
+          <p className="yir-sec-intro">
+            From Windows Server cumulative updates and Kubernetes base images to OpenSSL and perimeter advisories, these families accounted for the largest share of VITs closed this year.
+          </p>
 
-          <div className="yir-card" style={{ marginTop: 18, display: 'grid', gap: 16 }}>
+          <div className="yir-card" style={{ display: 'grid', gap: 16 }}>
             {mitigatedRows.map((row) => (
               <div key={row.id}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13.5, gap: 12, flexWrap: 'wrap' }}>

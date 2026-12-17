@@ -11,7 +11,7 @@ export function ChapterDelivery() {
 
   const monthly = companyStats.monthly;
   const maxPoints = Math.max(...monthly.map((m) => m.points));
-  const { followTheSun } = companyStats.chapter01;
+  const { collaboration } = companyStats.chapter01;
 
   return (
     <section id="delivery" className="yir-chapter-wrap">
@@ -25,7 +25,7 @@ export function ChapterDelivery() {
           <p className="yir-lede">{companyStats.chapter01.lede}</p>
         </div>
 
-        {/* Monthly Story Points Bar Chart (Clean, Readable, Interactive) */}
+        {/* Monthly Story Points Bar Chart */}
         <div id="sprint-velocity" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 44 }}>
           <SectionToolbar
             title="Monthly story points closed"
@@ -38,6 +38,9 @@ export function ChapterDelivery() {
               </span>
             }
           />
+          <p className="yir-sec-intro">
+            2026 saw steady sprint execution across every quarter as our squads scaled delivery without sacrificing quality. The monthly breakdown below tracks completed story points from January through November.
+          </p>
 
           <div className="yir-card" style={{ padding: '24px 24px 18px' }}>
             <div className="yir-vbars">
@@ -99,8 +102,11 @@ export function ChapterDelivery() {
               </div>
             }
           />
+          <p className="yir-sec-intro">
+            Across 26 two-week sprints, several high-impact initiatives pushed velocity well above our 2025 baseline. Switch between Sprints, Epics, and Squads below to see where our teams closed the most work.
+          </p>
 
-          <div className="yir-lb" style={{ marginTop: 18 }}>
+          <div className="yir-lb">
             {companyStats.chapter01.leaderboardTabs[activeTab].map((item) => (
               <div key={`${activeTab}-${item.rank}`} className="yir-lb__row">
                 <span className="yir-lb__rank">{item.rank}</span>
@@ -118,78 +124,31 @@ export function ChapterDelivery() {
           </div>
         </div>
 
-        {/* 24/7 Operations Coverage */}
+        {/* Clean Onshore & Offshore Alignment Note (No UTC chart) */}
         <div id="deep-dives" className="yir-rule-top">
-          <div id="scene-eclipse" className="yir-deepdive yir-scene-surface" style={{ borderTop: 0, paddingTop: 0 }}>
-            <div className="yir-deepdive__split">
-              <div>
-                <SectionToolbar
-                  title={followTheSun.title}
-                  methodology="Continuous delivery and incident coverage across Melbourne/Sydney (AEST) and Bengaluru (IST)."
-                />
-                <p style={{ color: 'var(--www-text-2)', lineHeight: '22px', marginTop: 10 }}>
-                  {followTheSun.description}
-                </p>
+          <SectionToolbar
+            title={collaboration.title}
+            methodology="Delivery coordination across onshore leads and offshore engineering pods throughout 2026."
+          />
+          <p className="yir-sec-intro">{collaboration.description}</p>
 
-                <div style={{ marginTop: 18, display: 'grid', gap: 10 }}>
-                  {followTheSun.hubs.map((hub) => (
-                    <div
-                      key={hub.name}
-                      style={{
-                        padding: '11px 14px',
-                        borderRadius: 8,
-                        background: 'var(--mk-card-elevated)',
-                        border: '1px solid var(--yir-rule)',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: 10,
-                      }}
-                    >
-                      <div>
-                        <div style={{ fontWeight: 500, color: 'var(--mk-fg-strong)', fontSize: 14 }}>{hub.name}</div>
-                        <div className="mono" style={{ fontSize: 11, color: 'var(--www-text-3)' }}>{hub.window}</div>
-                      </div>
-                      <div className="mono" style={{ fontSize: 12, color: '#ff8a4c', textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                        {hub.changes} · {hub.points}
-                      </div>
-                    </div>
-                  ))}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: 16,
+            }}
+          >
+            {collaboration.highlights.map((item) => (
+              <div key={item.label} className="yir-card">
+                <div className="mono" style={{ fontSize: 11, color: 'var(--mk-accent)', marginBottom: 6, textTransform: 'uppercase' }}>
+                  {item.label}
+                </div>
+                <div style={{ fontSize: 20, fontWeight: 500, color: 'var(--mk-fg-strong)' }}>
+                  {item.value}
                 </div>
               </div>
-
-              <div className="yir-deepdive__eclipse-bg">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <span style={{ fontWeight: 500, color: '#fff' }}>24h UTC Operations Load</span>
-                  <span className="mono" style={{ fontSize: 12, color: '#ff8a4c' }}>AEST + IST Handover</span>
-                </div>
-
-                <div className="yir-vbars" style={{ height: 170 }}>
-                  {followTheSun.utcLoad.map((val, i) => (
-                    <div key={followTheSun.utcLabels[i]} className="yir-vbar-col">
-                      <span className="yir-vbar-val mono" style={{ color: 'rgba(255,255,255,0.72)' }}>{val}%</span>
-                      <div className="yir-vbar-track" style={{ background: 'rgba(255,255,255,0.06)' }}>
-                        <div
-                          className="yir-vbar-fill"
-                          style={{
-                            height: `${val}%`,
-                            background: i <= 6 ? '#ff5e1f' : '#60a5fa',
-                          }}
-                        />
-                      </div>
-                      <span className="yir-vbar-lbl mono" style={{ color: 'rgba(255,255,255,0.68)' }}>
-                        {followTheSun.utcLabels[i]}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ display: 'flex', gap: 18, marginTop: 14, fontSize: 11.5 }} className="mono">
-                  <span style={{ color: '#ff5e1f' }}>■ Core AEST + IST Window</span>
-                  <span style={{ color: '#60a5fa' }}>■ Off-Peak Maintenance</span>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
