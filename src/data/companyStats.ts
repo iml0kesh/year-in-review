@@ -84,6 +84,42 @@ export const companyStats = {
     copyright: '© 2026 Wipro · nbn SecOps & Vulnerability Management',
   },
 
+  wrapped: {
+    heading: '2026. Every sprint and change counted.',
+    intro:
+      'From closing record story points and shipping safer Prod and Non-Prod changes to clearing thousands of VITs, 2026 was about turning engineering discipline into measurable impact.',
+    subheading: 'Our biggest wins, at a glance',
+    posterKicker: '2026 WRAPPED · SECOPS',
+    posterTitleLines: ['OUR', 'BIGGEST', 'WINS OF', '2026'],
+    posterTagline: 'We shipped. We hardened. We raised the bar.',
+    posterSideNote: 'A YEAR OF EXECUTION ON REPEAT',
+    posterFooter: 'KEEP BUILDING · KEEP IMPROVING',
+    panelTitle: 'THE YEAR, BY THE NUMBERS',
+    panelBadge: 'OUR TOP 9 METRICS',
+    bottomBanner: 'The biggest win? Zero P1 SLA breaches across 3,842 Prod & Non-Prod changes.',
+    tracks: [
+      { code: 'METRIC 01', value: '11,480', title: 'STORY POINTS CLOSED', sub: 'Across 26 sprints' },
+      { code: 'METRIC 02', value: '3,842', title: 'CHANGES COMPLETED', sub: '1,412 Prod · 2,430 Non-Prod' },
+      { code: 'METRIC 03', value: '98.6%', title: 'CHANGE SUCCESS RATE', sub: '99.2% Non-Prod · 97.9% Prod' },
+      { code: 'METRIC 04', value: '18,420', title: 'VITS REMEDIATED', sub: 'Critical, High & Medium' },
+      { code: 'METRIC 05', value: '97.4%', title: 'VIT SLA COMPLIANCE', sub: '-62% overdue Criticals' },
+      { code: 'METRIC 06', value: '0', title: 'P1 SLA BREACHES', sub: 'Full-year operational uptime' },
+      { code: 'METRIC 07', value: '21 min', title: 'MEDIAN INCIDENT MTTR', sub: 'Fast triage & containment' },
+      { code: 'METRIC 08', value: '100%', title: 'WINDOW ADHERENCE', sub: 'Onshore & offshore aligned' },
+      { code: 'METRIC 09', value: '+24%', title: 'VELOCITY GROWTH YOY', sub: 'Above 2025 sprint baseline' },
+    ],
+    bulletsHeading: 'A few highlights worth turning up:',
+    bullets: [
+      { strong: '11,480 story points', rest: 'closed across 26 two-week sprints (+24% YoY)' },
+      { strong: '3,842 ServiceNow changes', rest: 'delivered at 99.2% Non-Prod and 97.9% Prod success' },
+      { strong: '18,420 Vulnerable Items (VITs)', rest: 'remediated by the Vuln team at 97.4% SLA' },
+      { strong: 'Zero P1 SLA breaches', rest: 'with a 21-minute median incident MTTR' },
+      { strong: '100% on-time coordination', rest: 'across onshore and offshore teams within target timings' },
+    ],
+    closingNote:
+      'And behind every metric is practical engineering, shared ownership, and momentum we are carrying straight into 2027.',
+  },
+
   overview: {
     title: '2026 in five chapters',
     lede:

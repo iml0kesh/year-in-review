@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavigationShell } from './components/NavigationShell';
 import { HeroEditorial } from './components/HeroEditorial';
+import { YearByNumbers } from './components/YearByNumbers';
 import { OverviewChapters } from './components/OverviewChapters';
 import { ChapterDelivery } from './components/ChapterDelivery';
 import { ChapterAI } from './components/ChapterAI';
@@ -28,6 +29,7 @@ export function App() {
       <main className="yir-main">
         <HeroEditorial />
         <div className="yir-post-hero">
+          <YearByNumbers />
           <OverviewChapters />
           <ChapterDelivery />
           <ChapterAI />
