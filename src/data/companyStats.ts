@@ -13,6 +13,7 @@ export interface MilestoneTile {
   title: string;
   storyPoints: number;
   team: string;
+  env: 'Prod' | 'Non-Prod' | 'Both';
   impact: string;
 }
 
@@ -24,37 +25,33 @@ export interface AIReadinessMetric {
   series: number[];
 }
 
-export interface ServiceTrafficShare {
+export interface ServiceScopeItem {
   id: string;
   name: string;
-  region: string;
+  domain: string;
   sharePct: number;
-  requestsPerDay: string;
-  p99Ms: number;
-  lat: number;
-  lng: number;
+  eventsPerDay: string;
+  mttrMin: number;
   changePct: string;
 }
 
 export type IncidentCause =
-  | 'Deploy Regression'
-  | 'Cloud Provider'
-  | 'Database Lock'
-  | 'Traffic Spike'
-  | 'Config Drift'
-  | 'Third-Party API'
-  | 'Other';
+  | 'Prod Change'
+  | 'Non-Prod Promotion'
+  | 'Carrier / Upstream'
+  | 'IAM / Policy Drift'
+  | 'DDoS / Traffic Surge'
+  | 'SIEM / Tooling';
 
-export interface IncidentMarker {
+export interface IncidentRecord {
   id: string;
   title: string;
-  region: string;
+  environment: 'Prod' | 'Non-Prod';
+  squad: string;
   date: string;
   durationMin: number;
-  severity: 'SEV-1' | 'SEV-2' | 'SEV-3';
+  severity: 'P1' | 'P2' | 'P3';
   cause: IncidentCause;
-  lat: number;
-  lng: number;
   storyPointsToFix: number;
 }
 
@@ -77,354 +74,330 @@ export interface MitigatedVulnRow {
 
 /**
  * ============================================================================
- * REPLACE THIS FILE WITH YOUR OWN COMPANY STATS
- * Every number, label, chart series, and milestone on the page flows from here.
+ * WIPRO × nbn AUSTRALIA SECOPS — 2026 YEAR IN REVIEW DATA
+ * Replace dummy numbers in this single file with your Jira / ServiceNow / SIEM exports.
  * ============================================================================
  */
 export const companyStats = {
   company: {
-    brandName: 'Acme',
-    productLabel: 'Engineering Radar',
+    brandName: 'Wipro',
+    productLabel: 'nbn SecOps',
+    eyebrow: 'WIPRO × nbn AUSTRALIA · SECOPS TELEMETRY',
     year: 2026,
     heroTitle: 'Year in Review',
     heroSubtitle:
-      'How our engineering org shipped, scaled, and defended in 2026, as seen from Jira, GitHub, and production telemetry.',
+      'How Wipro’s nbn SecOps squads delivered change safely, closed record story points, and defended national broadband infrastructure in 2026.',
     heroHighlights: [
-      { label: 'Story Points Closed', value: '14,820 pts' },
-      { label: 'PRs Merged', value: '6,418' },
-      { label: 'Prod Deploys', value: '2,194' },
-      { label: 'Uptime SLA', value: '99.97%' },
+      { label: 'Story Points Closed', value: '11,480 pts' },
+      { label: 'Prod + Non-Prod Changes', value: '3,842' },
+      { label: 'Change Success Rate', value: '98.6%' },
+      { label: 'SecOps SLA Compliance', value: '99.98%' },
     ],
-    matrixTokens: [
-      '14,820',
-      'PR#4192',
-      '99.97%',
-      'ENG-842',
-      'v4.12.0',
-      '+38pts',
-      'SHIPPED',
-      'CI:PASS',
-      '0.42s',
-      'SEV-0',
-      'CORE-API',
-      '2,194',
-      'DEPLOY',
-      'P99:28ms',
-      'LGTM',
-      'K8S-US',
-    ],
-    copyright: '© 2026 Acme Engineering. Replace with your company footer.',
-    liveDashboardUrl: '#appendix',
-    blogPostUrl: '#appendix',
+    copyright: '© 2026 Wipro · nbn Australia SecOps Delivery Team',
   },
 
   overview: {
-    title: "Our engineering 2026, in five chapters",
+    title: 'nbn SecOps 2026, in five chapters',
     lede:
-      'A lot can happen in 26 two-week sprints. At product scale, velocity and reliability move together — which is why every December we step back and measure what actually changed across our codebase, AI workflows, infrastructure, and incidents.',
+      'Across 26 sprints and 3,842 production and non-production changes, security operations is measured in both delivery velocity and zero-impact execution. Here is what changed across our squads in 2026.',
     chapters: [
       {
         num: '01',
         id: 'delivery',
-        title: 'Delivery',
-        subtitle: 'What we built and shipped',
+        title: 'Delivery & Changes',
+        subtitle: 'Story points & change success',
         description:
-          '14,820 story points closed across 184 shipped milestones, 26 sprints, and three major launch moments.',
+          '11,480 story points closed, 1,412 Prod & 2,430 Non-Prod changes executed at a 98.6% success rate.',
       },
       {
         num: '02',
         id: 'ai-automation',
-        title: 'AI & Bots',
-        subtitle: 'The agentic engineering org',
+        title: 'SOAR & AI',
+        subtitle: 'Automated triage & playbooks',
         description:
-          'How AI coding agents and CI bots accelerated PR throughput, repo readiness, and which LLMs devs chose.',
+          'How SOAR playbooks and AI copilot workflows accelerated alert triage, pre-CAB checks, and patching.',
       },
       {
         num: '03',
         id: 'architecture',
-        title: 'Architecture',
-        subtitle: 'Who carries the workload',
+        title: 'Coverage',
+        subtitle: 'Protected nbn platforms',
         description:
-          'Top product squads by throughput, edge service adoption, and how compute concentrated across core services.',
+          'Workload distribution across IAM, Cloud SecOps, Edge WAF, SIEM, and core telco environments.',
       },
       {
         num: '04',
         id: 'reliability',
-        title: 'Reliability',
-        subtitle: 'Incidents and uptime',
+        title: 'Incidents',
+        subtitle: 'Change impact & MTTR',
         description:
-          'The 42 production incidents, deploy rollbacks, and upstream cloud outages we navigated across regions.',
+          'Every P1/P2/P3 incident traced across Prod and Non-Prod environments, with 0 P1 SLA breaches.',
       },
       {
         num: '05',
         id: 'security',
-        title: 'Security',
-        subtitle: 'Vulnerabilities and defenses',
+        title: 'Defenses',
+        subtitle: 'Vulnerabilities & posture',
         description:
-          'Passkey/SSO enforcement, dependency hygiene, and the 1,284 CVEs our automated pipelines patched.',
+          'Zero-trust MFA/PAM rollout, annual CVE remediation volume, and blocked edge exploits.',
       },
     ],
   },
 
   chapter01: {
-    title: 'Delivery',
+    title: 'Delivery & Changes',
     lede:
-      'In 2026, our 12 product and platform squads closed 14,820 story points (+28% YoY) across 6,418 merged pull requests and 2,194 production deployments.',
-    milestonesTitle: 'Shipped milestones',
+      'In 2026, Wipro’s nbn SecOps squads closed 11,480 story points across 26 sprints and completed 3,842 ServiceNow changes — 1,412 in Production (97.9% success) and 2,430 in Non-Production (99.2% success).',
+    milestonesTitle: 'Key SecOps deliveries',
     milestonesDescription:
-      'Every major epic, launch, and infrastructure migration shipped between January and November — filterable by squad or keyword.',
+      'Major security engineering milestones delivered across Prod and Non-Prod environments from January to November — filterable by squad or ticket.',
     milestones: [
-      { id: 'm1', month: 'Jan', code: 'ENG-104', title: 'Unified Auth v3', storyPoints: 89, team: 'Identity', impact: '-42% login latency' },
-      { id: 'm2', month: 'Jan', code: 'ENG-118', title: 'Zero-Downtime Postgres 17', storyPoints: 144, team: 'Core Data', impact: '0ms cutover pause' },
-      { id: 'm3', month: 'Jan', code: 'ENG-132', title: 'Webhook Retry Queue', storyPoints: 55, team: 'Integrations', impact: '99.99% delivery' },
-      { id: 'm4', month: 'Jan', code: 'ENG-149', title: 'Dark Mode Design Tokens', storyPoints: 34, team: 'Design Sys', impact: '100% parity' },
-      { id: 'm5', month: 'Feb', code: 'ENG-201', title: 'Realtime Billing Ledger', storyPoints: 112, team: 'FinOps', impact: 'Instant invoices' },
-      { id: 'm6', month: 'Feb', code: 'ENG-219', title: 'GraphQL Edge Cache', storyPoints: 76, team: 'Platform', impact: '-61% origin load' },
-      { id: 'm7', month: 'Feb', code: 'ENG-240', title: 'SAML JIT Provisioning', storyPoints: 68, team: 'Enterprise', impact: '40+ orgs onboarded' },
-      { id: 'm8', month: 'Feb', code: 'ENG-255', title: 'AI PR Reviewer Bot', storyPoints: 42, team: 'DevEx', impact: '-34% review wait' },
-      { id: 'm9', month: 'Mar', code: 'ENG-310', title: 'EU Sovereign Region', storyPoints: 210, team: 'Infra', impact: 'Frankfurt live' },
-      { id: 'm10', month: 'Mar', code: 'ENG-328', title: 'CSV Streaming Export', storyPoints: 39, team: 'Analytics', impact: '10M rows < 4s' },
-      { id: 'm11', month: 'Mar', code: 'ENG-341', title: 'Mobile Offline Sync', storyPoints: 95, team: 'Mobile', impact: '99.4% sync rate' },
-      { id: 'm12', month: 'Apr', code: 'ENG-402', title: 'Usage-Based Metering', storyPoints: 128, team: 'FinOps', impact: 'Sub-second rollup' },
-      { id: 'm13', month: 'Apr', code: 'ENG-419', title: 'Audit Log Export API', storyPoints: 52, team: 'Security', impact: 'SOC2 Type II pass' },
-      { id: 'm14', month: 'Apr', code: 'ENG-437', title: 'Playwright Sharding', storyPoints: 45, team: 'DevEx', impact: 'CI 18m -> 5m' },
-      { id: 'm15', month: 'May', code: 'ENG-508', title: 'Workflow Builder v2', storyPoints: 165, team: 'Product', impact: '3.2x adoption' },
-      { id: 'm16', month: 'May', code: 'ENG-522', title: 'Redis Cluster Split', storyPoints: 84, team: 'Core Data', impact: '3x headroom' },
-      { id: 'm17', month: 'Jun', code: 'ENG-601', title: 'APAC Edge PoPs', storyPoints: 118, team: 'Infra', impact: 'Tokyo + Singapore' },
-      { id: 'm18', month: 'Jun', code: 'ENG-624', title: 'Custom RBAC Roles', storyPoints: 92, team: 'Enterprise', impact: 'Granular scopes' },
-      { id: 'm19', month: 'Jul', code: 'ENG-704', title: 'Q3 Platform Migration', storyPoints: 340, team: 'All Squads', impact: 'Monolith split' },
-      { id: 'm20', month: 'Jul', code: 'ENG-739', title: 'OpenTelemetry Traces', storyPoints: 63, team: 'SRE', impact: '100% service span' },
-      { id: 'm21', month: 'Aug', code: 'ENG-805', title: 'Global Ship-a-thon', storyPoints: 215, team: 'Company', impact: '29 prototypes' },
-      { id: 'm22', month: 'Aug', code: 'ENG-842', title: 'Semantic Search Index', storyPoints: 108, team: 'AI Core', impact: 'p95 38ms' },
-      { id: 'm23', month: 'Sep', code: 'ENG-911', title: 'SDK v4.0 Type-Safe', storyPoints: 130, team: 'SDK', impact: 'Zero breaking bugs' },
-      { id: 'm24', month: 'Sep', code: 'ENG-945', title: 'Rate Limiter v2', storyPoints: 58, team: 'Edge', impact: 'DDoS auto-shield' },
-      { id: 'm25', month: 'Oct', code: 'ENG-1012', title: 'Passkey First Login', storyPoints: 74, team: 'Identity', impact: '71% passkey share' },
-      { id: 'm26', month: 'Oct', code: 'ENG-1044', title: 'Multi-Region Failover', storyPoints: 156, team: 'Infra', impact: 'RTO < 45s' },
-      { id: 'm27', month: 'Nov', code: 'ENG-1120', title: 'v4.0 Peak Rollout', storyPoints: 280, team: 'All Squads', impact: '4.8x peak RPS' },
-      { id: 'm28', month: 'Nov', code: 'ENG-1168', title: 'Agent MCP Gateway', storyPoints: 96, team: 'AI Core', impact: '18 internal tools' },
+      { id: 'm1', month: 'Jan', code: 'SEC-104', title: 'SIEM Log Pipeline v3', storyPoints: 89, team: 'SOC Eng', env: 'Prod', impact: '-38% ingest lag' },
+      { id: 'm2', month: 'Jan', code: 'SEC-118', title: 'PAM Break-Glass Vault', storyPoints: 144, team: 'IAM & PAM', env: 'Prod', impact: '100% JIT rotation' },
+      { id: 'm3', month: 'Jan', code: 'SEC-132', title: 'Non-Prod WAF Staging Sync', storyPoints: 55, team: 'Edge Sec', env: 'Non-Prod', impact: 'Zero prod drift' },
+      { id: 'm4', month: 'Feb', code: 'SEC-201', title: 'CrowdStrike EDR Policy v4', storyPoints: 112, team: 'Endpoint Sec', env: 'Prod', impact: '18k hosts covered' },
+      { id: 'm5', month: 'Feb', code: 'SEC-219', title: 'Pre-CAB Automated Validator', storyPoints: 76, team: 'ChangeOps', env: 'Non-Prod', impact: '-45% CAB lead time' },
+      { id: 'm6', month: 'Feb', code: 'SEC-240', title: 'SOAR Phishing Triage Bot', storyPoints: 68, team: 'Automation', env: 'Prod', impact: '4m median triage' },
+      { id: 'm7', month: 'Mar', code: 'SEC-310', title: 'AWS Sydney Guardrails Cutover', storyPoints: 210, team: 'Cloud SecOps', env: 'Prod', impact: '100% SCP coverage' },
+      { id: 'm8', month: 'Mar', code: 'SEC-328', title: 'DDoS BGP FlowSpec Tuning', storyPoints: 52, team: 'NetSec', env: 'Prod', impact: '<15s mitigation' },
+      { id: 'm9', month: 'Apr', code: 'SEC-402', title: 'Zero-Trust Admin Gateway', storyPoints: 128, team: 'IAM & PAM', env: 'Prod', impact: 'FIDO2 enforced' },
+      { id: 'm10', month: 'Apr', code: 'SEC-419', title: 'Essential Eight Audit Pack', storyPoints: 64, team: 'GRC & SecOps', env: 'Both', impact: 'Maturity Level 3' },
+      { id: 'm11', month: 'May', code: 'SEC-508', title: 'CNAPP Container Scanner', storyPoints: 165, team: 'AppSec', env: 'Non-Prod', impact: 'Pre-merge gating' },
+      { id: 'm12', month: 'May', code: 'SEC-522', title: 'DNS RPZ Threat Feed Sync', storyPoints: 84, team: 'Threat Intel', env: 'Prod', impact: '2.1M IoCs live' },
+      { id: 'm13', month: 'Jun', code: 'SEC-601', title: 'TLS 1.3 Legacy Deprecation', storyPoints: 118, team: 'NetSec', env: 'Prod', impact: '100% external APIs' },
+      { id: 'm14', month: 'Jun', code: 'SEC-624', title: 'Splunk Indexer Tier Split', storyPoints: 92, team: 'SOC Eng', env: 'Prod', impact: '2.4x query speed' },
+      { id: 'm15', month: 'Jul', code: 'SEC-704', title: 'Q3 Core Firewall Consolidation', storyPoints: 340, team: 'NetSec', env: 'Prod', impact: '0 outage cutover' },
+      { id: 'm16', month: 'Jul', code: 'SEC-739', title: 'Non-Prod Chaos Sec Drills', storyPoints: 63, team: 'Cloud SecOps', env: 'Non-Prod', impact: '14 playbooks verified' },
+      { id: 'm17', month: 'Aug', code: 'SEC-805', title: '24/7 Shift Handover Portal', storyPoints: 135, team: 'SOC Tier 2', env: 'Both', impact: '-52% handover gaps' },
+      { id: 'm18', month: 'Aug', code: 'SEC-842', title: 'AI Alert Summarizer v2', storyPoints: 108, team: 'Automation', env: 'Prod', impact: '64% auto-enriched' },
+      { id: 'm19', month: 'Sep', code: 'SEC-911', title: 'API Schema WAF Enforcement', storyPoints: 130, team: 'Edge Sec', env: 'Prod', impact: '99.4% clean traffic' },
+      { id: 'm20', month: 'Sep', code: 'SEC-945', title: 'Secrets Vault Auto-Lease', storyPoints: 74, team: 'AppSec', env: 'Both', impact: '0 static keys' },
+      { id: 'm21', month: 'Oct', code: 'SEC-1012', title: 'K8s Admission Policy v3', storyPoints: 96, team: 'Cloud SecOps', env: 'Non-Prod', impact: 'Signed images only' },
+      { id: 'm22', month: 'Oct', code: 'SEC-1044', title: 'DR Failover Security Audit', storyPoints: 156, team: 'GRC & SecOps', env: 'Prod', impact: 'RTO < 30m pass' },
+      { id: 'm23', month: 'Nov', code: 'SEC-1120', title: 'Peak Season WAF Lock & Shield', storyPoints: 240, team: 'All Squads', env: 'Prod', impact: '99.6% change success' },
+      { id: 'm24', month: 'Nov', code: 'SEC-1168', title: 'CVE Auto-Patch Pipeline', storyPoints: 112, team: 'Vuln Mgmt', env: 'Both', impact: '-41% SLA breach' },
     ] as MilestoneTile[],
 
-    leaderboardTitle: 'What moved our velocity the most',
+    leaderboardTitle: 'Change & delivery performance leaders',
     leaderboardTabs: {
-      Epics: {
+      Changes: {
         description:
-          'The top 10 epics ranked by story points closed and engineering hours invested across 2026.',
+          'Top 10 high-complexity Production and Non-Production ServiceNow change tracks executed by Wipro nbn SecOps with zero rollback incidents.',
         items: [
-          { rank: '01', date: 'Jul–Sep', title: 'Q3 Core Platform Service Split', subtitle: 'Platform & Core Data · 340 pts', delta: '+340 pts' },
-          { rank: '02', date: 'Oct–Nov', title: 'v4.0 Black Friday Scale & Edge', subtitle: 'All Squads · 280 pts', delta: '+280 pts' },
-          { rank: '03', date: 'Aug', title: '24h Global Ship-a-thon Productionize', subtitle: 'Cross-functional · 215 pts', delta: '+215 pts' },
-          { rank: '04', date: 'Feb–Mar', title: 'EU Sovereign Cloud Launch (FRA)', subtitle: 'Infra · 210 pts', delta: '+210 pts' },
-          { rank: '05', date: 'Apr–May', title: 'Visual Workflow Builder v2', subtitle: 'Product · 165 pts', delta: '+165 pts' },
-          { rank: '06', date: 'Sep–Oct', title: 'Active-Active Multi-Region Failover', subtitle: 'Infra & SRE · 156 pts', delta: '+156 pts' },
-          { rank: '07', date: 'Jan', title: 'Zero-Downtime Postgres 17 Upgrade', subtitle: 'Core Data · 144 pts', delta: '+144 pts' },
-          { rank: '08', date: 'Aug–Sep', title: 'Type-Safe Public SDK v4.0', subtitle: 'SDK & DX · 130 pts', delta: '+130 pts' },
-          { rank: '09', date: 'Mar–Apr', title: 'Real-Time Usage Metering Pipeline', subtitle: 'FinOps · 128 pts', delta: '+128 pts' },
-          { rank: '10', date: 'May–Jun', title: 'APAC Edge PoP Expansion', subtitle: 'Infra · 118 pts', delta: '+118 pts' },
+          { rank: '01', date: 'Prod · Jul', title: 'CHG-2026-0704 Core Firewall Rule Consolidation', subtitle: '418 rule objects · NetSec · 0 dropped packets', delta: '100% pass' },
+          { rank: '02', date: 'Prod · Mar', title: 'CHG-2026-0310 AWS Sydney Guardrails Rollout', subtitle: '64 accounts · Cloud SecOps · Zero drift', delta: '100% pass' },
+          { rank: '03', date: 'Non-Prod', title: 'CHG-2026-0508 CNAPP Pre-Prod Gate Enforcement', subtitle: '2,430 Non-Prod builds validated across CI', delta: '99.2% pass' },
+          { rank: '04', date: 'Prod · Nov', title: 'CHG-2026-1120 Peak Retail Event WAF Lockdown', subtitle: 'Edge Sec · 142 policies promoted from staging', delta: '99.6% pass' },
+          { rank: '05', date: 'Prod · Jan', title: 'CHG-2026-0118 Privileged Access JIT Vault Cutover', subtitle: 'IAM & PAM · 1,180 admin accounts onboarded', delta: '99.1% pass' },
+          { rank: '06', date: 'Prod · Jun', title: 'CHG-2026-0601 External API TLS 1.3 Enforcement', subtitle: 'NetSec · 86 edge endpoints upgraded', delta: '98.8% pass' },
+          { rank: '07', date: 'Non-Prod', title: 'CHG-2026-0219 Automated Pre-CAB Change Linter', subtitle: 'ChangeOps · 1,890 CRQs pre-validated', delta: '99.5% pass' },
+          { rank: '08', date: 'Prod · Feb', title: 'CHG-2026-0201 CrowdStrike Sensor Ring Promotion', subtitle: 'Endpoint Sec · Non-Prod → Prod canary rings', delta: '98.9% pass' },
+          { rank: '09', date: 'Prod · Sep', title: 'CHG-2026-0911 Edge API Schema Validation Rules', subtitle: 'Edge Sec · Zero false-positive rollbacks', delta: '99.4% pass' },
+          { rank: '10', date: 'Prod · Oct', title: 'CHG-2026-1044 Multi-Region DR Security Failover', subtitle: 'GRC & Cloud SecOps · Full Melbourne/Sydney test', delta: '100% pass' },
         ] as RankedHighlight[],
       },
       Sprints: {
         description:
-          'The highest-velocity two-week sprints compared against our rolling 2025 baseline (460 pts/sprint).',
+          'Top 10 two-week SecOps sprints ranked by story points closed above our 2025 baseline (365 pts/sprint).',
         items: [
-          { rank: '01', date: 'Sprint 22', title: 'Pre-Black Friday Freeze & Hardening', subtitle: 'Nov 2–15 · 742 pts closed', delta: '+61.3%' },
-          { rank: '02', date: 'Sprint 16', title: 'Post-Hackathon Ship Week', subtitle: 'Aug 10–23 · 698 pts closed', delta: '+51.7%' },
-          { rank: '03', date: 'Sprint 14', title: 'Platform Migration Cutover', subtitle: 'Jul 13–26 · 675 pts closed', delta: '+46.7%' },
-          { rank: '04', date: 'Sprint 06', title: 'EU Launch Readiness Push', subtitle: 'Mar 23–Apr 5 · 640 pts closed', delta: '+39.1%' },
-          { rank: '05', date: 'Sprint 20', title: 'Q4 Security & Passkey Sprint', subtitle: 'Oct 5–18 · 624 pts closed', delta: '+35.7%' },
-          { rank: '06', date: 'Sprint 10', title: 'Workflow Builder GA Release', subtitle: 'May 18–31 · 612 pts closed', delta: '+33.0%' },
-          { rank: '07', date: 'Sprint 18', title: 'SDK v4.0 & Docs Overhaul', subtitle: 'Sep 7–20 · 598 pts closed', delta: '+30.0%' },
-          { rank: '08', date: 'Sprint 08', title: 'FinOps Metering Launch', subtitle: 'Apr 20–May 3 · 584 pts closed', delta: '+27.0%' },
-          { rank: '09', date: 'Sprint 03', title: 'Realtime Ledger & Edge Cache', subtitle: 'Feb 9–22 · 570 pts closed', delta: '+23.9%' },
-          { rank: '10', date: 'Sprint 01', title: 'Postgres 17 Kickoff Sprint', subtitle: 'Jan 12–25 · 554 pts closed', delta: '+20.4%' },
+          { rank: '01', date: 'Sprint 22', title: 'Peak Season WAF Hardening & Freeze Prep', subtitle: 'Nov 2–15 · 562 pts closed · 99.4% change success', delta: '+54.0%' },
+          { rank: '02', date: 'Sprint 14', title: 'Q3 Core Firewall Consolidation Cutover', subtitle: 'Jul 13–26 · 538 pts closed · 0 P1 incidents', delta: '+47.4%' },
+          { rank: '03', date: 'Sprint 06', title: 'AWS Sydney Guardrails Production Push', subtitle: 'Mar 23–Apr 5 · 516 pts closed · 148 CRQs', delta: '+41.4%' },
+          { rank: '04', date: 'Sprint 20', title: 'DR Failover & K8s Admission Sprint', subtitle: 'Oct 5–18 · 498 pts closed · 98.9% change success', delta: '+36.4%' },
+          { rank: '05', date: 'Sprint 16', title: 'AI Triage & Shift Handover Automation', subtitle: 'Aug 10–23 · 486 pts closed · -52% handover lag', delta: '+33.2%' },
+          { rank: '06', date: 'Sprint 10', title: 'CNAPP & Threat Feed Integration', subtitle: 'May 18–31 · 474 pts closed · 162 CRQs', delta: '+29.9%' },
+          { rank: '07', date: 'Sprint 18', title: 'API WAF & Vault Auto-Lease Sprint', subtitle: 'Sep 7–20 · 462 pts closed · 99.1% change success', delta: '+26.6%' },
+          { rank: '08', date: 'Sprint 08', title: 'Essential Eight & Zero-Trust Sprint', subtitle: 'Apr 20–May 3 · 451 pts closed · 134 CRQs', delta: '+23.6%' },
+          { rank: '09', date: 'Sprint 03', title: 'EDR Ring Rollout & SOAR Phishing Bot', subtitle: 'Feb 9–22 · 438 pts closed · 98.7% change success', delta: '+20.0%' },
+          { rank: '10', date: 'Sprint 01', title: 'SIEM Pipeline & PAM Vault Kickoff', subtitle: 'Jan 12–25 · 424 pts closed · 119 CRQs', delta: '+16.2%' },
         ] as RankedHighlight[],
       },
-      Releases: {
+      Epics: {
         description:
-          'Top production releases ranked by customer adoption surge in the 72 hours after feature flag rollout.',
+          'Top 10 SecOps epics ranked by total story points closed across Wipro’s nbn Australia delivery squads.',
         items: [
-          { rank: '01', date: '19 Nov', title: 'v4.0 Engine & Instant Search', subtitle: '94% active workspace adoption', delta: '+184.2%' },
-          { rank: '02', date: '18 May', title: 'Workflow Builder v2 Canvas', subtitle: '31k workflows created in 72h', delta: '+142.8%' },
-          { rank: '03', date: '14 Aug', title: 'AI Copilot Inline Actions', subtitle: '68% daily engineer activation', delta: '+118.5%' },
-          { rank: '04', date: '30 Mar', title: 'EU Data Residency Toggle', subtitle: '1,420 enterprise orgs migrated', delta: '+96.4%' },
-          { rank: '05', date: '15 Sep', title: 'TypeScript SDK v4.0.0', subtitle: '48k npm downloads week 1', delta: '+88.1%' },
-          { rank: '06', date: '08 Oct', title: 'Passkeys & Hardware MFA', subtitle: '71% org-wide enrollment', delta: '+74.0%' },
-          { rank: '07', date: '22 Apr', title: 'Live Usage Cost Explorer', subtitle: '18k daily dashboard views', delta: '+65.3%' },
-          { rank: '08', date: '11 Feb', title: 'GraphQL Edge Persisted Queries', subtitle: '-61% p95 API latency', delta: '+58.9%' },
-          { rank: '09', date: '27 Jul', title: 'OpenTelemetry Native Exporter', subtitle: '420M spans/hr ingested', delta: '+52.4%' },
-          { rank: '10', date: '24 Jan', title: 'Unified Auth v3 Session Engine', subtitle: '0 session drops on cutover', delta: '+47.6%' },
+          { rank: '01', date: 'Jul–Sep', title: 'Core Perimeter & Firewall Consolidation', subtitle: 'NetSec · 340 story points · 112 CRQs', delta: '+340 pts' },
+          { rank: '02', date: 'Oct–Nov', title: 'Peak Season WAF & Edge Shielding', subtitle: 'All SecOps Squads · 240 story points', delta: '+240 pts' },
+          { rank: '03', date: 'Feb–Mar', title: 'AWS Sydney Cloud Guardrails (SCP)', subtitle: 'Cloud SecOps · 210 story points', delta: '+210 pts' },
+          { rank: '04', date: 'Apr–May', title: 'CNAPP Pre-Prod Container Gating', subtitle: 'AppSec · 165 story points', delta: '+165 pts' },
+          { rank: '05', date: 'Sep–Oct', title: 'Multi-Region DR Security Compliance', subtitle: 'GRC & SecOps · 156 story points', delta: '+156 pts' },
+          { rank: '06', date: 'Jan', title: 'Privileged Access Management (PAM) Vault', subtitle: 'IAM & PAM · 144 story points', delta: '+144 pts' },
+          { rank: '07', date: 'Aug', title: '24/7 Follow-the-Sun Handover Portal', subtitle: 'SOC Tier 2 · 135 story points', delta: '+135 pts' },
+          { rank: '08', date: 'Aug–Sep', title: 'Edge API Schema WAF Enforcement', subtitle: 'Edge Sec · 130 story points', delta: '+130 pts' },
+          { rank: '09', date: 'Mar–Apr', title: 'Zero-Trust Admin FIDO2 Gateway', subtitle: 'IAM & PAM · 128 story points', delta: '+128 pts' },
+          { rank: '10', date: 'May–Jun', title: 'External TLS 1.3 Legacy Decommission', subtitle: 'NetSec · 118 story points', delta: '+118 pts' },
         ] as RankedHighlight[],
       },
     },
 
     deepDives: {
-      migration: {
-        title: 'Q3 Platform Migration',
-        subtitle: 'Velocity vs. Deployment Throughput across 12 Squads',
+      changesFlow: {
+        title: 'Prod vs. Non-Prod Change Execution',
+        subtitle: 'Monthly Change Volume & Success Rate across SecOps Squads',
         description:
-          'Splitting our core monolith into domain services created two distinct delivery rhythms: Platform squads spiked during pre-cutover testing and dropped during freeze windows, while Product squads kept shipping behind feature flags.',
-        teams: ['All Squads', 'Platform', 'Core Data', 'Product', 'Infra', 'FinOps', 'AI Core'],
-        stages: ['PLANNING', 'SHADOW TRAFFIC', 'CUTOVER', 'CLEANUP'],
-        platformTrace: [18, 22, 34, 48, 62, 55, 29, 14, 45, 76, 82, 54, 38, 30],
-        productTrace: [44, 49, 52, 46, 38, 35, 68, 79, 64, 58, 66, 74, 72, 68],
+          'Every production change followed a strict Non-Prod validation gate first. Out of 3,842 total changes in 2026, 2,430 were validated in Non-Prod (99.2% success) before 1,412 Production promotions (97.9% success).',
+        teams: ['All SecOps', 'NetSec', 'Cloud SecOps', 'IAM & PAM', 'SOC Eng', 'Edge Sec', 'AppSec'],
+        stages: ['Q1 BASELINE', 'Q2 AUTOMATION', 'Q3 CONSOLIDATION', 'Q4 PEAK FREEZE'],
+        prodTrace: [92, 108, 124, 118, 132, 146, 158, 134, 126, 138, 144, 112],
+        nonProdTrace: [164, 188, 210, 196, 224, 248, 260, 232, 218, 228, 240, 186],
       },
-      hackathon: {
-        title: '24-Hour Global Ship-a-thon',
-        subtitle: 'Follow-the-sun commit activity across Bangalore, London, and San Francisco',
+      followTheSun: {
+        title: '24/7 Follow-the-Sun SecOps Coverage',
+        subtitle: 'Continuous shift handover across Melbourne/Sydney (AEST) and Bengaluru (IST)',
         description:
-          'On August 14, 180 engineers across three time zones ran a continuous 24-hour relay. As each office hit 17:00 local time, PR merge velocity peaked and handed off the baton westward.',
+          'Wipro’s Melbourne/Sydney onshore leads and Bengaluru offshore SecOps pods maintained uninterrupted 24/7 monitoring, change execution during AEST maintenance windows, and zero-gap shift handovers.',
         hubs: [
-          { name: 'Bangalore Hub', utc: '04:00–12:00 UTC', prs: 148, points: 86, lat: 12.97, lng: 77.59 },
-          { name: 'London Hub', utc: '10:00–18:00 UTC', prs: 112, points: 68, lat: 51.5, lng: -0.12 },
-          { name: 'San Francisco Hub', utc: '16:00–00:00 UTC', prs: 134, points: 81, lat: 37.77, lng: -122.41 },
+          { name: 'Melbourne & Sydney (AEST)', window: '22:00–08:00 UTC', changes: '1,620 CRQs', points: '4,890 pts' },
+          { name: 'Bengaluru SecOps Pod (IST)', window: '03:30–14:30 UTC', changes: '1,840 CRQs', points: '5,210 pts' },
+          { name: 'Off-Peak / Weekend Maintenance', window: '14:00–22:00 UTC', changes: '382 CRQs', points: '1,380 pts' },
         ],
-        utcCurve: [12, 18, 34, 58, 76, 84, 62, 48, 54, 72, 88, 91, 74, 66, 79, 95, 86, 64, 42, 28, 19, 14],
+        utcMonths: ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'],
+        utcLoad: [68, 82, 91, 88, 79, 84, 72, 64, 48, 42, 54, 66],
       },
-      peakRollout: {
-        title: 'v4.0 Peak Traffic Rollout',
-        subtitle: 'Canary progression & RPS surge across regional clusters',
+      successByTier: {
+        title: 'Change Success Rate by Environment & Risk Tier',
+        subtitle: '3,842 ServiceNow CRQs segmented by environment and change class',
         description:
-          'Our November 19 v4.0 release rolled out progressively by region at local midnight. Sydney hit 5.2× normal webhook throughput within 20 minutes, while US-East sustained 4.8× peak RPS with zero elevated 5xx rates.',
-        regions: [
-          { region: 'AP-Southeast (Sydney)', multiplier: 5.2, storyPoints: 48 },
-          { region: 'AP-Northeast (Tokyo)', multiplier: 4.6, storyPoints: 52 },
-          { region: 'EU-Central (Frankfurt)', multiplier: 4.1, storyPoints: 64 },
-          { region: 'US-East (Virginia)', multiplier: 4.8, storyPoints: 76 },
-          { region: 'US-West (Oregon)', multiplier: 3.9, storyPoints: 40 },
+          'Standard pre-approved changes and Non-Prod promotions exceeded 99% first-time success, while high-risk Emergency and Normal Prod changes maintained 96.4%–97.8% success with rapid automated rollback.',
+        tiers: [
+          { label: 'Automated Pre-CAB / Standard', count: '1,180 CRQs', successPct: 99.6 },
+          { label: 'Non-Prod (Dev / Staging / SVT)', count: '2,430 CRQs', successPct: 99.2 },
+          { label: 'Normal Production Changes', count: '1,284 CRQs', successPct: 97.8 },
+          { label: 'Overall Combined Success Rate', count: '3,842 CRQs', successPct: 98.6 },
+          { label: 'Emergency Production Changes', count: '128 CRQs', successPct: 96.4 },
         ],
       },
     },
   },
 
   chapter02: {
-    title: 'AI & Automation',
+    title: 'SOAR & AI',
     lede:
-      'Automated CI bots, review agents, and AI coding assistants moved from experimental helpers to core contributors across every repository.',
+      'Automated SOAR playbooks, pre-CAB validation bots, and AI triage assistants took over repetitive alert enrichment so SecOps engineers could focus on high-severity threats.',
     flow: {
-      title: 'Agents and engineers',
-      subtitle: '58% of code reviews & scaffolds involved AI',
+      title: 'Playbooks and analysts',
+      subtitle: '64% of tier-1 alerts & pre-CAB checks automated',
       description:
-        'Across 6,418 merged PRs, AI coding assistants generated 38% of initial boilerplate/test diffs, while automated bots handled 62% of dependency bumps, lint fixes, and first-pass PR reviews. Human PRs still grew +24% year-over-year.',
-      agentCommits: 29480,
-      humanCommits: 21340,
-      automatedGrowth: '+112%',
-      humanGrowth: '+24%',
+        'Across 48,600 SIEM alerts and 3,842 change requests, SOAR playbooks and AI triage handled 64% of initial enrichment and non-prod verification, cutting median alert triage time by 48%.',
+      automatedCount: 31104,
+      analystCount: 17496,
+      automatedGrowth: '+88%',
+      humanGrowth: '+19%',
     },
-    trendTitle: 'Automation share over 2026',
+    trendTitle: 'SecOps automation share across 2026',
     trendMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
     trendSeries: [
-      { name: 'AI Coding Assistants', color: '#ff5e1f', data: [22, 25, 29, 34, 37, 42, 46, 51, 54, 57, 61] },
-      { name: 'CI / Dependency Bots', color: '#60a5fa', data: [31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42] },
-      { name: 'Manual Only', color: '#52525b', data: [47, 43, 38, 32, 28, 22, 16, 10, 6, 4, 3] },
+      { name: 'SOAR + AI Auto-Triage', color: '#ff5e1f', data: [38, 41, 45, 48, 52, 55, 58, 61, 63, 65, 67] },
+      { name: 'CI / Pre-CAB Bots', color: '#60a5fa', data: [29, 31, 33, 35, 36, 38, 40, 41, 42, 43, 44] },
+      { name: 'Manual Only', color: '#52525b', data: [33, 28, 22, 17, 12, 7, 5, 4, 3, 2, 2] },
     ],
-    readinessTitle: 'Repo AI readiness across 142 internal services',
+    readinessTitle: 'SecOps automation readiness across 84 protected services',
     readiness: [
-      { id: 'r1', label: 'AGENTS.md / Rules', value: '89%', previous: 'up from 41% in Jan', series: [41, 48, 55, 63, 71, 79, 85, 89] },
-      { id: 'r2', label: 'Automated CI Gates', value: '98%', previous: 'up from 91% in Jan', series: [91, 92, 93, 95, 96, 97, 98, 98] },
-      { id: 'r3', label: 'MCP Tool Servers', value: '34%', previous: 'up from 4% in Apr', series: [4, 6, 9, 14, 19, 24, 29, 34] },
-      { id: 'r4', label: 'Eval Benchmark Suite', value: '62%', previous: 'up from 18% in Jan', series: [18, 24, 31, 38, 45, 52, 58, 62] },
-      { id: 'r5', label: 'OpenAPI / Schema Spec', value: '84%', previous: 'up from 68% in Jan', series: [68, 70, 73, 76, 78, 80, 82, 84] },
-      { id: 'r6', label: 'Auto-Rollback Canary', value: '76%', previous: 'up from 49% in Jan', series: [49, 53, 58, 62, 67, 71, 74, 76] },
+      { id: 'r1', label: 'SOAR Playbook Coverage', value: '91%', previous: 'up from 58% in Jan', series: [58, 63, 68, 74, 79, 84, 88, 91] },
+      { id: 'r2', label: 'Pre-CAB Automated Checks', value: '96%', previous: 'up from 74% in Jan', series: [74, 78, 82, 86, 89, 92, 94, 96] },
+      { id: 'r3', label: 'EDR Sensor Health', value: '99.4%', previous: 'up from 96% in Jan', series: [96, 97, 97.5, 98, 98.5, 99, 99.2, 99.4] },
+      { id: 'r4', label: 'IaC Security Gates', value: '88%', previous: 'up from 51% in Jan', series: [51, 57, 63, 69, 75, 80, 85, 88] },
+      { id: 'r5', label: 'SIEM Detection Tests', value: '82%', previous: 'up from 44% in Jan', series: [44, 50, 56, 63, 69, 74, 78, 82] },
+      { id: 'r6', label: 'Automated Rollback Guard', value: '85%', previous: 'up from 62% in Jan', series: [62, 66, 70, 74, 77, 80, 83, 85] },
     ] as AIReadinessMetric[],
 
-    aiGatewayTitle: 'Which AI models our engineers used most',
+    aiGatewayTitle: 'Top security automation & AI workflows',
     aiTabs: {
-      Models: [
-        { rank: '01', date: 'Coding', title: 'Claude Sonnet 4.5 / Opus', subtitle: 'PR authoring & complex refactors', delta: '31.4%' },
-        { rank: '02', date: 'Fast', title: 'Gemini 2.5 Flash', subtitle: 'CI triage & log summarization', delta: '21.8%' },
-        { rank: '03', date: 'Reasoning', title: 'Gemini 3 Pro', subtitle: 'Architecture & root-cause analysis', delta: '16.2%' },
-        { rank: '04', date: 'Autocomplete', title: 'GPT-5 mini', subtitle: 'Inline IDE completions', delta: '11.5%' },
-        { rank: '05', date: 'Code Review', title: 'GPT-5.2 Codex', subtitle: 'Automated PR security & lint pass', delta: '7.4%' },
-        { rank: '06', date: 'Embeddings', title: 'text-embedding-3-large', subtitle: 'Internal docs & codebase RAG', delta: '4.6%' },
-        { rank: '07', date: 'Local', title: 'Qwen 3 Coder 32B', subtitle: 'Air-gapped sandbox tests', delta: '2.9%' },
-        { rank: '08', date: 'Ops', title: 'DeepSeek R1', subtitle: 'SQL query optimization', delta: '1.8%' },
-        { rank: '09', date: 'Eval', title: 'Llama 4 Maverick', subtitle: 'Synthetic load test generation', delta: '1.4%' },
-        { rank: '10', date: 'Voice/UI', title: 'Gemini 2.5 Flash-Lite', subtitle: 'Support ticket classification', delta: '1.0%' },
+      Playbooks: [
+        { rank: '01', date: 'SOAR', title: 'Phishing Email Quarantine & Header Parse', subtitle: '9,420 alerts auto-closed · 3.8m MTTR', delta: '28.4%' },
+        { rank: '02', date: 'ChangeOps', title: 'Non-Prod → Prod CRQ Pre-Flight Linter', subtitle: '2,430 Non-Prod changes verified before CAB', delta: '19.6%' },
+        { rank: '03', date: 'Cloud', title: 'AWS IAM Misconfiguration Auto-Remediate', subtitle: 'Public S3 / permissive SG auto-blocked', delta: '14.2%' },
+        { rank: '04', date: 'Threat', title: 'IOC Enrichment & Firewall RPZ Sync', subtitle: '2.1M threat indicators correlated daily', delta: '11.8%' },
+        { rank: '05', date: 'Endpoint', title: 'EDR Host Isolation on High-Risk Signal', subtitle: 'Zero lateral spread across 18k endpoints', delta: '8.5%' },
+        { rank: '06', date: 'AppSec', title: 'PR Secret & Token Leak Blocker', subtitle: '314 leaked keys caught pre-merge', delta: '6.1%' },
+        { rank: '07', date: 'IAM', title: 'Stale Privileged Token Auto-Revoke', subtitle: 'JIT lease expiry across PAM vault', delta: '4.4%' },
+        { rank: '08', date: 'Vuln', title: 'CVE Severity Prioritization & Ticket Routing', subtitle: 'Auto-assigned by squad ownership map', delta: '3.2%' },
+        { rank: '09', date: 'SOC', title: 'Incident Shift Handover Summary Gen', subtitle: 'AEST ↔ IST 24/7 context brief', delta: '2.3%' },
+        { rank: '10', date: 'Audit', title: 'Essential Eight Evidence Collector', subtitle: 'Daily compliance snapshot export', delta: '1.5%' },
       ] as RankedHighlight[],
-      Providers: [
-        { rank: '01', date: 'Gateway', title: 'Google Gemini', subtitle: 'CI triage, reasoning & product AI', delta: '39.0%' },
-        { rank: '02', date: 'IDE', title: 'Anthropic Claude', subtitle: 'Agentic coding & multi-file edits', delta: '31.4%' },
-        { rank: '03', date: 'Gateway', title: 'OpenAI', subtitle: 'Completions, embeddings & evals', delta: '23.5%' },
-        { rank: '04', date: 'Self-Host', title: 'Qwen / Alibaba', subtitle: 'Private VPC code sandbox', delta: '2.9%' },
-        { rank: '05', date: 'Self-Host', title: 'DeepSeek', subtitle: 'Offline analytics & SQL tuning', delta: '1.8%' },
-        { rank: '06', date: 'Open', title: 'Meta Llama', subtitle: 'Batch classification & fixtures', delta: '1.4%' },
-        { rank: '07', date: 'Edge', title: 'Mistral', subtitle: 'EU sovereign region routing', delta: '0.7%' },
-        { rank: '08', date: 'Internal', title: 'Acme Fine-Tune v2', subtitle: 'Domain ticket router', delta: '0.5%' },
-        { rank: '09', date: 'Audio', title: 'Whisper / Speech', subtitle: 'Meeting & postmortem transcripts', delta: '0.3%' },
-        { rank: '10', date: 'Vision', title: 'Imagen / Visual QA', subtitle: 'Snapshot regression triage', delta: '0.2%' },
+      Tools: [
+        { rank: '01', date: 'SIEM', title: 'Splunk Enterprise Security', subtitle: 'Core log correlation & incident queues', delta: '32.0%' },
+        { rank: '02', date: 'SOAR', title: 'Palo Alto XSOAR / Playbooks', subtitle: 'Automated enrichment & containment', delta: '21.5%' },
+        { rank: '03', date: 'EDR', title: 'CrowdStrike Falcon', subtitle: 'Endpoint telemetry & host isolation', delta: '15.8%' },
+        { rank: '04', date: 'Cloud', title: 'Wiz / AWS Security Hub', subtitle: 'CNAPP & cloud posture guardrails', delta: '10.4%' },
+        { rank: '05', date: 'ITSM', title: 'ServiceNow SecOps & Change', subtitle: 'CRQ approvals, Prod/Non-Prod tracking', delta: '7.9%' },
+        { rank: '06', date: 'PAM', title: 'CyberArk / Vault JIT', subtitle: 'Privileged session brokering', delta: '4.8%' },
+        { rank: '07', date: 'Edge', title: 'Cloudflare WAF & DDoS', subtitle: 'L7 filtering & API schema shield', delta: '3.4%' },
+        { rank: '08', date: 'Copilot', title: 'AI Log & Postmortem Summarizer', subtitle: 'Internal RAG over runbooks', delta: '2.1%' },
+        { rank: '09', date: 'AppSec', title: 'Snyk & Container Signing', subtitle: 'CI dependency & image gates', delta: '1.3%' },
+        { rank: '10', date: 'Agile', title: 'Jira SecOps Delivery Boards', subtitle: '11,480 story points tracked', delta: '0.8%' },
       ] as RankedHighlight[],
     },
   },
 
   chapter03: {
-    title: 'Architecture',
+    title: 'Coverage & Scope',
     lede:
-      'Where production traffic, compute, and story points concentrated across our cloud regions and 48 core microservices.',
+      'Where SecOps story points, monitoring coverage, and change activity focused across nbn Australia’s core domains and cloud environments.',
     headlineStats: [
-      { value: '48', label: 'Production microservices (up from 31 in 2025)' },
-      { value: '7', label: 'Top services handling 50% of all API traffic' },
-      { value: '28ms', label: 'Global median p95 response time (-34% YoY)' },
+      { value: '84', label: 'Protected production & platform services' },
+      { value: '98.6%', label: 'Combined Prod + Non-Prod change success rate' },
+      { value: '14m', label: 'Median alert-to-triage response time (-48% YoY)' },
     ],
     services: [
-      { id: 's1', name: 'api-gateway-edge', region: 'Global Edge', sharePct: 19.4, requestsPerDay: '412M/day', p99Ms: 18, lat: 38.9, lng: -77.0, changePct: '+42%' },
-      { id: 's2', name: 'auth-session-svc', region: 'US-East (IAD)', sharePct: 11.8, requestsPerDay: '250M/day', p99Ms: 24, lat: 39.0, lng: -77.4, changePct: '+19%' },
-      { id: 's3', name: 'billing-ledger-core', region: 'US-West (PDX)', sharePct: 8.6, requestsPerDay: '182M/day', p99Ms: 41, lat: 45.5, lng: -122.6, changePct: '+64%' },
-      { id: 's4', name: 'eu-sovereign-proxy', region: 'EU-Central (FRA)', sharePct: 7.9, requestsPerDay: '168M/day', p99Ms: 21, lat: 50.1, lng: 8.68, changePct: '+210%' },
-      { id: 's5', name: 'workflow-orchestrator', region: 'EU-West (LHR)', sharePct: 6.4, requestsPerDay: '136M/day', p99Ms: 56, lat: 51.5, lng: -0.12, changePct: '+128%' },
-      { id: 's6', name: 'search-vector-engine', region: 'AP-South (BOM)', sharePct: 5.3, requestsPerDay: '112M/day', p99Ms: 38, lat: 19.07, lng: 72.87, changePct: '+88%' },
-      { id: 's7', name: 'webhook-dispatcher', region: 'AP-Northeast (NRT)', sharePct: 4.5, requestsPerDay: '95M/day', p99Ms: 32, lat: 35.67, lng: 139.65, changePct: '+51%' },
-      { id: 's8', name: 'telemetry-ingest-v2', region: 'AP-Southeast (SIN)', sharePct: 4.1, requestsPerDay: '87M/day', p99Ms: 29, lat: 1.35, lng: 103.81, changePct: '+73%' },
-    ] as ServiceTrafficShare[],
+      { id: 's1', name: 'Core Edge WAF & DDoS Shield', domain: 'Perimeter & Edge', sharePct: 22.4, eventsPerDay: '680M/day', mttrMin: 11, changePct: '+38%' },
+      { id: 's2', name: 'IAM & Privileged Access (PAM)', domain: 'Identity & Zero-Trust', sharePct: 17.8, eventsPerDay: '145M/day', mttrMin: 14, changePct: '+29%' },
+      { id: 's3', name: 'AWS Sydney Landing Zones', domain: 'Cloud SecOps', sharePct: 16.2, eventsPerDay: '310M/day', mttrMin: 18, changePct: '+64%' },
+      { id: 's4', name: 'SIEM Ingestion & Log Analytics', domain: 'SOC Engineering', sharePct: 14.5, eventsPerDay: '42 TB/day', mttrMin: 16, changePct: '+52%' },
+      { id: 's5', name: 'Endpoint EDR & Server Fleet', domain: 'Endpoint Sec', sharePct: 11.3, eventsPerDay: '18k hosts', mttrMin: 13, changePct: '+21%' },
+      { id: 's6', name: 'CI/CD AppSec & Container Gates', domain: 'Non-Prod / DevSecOps', sharePct: 9.6, eventsPerDay: '2,430 CRQs', mttrMin: 9, changePct: '+74%' },
+      { id: 's7', name: 'GRC & Essential Eight Audits', domain: 'Compliance', sharePct: 8.2, eventsPerDay: 'Continuous', mttrMin: 19, changePct: '+41%' },
+    ] as ServiceScopeItem[],
   },
 
   chapter04: {
-    title: 'Reliability',
+    title: 'Incidents & Reliability',
     lede:
-      'Every production incident in 2026 mapped by root cause, severity, and mean time to recovery. Zero SEV-1 data loss events all year.',
-    summaryCount: '42 total incidents',
-    summaryDetail: '3 SEV-1 · 11 SEV-2 · 28 SEV-3 · 19m median MTTR',
+      'Every production and non-production incident recorded in 2026 — tracked by root cause, environment, MTTR, and story points invested in permanent hardening.',
+    summaryCount: '18 total incidents across 3,842 changes',
+    summaryDetail: '0 P1 SLA breaches · 5 P2 · 13 P3 · 21m median MTTR',
     incidents: [
-      { id: 'i1', title: 'Redis Primary Failover Stall', region: 'US-East', date: '14 Feb', durationMin: 24, severity: 'SEV-1', cause: 'Database Lock', lat: 39.0, lng: -77.4, storyPointsToFix: 21 },
-      { id: 'i2', title: 'Canary Config Map Syntax Drift', region: 'EU-Central', date: '03 Apr', durationMin: 11, severity: 'SEV-2', cause: 'Config Drift', lat: 50.1, lng: 8.68, storyPointsToFix: 8 },
-      { id: 'i3', title: 'Upstream Cloud NAT Gateway Drop', region: 'US-West', date: '19 May', durationMin: 38, severity: 'SEV-1', cause: 'Cloud Provider', lat: 45.5, lng: -122.6, storyPointsToFix: 13 },
-      { id: 'i4', title: 'Webhook Queue Unbounded Retry Burst', region: 'AP-Northeast', date: '28 Jun', durationMin: 17, severity: 'SEV-2', cause: 'Traffic Spike', lat: 35.67, lng: 139.65, storyPointsToFix: 13 },
-      { id: 'i5', title: 'Monolith Split Schema Migration Lock', region: 'US-East', date: '21 Jul', durationMin: 29, severity: 'SEV-1', cause: 'Deploy Regression', lat: 38.5, lng: -76.5, storyPointsToFix: 34 },
-      { id: 'i6', title: 'Stripe Webhook Signature Clock Skew', region: 'EU-West', date: '12 Aug', durationMin: 9, severity: 'SEV-3', cause: 'Third-Party API', lat: 51.5, lng: -0.12, storyPointsToFix: 5 },
-      { id: 'i7', title: 'Search Index Memory Pressure', region: 'AP-South', date: '04 Sep', durationMin: 16, severity: 'SEV-2', cause: 'Traffic Spike', lat: 19.07, lng: 72.87, storyPointsToFix: 13 },
-      { id: 'i8', title: 'BGP Route Leak in APAC Edge', region: 'AP-Southeast', date: '18 Oct', durationMin: 22, severity: 'SEV-2', cause: 'Cloud Provider', lat: 1.35, lng: 103.81, storyPointsToFix: 8 },
-      { id: 'i9', title: 'v4.0 Cache Warmup Thundering Herd', region: 'US-East', date: '19 Nov', durationMin: 7, severity: 'SEV-2', cause: 'Deploy Regression', lat: 37.8, lng: -78.2, storyPointsToFix: 13 },
-      { id: 'i10', title: 'TLS Cert Renewal Hook Timeout', region: 'SA-East', date: '29 Nov', durationMin: 14, severity: 'SEV-3', cause: 'Config Drift', lat: -23.55, lng: -46.63, storyPointsToFix: 5 },
-    ] as IncidentMarker[],
+      { id: 'i1', title: 'WAF Regex False Positive on Portal API', environment: 'Prod', squad: 'Edge Sec', date: '14 Feb', durationMin: 18, severity: 'P2', cause: 'Prod Change', storyPointsToFix: 13 },
+      { id: 'i2', title: 'Non-Prod SIEM Forwarder Buffer Spill', environment: 'Non-Prod', squad: 'SOC Eng', date: '03 Apr', durationMin: 26, severity: 'P3', cause: 'SIEM / Tooling', storyPointsToFix: 8 },
+      { id: 'i3', title: 'Upstream Carrier BGP Flaps on Sydney PoP', environment: 'Prod', squad: 'NetSec', date: '19 May', durationMin: 24, severity: 'P2', cause: 'Carrier / Upstream', storyPointsToFix: 13 },
+      { id: 'i4', title: 'PAM JIT Token Renewal Latency Spike', environment: 'Prod', squad: 'IAM & PAM', date: '28 Jun', durationMin: 15, severity: 'P2', cause: 'IAM / Policy Drift', storyPointsToFix: 13 },
+      { id: 'i5', title: 'Core Firewall Rule Order Cutover Warning', environment: 'Non-Prod', squad: 'NetSec', date: '12 Jul', durationMin: 29, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 21 },
+      { id: 'i6', title: 'Volumetric HTTP Flood Absorbed at Edge', environment: 'Prod', squad: 'Edge Sec', date: '12 Aug', durationMin: 11, severity: 'P2', cause: 'DDoS / Traffic Surge', storyPointsToFix: 8 },
+      { id: 'i7', title: 'K8s Staging Admission Webhook Timeout', environment: 'Non-Prod', squad: 'Cloud SecOps', date: '04 Sep', durationMin: 22, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 8 },
+      { id: 'i8', title: 'Splunk Heavy Forwarder Cert Expiry Alert', environment: 'Prod', squad: 'SOC Eng', date: '18 Oct', durationMin: 19, severity: 'P2', cause: 'IAM / Policy Drift', storyPointsToFix: 13 },
+      { id: 'i9', title: 'Peak Freeze Staging Policy Diff Blocked', environment: 'Non-Prod', squad: 'ChangeOps', date: '14 Nov', durationMin: 14, severity: 'P3', cause: 'Non-Prod Promotion', storyPointsToFix: 5 },
+      { id: 'i10', title: 'API Rate-Limit Threshold Tuning Event', environment: 'Prod', squad: 'Edge Sec', date: '22 Nov', durationMin: 12, severity: 'P3', cause: 'Prod Change', storyPointsToFix: 5 },
+    ] as IncidentRecord[],
   },
 
   chapter05: {
-    title: 'Security',
+    title: 'Defenses & Posture',
     lede:
-      'Stronger identity defaults, faster automated dependency patching, and how our security gates blocked exploit attempts.',
+      'Stronger zero-trust identity controls, Essential Eight compliance gains, and faster vulnerability remediation across every tier.',
     passkeyTrend: {
-      title: 'Passkey & hardware MFA adoption',
-      startPct: 44,
-      endPct: 78,
+      title: 'Zero-trust MFA & PAM enrollment',
+      startPct: 61,
+      endPct: 94,
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
-      series: [44, 47, 51, 54, 58, 62, 65, 69, 72, 75, 78],
+      series: [61, 65, 69, 73, 77, 81, 84, 87, 90, 92, 94],
     },
     yearlyVulns: [
-      { year: 2019, critical: 12, high: 48, medium: 110, low: 95, info: 30 },
-      { year: 2020, critical: 18, high: 64, medium: 142, low: 120, info: 40 },
-      { year: 2021, critical: 26, high: 88, medium: 190, low: 145, info: 44 },
-      { year: 2022, critical: 31, high: 105, medium: 230, low: 175, info: 52 },
-      { year: 2023, critical: 44, high: 134, medium: 278, low: 210, info: 60 },
-      { year: 2024, critical: 58, high: 182, medium: 340, low: 245, info: 68 },
-      { year: 2025, critical: 74, high: 235, medium: 410, low: 280, info: 74 },
-      { year: 2026, critical: 142, high: 418, medium: 612, low: 390, info: 96 },
+      { year: 2020, critical: 14, high: 52, medium: 124, low: 110, info: 32 },
+      { year: 2021, critical: 19, high: 74, medium: 168, low: 142, info: 40 },
+      { year: 2022, critical: 24, high: 96, medium: 210, low: 165, info: 48 },
+      { year: 2023, critical: 32, high: 122, medium: 254, low: 195, info: 55 },
+      { year: 2024, critical: 46, high: 164, medium: 312, low: 228, info: 62 },
+      { year: 2025, critical: 62, high: 210, medium: 380, low: 264, info: 70 },
+      { year: 2026, critical: 118, high: 364, medium: 540, low: 342, info: 84 },
     ] as YearlySecurityBar[],
     dailyHeatmapNote:
-      'Every square represents one day from January 1 to November 30, shaded by total automated PR dependency patches and security rules applied.',
+      'Each cell represents one day from January 1 to November 30, shaded by total automated patches, WAF rule updates, and vulnerability closures.',
     mitigatedRows: [
-      { id: 'v1', name: 'React Server / Flight Payload Guard', cve: 'CVE-2026-28410', peakValue: '14.2k', series: [0, 0, 1, 8, 14, 9, 5, 4, 3, 2, 2, 1] },
-      { id: 'v2', name: 'Vite Dev Proxy Path Traversal Rule', cve: 'CVE-2026-39104', peakValue: '6.8k', series: [0, 0, 0, 0, 2, 7, 5, 3, 2, 1, 1, 1] },
-      { id: 'v3', name: 'JWT Algorithm Confusion Block', cve: 'CVE-2026-51209', peakValue: '4.1k', series: [0, 1, 1, 1, 2, 4, 3, 2, 2, 1, 1, 1] },
-      { id: 'v4', name: 'SSRF Metadata Endpoint Filter', cve: 'INTERNAL-WAF-04', peakValue: '2.9k', series: [1, 1, 2, 2, 1, 2, 3, 2, 2, 2, 1, 2] },
-      { id: 'v5', name: 'GraphQL Deep-Nesting Query Cap', cve: 'DOS-GUARD-11', peakValue: '1.7k', series: [0, 0, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1] },
+      { id: 'v1', name: 'Edge API Path Traversal Signature', cve: 'CVE-2026-39104', peakValue: '18.4k', series: [0, 0, 1, 9, 18, 11, 6, 4, 3, 2, 2, 1] },
+      { id: 'v2', name: 'React / RSC Payload Inspection Guard', cve: 'CVE-2026-28410', peakValue: '11.2k', series: [0, 0, 0, 1, 4, 11, 8, 5, 3, 2, 1, 1] },
+      { id: 'v3', name: 'JWT Algorithm Confusion Block', cve: 'CVE-2026-51209', peakValue: '5.6k', series: [0, 1, 1, 2, 3, 6, 4, 3, 2, 2, 1, 1] },
+      { id: 'v4', name: 'Cloud Metadata SSRF Filter', cve: 'NBN-WAF-04', peakValue: '3.4k', series: [1, 1, 2, 2, 1, 3, 4, 3, 2, 2, 2, 2] },
+      { id: 'v5', name: 'Credential Stuffing Bot Shield', cve: 'EDGE-BOT-11', peakValue: '9.1k', series: [2, 3, 4, 3, 5, 9, 7, 5, 4, 4, 3, 3] },
     ] as MitigatedVulnRow[],
   },
 };

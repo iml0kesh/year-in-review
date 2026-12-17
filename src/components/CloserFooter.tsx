@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Github, Globe, Linkedin, Terminal, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe, Shield, Terminal, X } from 'lucide-react';
 import { companyStats } from '../data/companyStats';
 
 interface CloserFooterProps {
@@ -18,16 +18,16 @@ export function CloserFooter({
         {/* Asymmetric Closer */}
         <section className="yir-closer" id="appendix">
           <div className="yir-closer__left">
-            <h2 className="yir-closer__title">See what&apos;s happening now</h2>
-            <p style={{ margin: 0, maxWidth: 440, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
-              The year is over, but our deploys never stop. Plug in your live Jira, Linear, and GitHub metrics in{' '}
+            <h2 className="yir-closer__title">Ready for 2027</h2>
+            <p style={{ margin: 0, maxWidth: 460, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
+              Every metric on this site can be updated with final Wipro × nbn Australia Jira, ServiceNow, and SIEM figures in{' '}
               <code className="mono" style={{ fontSize: 13, color: 'var(--mk-accent)' }}>
                 src/data/companyStats.ts
               </code>
               .
             </p>
             <button type="button" className="yir-cta-pill" onClick={onOpenAppendix}>
-              <span>Inspect Data Schema</span>
+              <span>View Metrics Appendix</span>
               <ArrowRight size={15} />
             </button>
           </div>
@@ -38,7 +38,7 @@ export function CloserFooter({
                 Appendix
               </h3>
               <p style={{ margin: '0 0 14px', color: 'var(--www-text-2)', fontSize: 14 }}>
-                Raw sprint counts, story point totals, and methodology notes across all five chapters.
+                Story points closed, Prod vs. Non-Prod change counts, and methodology across all five SecOps chapters.
               </p>
               <button
                 type="button"
@@ -52,17 +52,17 @@ export function CloserFooter({
                   gap: 6,
                 }}
               >
-                <span>Read the appendix</span>
+                <span>Open summary schema</span>
                 <ArrowRight size={14} />
               </button>
             </div>
 
             <div className="yir-closer__card">
               <h3 className="yir-h3" style={{ fontSize: 22, marginBottom: 10 }}>
-                On the engineering blog
+                Executive presentation
               </h3>
               <p style={{ margin: '0 0 14px', color: 'var(--www-text-2)', fontSize: 14 }}>
-                Customize this section to link to your company&apos;s annual engineering retrospective post.
+                Built for client QBRs and annual Wipro × nbn Australia SecOps reviews.
               </p>
               <a
                 href="#top"
@@ -85,38 +85,35 @@ export function CloserFooter({
         {/* Bottom Footer */}
         <footer className="yir-footer">
           <div className="yir-footer__socials">
-            <a href="#top" className="yir-social-btn" aria-label="GitHub">
-              <Github size={15} />
+            <a href="#top" className="yir-social-btn" aria-label="SecOps Portal">
+              <Shield size={15} />
             </a>
-            <a href="#top" className="yir-social-btn" aria-label="Engineering Portal">
+            <a href="#top" className="yir-social-btn" aria-label="Telemetry CLI">
               <Terminal size={15} />
             </a>
-            <a href="#top" className="yir-social-btn" aria-label="LinkedIn">
-              <Linkedin size={15} />
-            </a>
-            <a href="#top" className="yir-social-btn" aria-label="Website">
+            <a href="#top" className="yir-social-btn" aria-label="Overview">
               <Globe size={15} />
             </a>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', alignItems: 'center' }}>
             <span>{companyStats.company.copyright}</span>
-            <a href="#delivery">Delivery</a>
-            <a href="#ai-automation">AI &amp; Bots</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#reliability">Reliability</a>
-            <a href="#security">Security</a>
+            <a href="#delivery">Delivery &amp; Changes</a>
+            <a href="#ai-automation">SOAR &amp; AI</a>
+            <a href="#architecture">Coverage</a>
+            <a href="#reliability">Incidents</a>
+            <a href="#security">Defenses</a>
           </div>
         </footer>
       </div>
 
-      {/* Appendix & Data Schema Modal */}
+      {/* Appendix Modal */}
       {appendixOpen && (
         <div className="yir-modal-backdrop" onClick={onCloseAppendix}>
           <div className="yir-modal" style={{ maxWidth: 680, maxHeight: '85vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <span className="mono" style={{ fontSize: 12, color: 'var(--mk-accent)' }}>
-                APPENDIX · COMPANY TELEMETRY SUMMARY
+                APPENDIX · WIPRO × nbn AUSTRALIA SECOPS
               </span>
               <button type="button" onClick={onCloseAppendix} aria-label="Close appendix">
                 <X size={18} />
@@ -126,8 +123,9 @@ export function CloserFooter({
               2026 Appendix &amp; Data Mapping
             </h3>
             <p style={{ color: 'var(--www-text-2)', marginBottom: 16 }}>
-              All charts, leaderboards, and deep dives are driven by a single typed data object in{' '}
-              <code className="mono" style={{ color: 'var(--mk-accent)' }}>src/data/companyStats.ts</code>. Update those arrays with exports from Jira, Linear, GitHub, PagerDuty, and Dependabot/Snyk.
+              Replace the placeholder telemetry in{' '}
+              <code className="mono" style={{ color: 'var(--mk-accent)' }}>src/data/companyStats.ts</code>{' '}
+              with your Jira sprint exports, ServiceNow Prod/Non-Prod change counts, SOAR metrics, and vulnerability totals.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10, marginBottom: 16 }}>
               {companyStats.company.heroHighlights.map((h) => (
@@ -160,13 +158,14 @@ export function CloserFooter({
               }}
             >
 {`// src/data/companyStats.ts
-companyStats.company.heroHighlights   // Top KPI strip (Story points, PRs, Deploys, SLA)
-companyStats.chapter01.milestones       // Mosaic tiles (Jan–Nov epics & ticket IDs)
-companyStats.chapter01.leaderboardTabs  // Top 10 Epics, Sprints & Releases
-companyStats.chapter02.flow / aiTabs    // AI vs Human commits & top LLM models
-companyStats.chapter03.services         // Production services map & p99 latency
-companyStats.chapter04.incidents        // Incident map, causes & MTTR
-companyStats.chapter05.yearlyVulns      // CVE severity breakdown & patch heatmap`}
+companyStats.company.heroHighlights   // Story points, Prod/Non-Prod changes, Success rate, SLA
+companyStats.chapter01.milestones       // Monthly SecOps deliveries with Prod/Non-Prod tags
+companyStats.chapter01.leaderboardTabs  // Top 10 Changes, Sprints & Epics
+companyStats.chapter01.deepDives        // Prod vs Non-Prod trace, AEST/IST handover, Success tiers
+companyStats.chapter02.flow / aiTabs    // SOAR playbooks vs analysts & top workflows
+companyStats.chapter03.services         // Protected nbn platforms & triage MTTR
+companyStats.chapter04.incidents        // Prod & Non-Prod incidents by root cause
+companyStats.chapter05.yearlyVulns      // Vulnerability remediation & mitigated exposures`}
             </pre>
           </div>
         </div>

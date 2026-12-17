@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Search, Layers, Zap, Rocket } from 'lucide-react';
+import { Search, Layers, Zap, GitCommitHorizontal } from 'lucide-react';
 import { companyStats, type MilestoneTile } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
-type LeaderboardTab = 'Epics' | 'Sprints' | 'Releases';
+type LeaderboardTab = 'Changes' | 'Sprints' | 'Epics';
 
 export function ChapterDelivery() {
   const [search, setSearch] = useState('');
   const [selectedMilestone, setSelectedMilestone] = useState<MilestoneTile | null>(null);
-  const [activeTab, setActiveTab] = useState<LeaderboardTab>('Epics');
-  const [selectedTeam, setSelectedTeam] = useState('All Squads');
-  const [utcIndex, setUtcIndex] = useState(14);
+  const [activeTab, setActiveTab] = useState<LeaderboardTab>('Changes');
+  const [selectedTeam, setSelectedTeam] = useState('All SecOps');
 
   const filteredMilestones = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -20,11 +19,11 @@ export function ChapterDelivery() {
         m.title.toLowerCase().includes(q) ||
         m.team.toLowerCase().includes(q) ||
         m.code.toLowerCase().includes(q) ||
-        m.month.toLowerCase().includes(q)
+        m.month.toLowerCase().includes(q) ||
+        m.env.toLowerCase().includes(q)
     );
   }, [search]);
 
-  // Group milestones by month to inject month tiles like Cloudflare Radar
   const mosaicItems = useMemo(() => {
     const out: ({ kind: 'month'; month: string } | { kind: 'tile'; item: MilestoneTile })[] = [];
     let lastMonth = '';
@@ -39,13 +38,12 @@ export function ChapterDelivery() {
   }, [filteredMilestones]);
 
   const currentTab = companyStats.chapter01.leaderboardTabs[activeTab];
-  const { migration, hackathon, peakRollout } = companyStats.chapter01.deepDives;
+  const { changesFlow, followTheSun, successByTier } = companyStats.chapter01.deepDives;
 
-  // Offset traces slightly by selectedTeam for interactive feedback
   const teamMultiplier = useMemo(() => {
-    const idx = migration.teams.indexOf(selectedTeam);
-    return idx <= 0 ? 1 : 0.78 + (idx % 4) * 0.11;
-  }, [selectedTeam, migration.teams]);
+    const idx = changesFlow.teams.indexOf(selectedTeam);
+    return idx <= 0 ? 1 : 0.72 + (idx % 4) * 0.12;
+  }, [selectedTeam, changesFlow.teams]);
 
   const makeSvgPath = (vals: number[], width: number, height: number, maxVal: number) => {
     return vals
@@ -63,7 +61,7 @@ export function ChapterDelivery() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">01</span>
-            <span>Delivery</span>
+            <span>Delivery &amp; Changes</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter01.title}</h2>
           <p className="yir-lede">{companyStats.chapter01.lede}</p>
@@ -74,7 +72,7 @@ export function ChapterDelivery() {
           <SectionToolbar
             title={companyStats.chapter01.milestonesTitle}
             anchorId="milestones"
-            methodology="Aggregated from completed Jira/Linear epics marked Done between Jan 1 and Nov 30, 2026, weighted by finalized story points."
+            methodology="Aggregated from Wipro nbn SecOps Jira epics and linked ServiceNow change requests completed between Jan 1 and Nov 30, 2026."
             rightSlot={
               <div className="yir-search-input">
                 <Search size={14} color="var(--www-text-3)" />
@@ -82,8 +80,8 @@ export function ChapterDelivery() {
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Filter by squad, ticket, or month..."
-                  aria-label="Filter shipped milestones"
+                  placeholder="Filter by squad, Prod/Non-Prod, or ticket..."
+                  aria-label="Filter SecOps deliveries"
                 />
               </div>
             }
@@ -111,7 +109,12 @@ export function ChapterDelivery() {
                         : undefined
                     }
                   >
-                    <span className="yir-mosaic-tile__code">{entry.item.code}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: 6 }}>
+                      <span className="yir-mosaic-tile__code" style={{ fontSize: 9.5 }}>{entry.item.code}</span>
+                      <span className="mono" style={{ fontSize: 9, color: entry.item.env === 'Prod' ? '#22c55e' : '#60a5fa', whiteSpace: 'nowrap' }}>
+                        {entry.item.env}
+                      </span>
+                    </div>
                     <span className="yir-mosaic-tile__label">{entry.item.title}</span>
                     <span className="mono" style={{ fontSize: 10, color: 'var(--www-text-3)' }}>
                       {entry.item.storyPoints} pts
@@ -136,7 +139,7 @@ export function ChapterDelivery() {
               >
                 <div>
                   <span className="mono" style={{ fontSize: 12, color: 'var(--mk-accent)' }}>
-                    {selectedMilestone.code} · {selectedMilestone.month} 2026 · {selectedMilestone.team}
+                    {selectedMilestone.code} · {selectedMilestone.month} 2026 · {selectedMilestone.team} · {selectedMilestone.env}
                   </span>
                   <div style={{ fontSize: 16, fontWeight: 500, color: 'var(--mk-fg-strong)', marginTop: 2 }}>
                     {selectedMilestone.title}
@@ -167,11 +170,11 @@ export function ChapterDelivery() {
           <SectionToolbar
             title={companyStats.chapter01.leaderboardTitle}
             anchorId="velocity-leaders"
-            methodology="Compares story points closed per epic, two-week sprint deltas against the prior year's 460 pt rolling average, and 72-hour post-launch adoption spikes."
+            methodology="Tracks ServiceNow change success rates (Prod vs. Non-Prod), two-week sprint story point velocity vs. 2025 baseline, and highest-volume epics."
             rightSlot={
-              <div className="yir-seg" role="tablist" aria-label="Velocity category">
-                {(['Epics', 'Sprints', 'Releases'] as LeaderboardTab[]).map((tab) => {
-                  const Icon = tab === 'Epics' ? Layers : tab === 'Sprints' ? Zap : Rocket;
+              <div className="yir-seg" role="tablist" aria-label="Delivery category">
+                {(['Changes', 'Sprints', 'Epics'] as LeaderboardTab[]).map((tab) => {
+                  const Icon = tab === 'Changes' ? GitCommitHorizontal : tab === 'Sprints' ? Zap : Layers;
                   return (
                     <button
                       key={tab}
@@ -190,7 +193,7 @@ export function ChapterDelivery() {
             }
           />
 
-          <p style={{ margin: '0 0 18px', color: 'var(--www-text-2)', maxWidth: 660 }}>
+          <p style={{ margin: '0 0 18px', color: 'var(--www-text-2)', maxWidth: 680 }}>
             {currentTab.description}
           </p>
 
@@ -212,26 +215,26 @@ export function ChapterDelivery() {
           </div>
         </div>
 
-        {/* Delivery Deep Dives */}
+        {/* Clean Executive Deep Dives (No overkill spinning animations) */}
         <div id="deep-dives" className="yir-rule-top">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginBottom: 32 }}>
-            <h2 className="yir-h2" style={{ margin: 0 }}>Delivery deep dives</h2>
+            <h2 className="yir-h2" style={{ margin: 0 }}>Change &amp; delivery deep dives</h2>
             <p style={{ margin: 0, maxWidth: 520, color: 'var(--www-text-2)' }}>
-              Three engineering moments stood out above the rest — a zero-downtime monolith split, a 24-hour global ship-a-thon, and our v4.0 peak traffic launch.
+              A closer look at how Prod and Non-Prod changes moved through CAB validation, 24/7 AEST–IST shift coverage, and success rates by risk tier.
             </p>
           </div>
 
-          {/* Deep Dive 1: Pitch Green Scene */}
+          {/* Deep Dive 1: Prod vs Non-Prod Change Execution */}
           <div id="scene-pitch" className="yir-deepdive yir-scene-surface">
             <div className="yir-deepdive__split">
               <div>
                 <SectionToolbar
-                  title={migration.title}
+                  title={changesFlow.title}
                   anchorId="scene-pitch"
-                  methodology="Tracks daily deployment throughput and sprint story-point burn across Platform vs. Product squads during the 14-week Q3 migration."
+                  methodology="Monthly ServiceNow change tickets (CRQs) separated by Production vs. Non-Production environments across all nbn SecOps squads."
                 />
-                <p style={{ color: 'rgba(255,255,255,0.85)', lineHeight: '23px', marginTop: 12 }}>
-                  {migration.description}
+                <p style={{ color: 'rgba(255,255,255,0.86)', lineHeight: '23px', marginTop: 12 }}>
+                  {changesFlow.description}
                 </p>
 
                 <div style={{ marginTop: 22 }}>
@@ -239,7 +242,7 @@ export function ChapterDelivery() {
                     FILTER SQUAD TRACE
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {migration.teams.map((team) => (
+                    {changesFlow.teams.map((team) => (
                       <button
                         key={team}
                         type="button"
@@ -260,36 +263,35 @@ export function ChapterDelivery() {
 
               <div className="yir-deepdive__pitch-bg">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
-                  <span style={{ fontSize: 15, fontWeight: 500, color: '#fff' }}>{migration.subtitle}</span>
+                  <span style={{ fontSize: 15, fontWeight: 500, color: '#fff' }}>{changesFlow.subtitle}</span>
                   <div style={{ display: 'flex', gap: 14, fontSize: 12 }} className="mono">
-                    <span style={{ color: '#ff5e1f' }}>● Platform</span>
-                    <span style={{ color: '#93c5fd' }}>● Product</span>
+                    <span style={{ color: '#ff5e1f' }}>● Prod (97.9%)</span>
+                    <span style={{ color: '#93c5fd' }}>● Non-Prod (99.2%)</span>
                   </div>
                 </div>
 
-                <svg viewBox="0 0 640 230" width="100%" height="230" style={{ overflow: 'visible' }}>
+                <svg viewBox="0 0 640 225" width="100%" height="225" style={{ overflow: 'visible' }}>
                   {[0.25, 0.5, 0.75].map((ratio) => (
                     <line
                       key={ratio}
                       x1="0"
-                      y1={200 * ratio}
+                      y1={195 * ratio}
                       x2="640"
-                      y2={200 * ratio}
+                      y2={195 * ratio}
                       stroke="rgba(255,255,255,0.12)"
                       strokeDasharray="3 4"
                     />
                   ))}
-                  {/* Stage bands */}
-                  {migration.stages.map((st, idx) => {
-                    const x = idx * 160 + 20;
+                  {changesFlow.stages.map((st, idx) => {
+                    const x = idx * 160 + 16;
                     return (
                       <g key={st}>
-                        <rect x={x} y="8" width="110" height="190" fill="rgba(255,255,255,0.035)" rx="4" />
+                        <rect x={x} y="8" width="128" height="186" fill="rgba(255,255,255,0.035)" rx="4" />
                         <text
-                          x={x + 55}
-                          y="222"
+                          x={x + 64}
+                          y="216"
                           textAnchor="middle"
-                          fill="rgba(255,255,255,0.65)"
+                          fill="rgba(255,255,255,0.68)"
                           fontSize="10"
                           fontFamily="JetBrains Mono, monospace"
                         >
@@ -300,13 +302,13 @@ export function ChapterDelivery() {
                   })}
 
                   <path
-                    d={makeSvgPath(migration.productTrace, 640, 195, 100)}
+                    d={makeSvgPath(changesFlow.nonProdTrace, 640, 190, 280)}
                     fill="none"
                     stroke="#93c5fd"
                     strokeWidth="2.4"
                   />
                   <path
-                    d={makeSvgPath(migration.platformTrace, 640, 195, 100)}
+                    d={makeSvgPath(changesFlow.prodTrace, 640, 190, 280)}
                     fill="none"
                     stroke="#ff5e1f"
                     strokeWidth="2.8"
@@ -316,39 +318,40 @@ export function ChapterDelivery() {
             </div>
           </div>
 
-          {/* Deep Dive 2: Midnight Navy / Globe Scene */}
+          {/* Deep Dive 2: Clean 24/7 Follow-the-Sun SecOps Coverage (No spinning globe) */}
           <div id="scene-eclipse" className="yir-deepdive yir-scene-surface">
             <div className="yir-deepdive__split">
               <div>
                 <SectionToolbar
-                  title={hackathon.title}
+                  title={followTheSun.title}
                   anchorId="scene-eclipse"
-                  methodology="Commit timestamps and PR merge events sampled across our three engineering hubs during the August 14 continuous 24-hour relay."
+                  methodology="Aggregated ServiceNow change execution and SIEM alert handovers across Melbourne/Sydney (AEST) and Bengaluru (IST) SecOps pods."
                 />
                 <p style={{ color: 'rgba(255,255,255,0.84)', lineHeight: '23px', marginTop: 12 }}>
-                  {hackathon.description}
+                  {followTheSun.description}
                 </p>
 
                 <div style={{ marginTop: 20, display: 'grid', gap: 10 }}>
-                  {hackathon.hubs.map((hub) => (
+                  {followTheSun.hubs.map((hub) => (
                     <div
                       key={hub.name}
                       style={{
-                        padding: '10px 14px',
+                        padding: '11px 14px',
                         borderRadius: 8,
                         background: 'rgba(255,255,255,0.06)',
                         border: '1px solid rgba(255,255,255,0.12)',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        gap: 10,
                       }}
                     >
                       <div>
                         <div style={{ fontWeight: 500, color: '#fff', fontSize: 14 }}>{hub.name}</div>
-                        <div className="mono" style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)' }}>{hub.utc}</div>
+                        <div className="mono" style={{ fontSize: 11, color: 'rgba(255,255,255,0.62)' }}>{hub.window}</div>
                       </div>
-                      <div className="mono" style={{ fontSize: 12, color: '#ff8a4c' }}>
-                        {hub.prs} PRs · {hub.points} pts
+                      <div className="mono" style={{ fontSize: 12, color: '#ff8a4c', textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                        {hub.changes} · {hub.points}
                       </div>
                     </div>
                   ))}
@@ -356,127 +359,98 @@ export function ChapterDelivery() {
               </div>
 
               <div className="yir-deepdive__eclipse-bg">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <span style={{ fontWeight: 500, color: '#fff' }}>{hackathon.subtitle}</span>
-                  <div className="mono" style={{ fontSize: 13, color: '#ff5e1f' }}>
-                    UTC {String(utcIndex).padStart(2, '0')}:00
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                  <span style={{ fontWeight: 500, color: '#fff' }}>{followTheSun.subtitle}</span>
+                  <span className="mono" style={{ fontSize: 12, color: '#ff8a4c' }}>24h UTC Workload</span>
                 </div>
 
-                {/* Stylized Shaded Globe + Relay Arc */}
-                <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 18px' }}>
-                  <svg viewBox="0 0 260 180" width="260" height="170">
-                    <defs>
-                      <radialGradient id="globeGrad" cx="38%" cy="35%" r="65%">
-                        <stop offset="0%" stopColor="#1e40af" />
-                        <stop offset="65%" stopColor="#0f2557" />
-                        <stop offset="100%" stopColor="#050d21" />
-                      </radialGradient>
-                    </defs>
-                    <circle cx="130" cy="90" r="78" fill="url(#globeGrad)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
-                    <ellipse cx="130" cy="90" rx="78" ry="26" fill="none" stroke="rgba(255,255,255,0.12)" />
-                    <ellipse cx="130" cy="90" rx="34" ry="78" fill="none" stroke="rgba(255,255,255,0.12)" />
-                    <path
-                      d="M174 108 Q132 34 78 82"
-                      fill="none"
-                      stroke="#ff5e1f"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="174" cy="108" r="5" fill="#ff5e1f" />
-                    <circle cx="132" cy="54" r="5" fill="#ffa04d" />
-                    <circle cx="78" cy="82" r="5" fill="#ff5e1f" />
-                    <text x="174" y="124" textAnchor="middle" fill="#fff" fontSize="9" fontFamily="JetBrains Mono, monospace">BLR</text>
-                    <text x="132" y="44" textAnchor="middle" fill="#fff" fontSize="9" fontFamily="JetBrains Mono, monospace">LDN</text>
-                    <text x="78" y="99" textAnchor="middle" fill="#fff" fontSize="9" fontFamily="JetBrains Mono, monospace">SFO</text>
-                  </svg>
-                </div>
-
-                {/* UTC Scrub Curve */}
-                <svg viewBox="0 0 600 130" width="100%" height="130">
-                  <line x1="0" y1="105" x2="600" y2="105" stroke="rgba(255,255,255,0.15)" />
-                  <path
-                    d={hackathon.utcCurve
-                      .map((v, i) => {
-                        const x = (i / (hackathon.utcCurve.length - 1)) * 600;
-                        const y = 105 - (v / 100) * 90;
-                        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-                      })
-                      .join(' ')}
-                    fill="none"
-                    stroke="#ff5e1f"
-                    strokeWidth="2.5"
-                  />
-                  {(() => {
-                    const idx = Math.min(utcIndex, hackathon.utcCurve.length - 1);
-                    const cx = (idx / (hackathon.utcCurve.length - 1)) * 600;
-                    const cy = 105 - (hackathon.utcCurve[idx] / 100) * 90;
+                {/* Minimal UTC Bar Profile (Clean, crisp, zero overkill animation) */}
+                <svg viewBox="0 0 600 180" width="100%" height="180">
+                  {[25, 50, 75].map((pct) => {
+                    const y = 148 - (pct / 100) * 125;
                     return (
-                      <g>
-                        <line x1={cx} y1="10" x2={cx} y2="105" stroke="rgba(255,94,31,0.5)" strokeDasharray="3 3" />
-                        <circle cx={cx} cy={cy} r="5" fill="#ff5e1f" stroke="#fff" strokeWidth="1.5" />
+                      <line key={pct} x1="0" y1={y} x2="600" y2={y} stroke="rgba(255,255,255,0.1)" strokeDasharray="3 3" />
+                    );
+                  })}
+                  {followTheSun.utcLoad.map((val, i) => {
+                    const barW = 34;
+                    const x = 14 + i * 48;
+                    const h = (val / 100) * 125;
+                    const y = 148 - h;
+                    const isPeakWindow = i <= 6;
+                    return (
+                      <g key={followTheSun.utcMonths[i]}>
+                        <rect
+                          x={x}
+                          y={y}
+                          width={barW}
+                          height={h}
+                          rx="3"
+                          fill={isPeakWindow ? '#ff5e1f' : '#60a5fa'}
+                          fillOpacity={0.85}
+                        />
+                        <text
+                          x={x + barW / 2}
+                          y="168"
+                          textAnchor="middle"
+                          fontSize="10"
+                          fontFamily="JetBrains Mono, monospace"
+                          fill="rgba(255,255,255,0.68)"
+                        >
+                          {followTheSun.utcMonths[i]}
+                        </text>
                       </g>
                     );
-                  })()}
+                  })}
                 </svg>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
-                  <span className="mono" style={{ fontSize: 11, color: 'rgba(255,255,255,0.7)' }}>SCRUB UTC HOUR</span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={hackathon.utcCurve.length - 1}
-                    value={utcIndex}
-                    onChange={(e) => setUtcIndex(Number(e.target.value))}
-                    className="yir-slider"
-                    style={{ flex: 1 }}
-                  />
+
+                <div style={{ display: 'flex', gap: 18, marginTop: 10, fontSize: 12 }} className="mono">
+                  <span style={{ color: '#ff5e1f' }}>■ AEST + IST Core Shift Overlap</span>
+                  <span style={{ color: '#60a5fa' }}>■ Off-Peak Maintenance Window</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Deep Dive 3: Sunset Gradient Rollout */}
+          {/* Deep Dive 3: Change Success Rate by Environment & Risk Tier */}
           <div id="scene-sunset" className="yir-deepdive yir-scene-surface">
             <div className="yir-deepdive__split">
               <div>
                 <SectionToolbar
-                  title={peakRollout.title}
+                  title={successByTier.title}
                   anchorId="scene-sunset"
-                  methodology="Peak requests-per-second multiplier recorded over the first 24 hours of regional canary activation on November 19."
+                  methodology="First-attempt change completion without rollback or incident across 3,842 ServiceNow change requests in 2026."
                 />
                 <p style={{ color: 'rgba(255,255,255,0.84)', lineHeight: '23px', marginTop: 12 }}>
-                  {peakRollout.description}
+                  {successByTier.description}
                 </p>
               </div>
 
               <div className="yir-deepdive__sunset-bg">
                 <div style={{ fontSize: 15, fontWeight: 500, color: '#fff', marginBottom: 18 }}>
-                  {peakRollout.subtitle}
+                  {successByTier.subtitle}
                 </div>
-                <div style={{ display: 'grid', gap: 14 }}>
-                  {peakRollout.regions.map((reg) => {
-                    const pct = (reg.multiplier / 5.5) * 100;
-                    return (
-                      <div key={reg.region}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13 }}>
-                          <span style={{ color: '#fff' }}>{reg.region}</span>
-                          <span className="mono" style={{ color: '#ffa04d' }}>
-                            {reg.multiplier.toFixed(1)}× RPS · {reg.storyPoints} pts
-                          </span>
-                        </div>
-                        <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
-                          <div
-                            style={{
-                              width: `${pct}%`,
-                              height: '100%',
-                              borderRadius: 999,
-                              background: 'linear-gradient(90deg, #ff5e1f, #ec60a3)',
-                            }}
-                          />
-                        </div>
+                <div style={{ display: 'grid', gap: 16 }}>
+                  {successByTier.tiers.map((tier) => (
+                    <div key={tier.label}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13 }}>
+                        <span style={{ color: '#fff' }}>{tier.label}</span>
+                        <span className="mono" style={{ color: '#ffa04d' }}>
+                          {tier.successPct.toFixed(1)}% · {tier.count}
+                        </span>
                       </div>
-                    );
-                  })}
+                      <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                        <div
+                          style={{
+                            width: `${tier.successPct}%`,
+                            height: '100%',
+                            borderRadius: 999,
+                            background: 'linear-gradient(90deg, #ff5e1f, #22c55e)',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

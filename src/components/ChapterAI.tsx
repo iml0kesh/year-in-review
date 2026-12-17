@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Bot, Cpu } from 'lucide-react';
+import { ShieldCheck, Workflow } from 'lucide-react';
 import { companyStats } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
 export function ChapterAI() {
   const [hoverMonthIdx, setHoverMonthIdx] = useState<number>(companyStats.chapter02.trendMonths.length - 1);
-  const [aiTab, setAiTab] = useState<'Models' | 'Providers'>('Models');
+  const [aiTab, setAiTab] = useState<'Playbooks' | 'Tools'>('Playbooks');
 
   const { flow, trendMonths, trendSeries, readiness, aiTabs } = companyStats.chapter02;
 
@@ -15,20 +15,20 @@ export function ChapterAI() {
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
             <span className="mono">02</span>
-            <span>AI &amp; Bots</span>
+            <span>SOAR &amp; AI</span>
           </div>
           <h2 className="yir-h2">{companyStats.chapter02.title}</h2>
           <p className="yir-lede">{companyStats.chapter02.lede}</p>
         </div>
 
-        {/* Bots/Agents vs Engineers Flow Diagram */}
+        {/* Playbooks vs Analysts Flow Diagram */}
         <div id="agents-engineers" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
           <div className="yir-deepdive__split">
             <div>
               <SectionToolbar
                 title={flow.title}
                 anchorId="agents-engineers"
-                methodology="Commit authorship and PR review telemetry tagged by IDE agent headers, GitHub App bot actors, and verified developer accounts."
+                methodology="SIEM alert dispositions and ServiceNow pre-CAB verification runs classified by automated SOAR playbook execution vs. SecOps analyst handling."
               />
               <p style={{ color: 'var(--www-text-2)', lineHeight: '22px', marginTop: 12 }}>
                 <strong style={{ color: 'var(--mk-accent)' }}>{flow.subtitle}.</strong> {flow.description}
@@ -39,21 +39,20 @@ export function ChapterAI() {
                   <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
                     {flow.automatedGrowth}
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>AI &amp; Bot commit volume</div>
+                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>SOAR playbook volume</div>
                 </div>
                 <div>
                   <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
                     {flow.humanGrowth}
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Human-authored PRs</div>
+                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Tier-2/3 analyst capacity</div>
                 </div>
               </div>
             </div>
 
-            {/* Iconic Code Window -> Dotted Paths -> Alternating Bot/Human Silhouettes */}
+            {/* Clean SIEM/Ticket Node -> Dotted Paths -> SOAR vs Analyst */}
             <div className="yir-card" style={{ padding: '24px 20px', overflow: 'hidden' }}>
               <svg viewBox="0 0 600 280" width="100%" height="260">
-                {/* Code Window Node */}
                 <rect x="24" y="54" width="136" height="124" rx="8" fill="var(--mk-surface)" stroke="var(--mk-line)" />
                 <line x1="24" y1="74" x2="160" y2="74" stroke="var(--mk-line)" />
                 <circle cx="38" cy="64" r="3.5" fill="#ef4444" />
@@ -72,18 +71,17 @@ export function ChapterAI() {
                   />
                 ))}
 
-                {/* Dotted flow lines fanning out to 10 recipients */}
                 {Array.from({ length: 10 }).map((_, idx) => {
                   const yEnd = 22 + idx * 26;
                   const yStart = 96 + idx * 4.5;
-                  const isBot = idx % 2 === 0 || idx === 3 || idx === 7;
+                  const isAuto = idx % 2 === 0 || idx === 3 || idx === 7;
                   return (
                     <g key={idx}>
                       <path
                         d={`M 164 ${yStart} C 300 ${yStart}, 340 ${yEnd}, 530 ${yEnd}`}
                         fill="none"
-                        stroke={isBot ? '#ff5e1f' : 'var(--www-text-3)'}
-                        strokeOpacity={isBot ? 0.65 : 0.25}
+                        stroke={isAuto ? '#ff5e1f' : 'var(--www-text-3)'}
+                        strokeOpacity={isAuto ? 0.65 : 0.25}
                         strokeWidth="1.6"
                         strokeDasharray="2 5"
                       />
@@ -91,44 +89,43 @@ export function ChapterAI() {
                         cx="552"
                         cy={yEnd}
                         r="9"
-                        fill={isBot ? 'rgba(255,94,31,0.16)' : 'var(--mk-surface)'}
-                        stroke={isBot ? '#ff5e1f' : 'var(--mk-line)'}
+                        fill={isAuto ? 'rgba(255,94,31,0.16)' : 'var(--mk-surface)'}
+                        stroke={isAuto ? '#ff5e1f' : 'var(--mk-line)'}
                       />
                       <text
                         x="552"
                         y={yEnd + 3}
                         textAnchor="middle"
-                        fontSize="9"
+                        fontSize="8.5"
                         fontFamily="JetBrains Mono, monospace"
-                        fill={isBot ? '#ff5e1f' : 'var(--www-text-2)'}
+                        fill={isAuto ? '#ff5e1f' : 'var(--www-text-2)'}
                       >
-                        {isBot ? 'AI' : 'EN'}
+                        {isAuto ? 'SO' : 'AN'}
                       </text>
                     </g>
                   );
                 })}
 
-                {/* Counters underneath code window */}
                 <text x="24" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.agentCommits.toLocaleString()}
+                  {flow.automatedCount.toLocaleString()}
                 </text>
                 <rect x="24" y="232" width="8" height="8" rx="2" fill="#ff5e1f" />
                 <text x="38" y="240" fill="var(--www-text-2)" fontSize="11">
-                  agents &amp; bots
+                  SOAR &amp; AI triage
                 </text>
 
-                <text x="148" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.humanCommits.toLocaleString()}
+                <text x="158" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
+                  {flow.analystCount.toLocaleString()}
                 </text>
-                <rect x="148" y="232" width="8" height="8" rx="2" fill="#7c3a1e" />
-                <text x="162" y="240" fill="var(--www-text-2)" fontSize="11">
-                  engineers
+                <rect x="158" y="232" width="8" height="8" rx="2" fill="#7c3a1e" />
+                <text x="172" y="240" fill="var(--www-text-2)" fontSize="11">
+                  SecOps analysts
                 </text>
               </svg>
             </div>
           </div>
 
-          {/* Monthly Trend Area Chart */}
+          {/* Monthly Automation Share Chart */}
           <div className="yir-card" style={{ marginTop: 28 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <span style={{ fontWeight: 500, color: 'var(--mk-fg-strong)' }}>
@@ -147,7 +144,7 @@ export function ChapterAI() {
 
             <svg viewBox="0 0 700 180" width="100%" height="180" style={{ overflow: 'visible' }}>
               {[20, 40, 60].map((val) => {
-                const y = 150 - (val / 70) * 130;
+                const y = 150 - (val / 75) * 130;
                 return (
                   <g key={val}>
                     <line x1="28" y1={y} x2="690" y2={y} stroke="var(--yir-rule)" />
@@ -162,7 +159,7 @@ export function ChapterAI() {
                 const points = series.data
                   .map((v, i) => {
                     const x = 36 + (i / (trendMonths.length - 1)) * 644;
-                    const y = 150 - (v / 70) * 130;
+                    const y = 150 - (v / 75) * 130;
                     return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
                   })
                   .join(' ');
@@ -202,12 +199,12 @@ export function ChapterAI() {
           </div>
         </div>
 
-        {/* 6-Card Repo AI Readiness Sparkline Grid */}
+        {/* 6-Card SecOps Automation Readiness */}
         <div id="repo-readiness" className="yir-rule-top">
           <SectionToolbar
             title={companyStats.chapter02.readinessTitle}
             anchorId="repo-readiness"
-            methodology="Nightly repository scan across 142 active production services checking for AGENTS.md instructions, MCP tool manifests, and automated eval suites."
+            methodology="Continuous telemetry across 84 protected nbn platforms tracking SOAR playbook enrollment, pre-CAB automated validation, and EDR agent health."
           />
 
           <div
@@ -247,16 +244,16 @@ export function ChapterAI() {
           </div>
         </div>
 
-        {/* AI Gateway Top-10 Models / Providers */}
+        {/* Top Workflows & Security Platforms */}
         <div id="ai-models" className="yir-rule-top">
           <SectionToolbar
             title={companyStats.chapter02.aiGatewayTitle}
             anchorId="ai-models"
-            methodology="Share of successful LLM API calls routed through our internal AI Gateway across developer IDEs, CI pipelines, and product features."
+            methodology="Share of automated SecOps actions and detections across Wipro nbn Australia’s security tooling stack."
             rightSlot={
               <div className="yir-seg">
-                {(['Models', 'Providers'] as const).map((tab) => {
-                  const Icon = tab === 'Models' ? Cpu : Bot;
+                {(['Playbooks', 'Tools'] as const).map((tab) => {
+                  const Icon = tab === 'Playbooks' ? Workflow : ShieldCheck;
                   return (
                     <button
                       key={tab}

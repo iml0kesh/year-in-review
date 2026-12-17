@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavigationShell } from './components/NavigationShell';
-import { HeroCanvas2026 } from './components/HeroCanvas2026';
+import { HeroEditorial } from './components/HeroEditorial';
 import { OverviewChapters } from './components/OverviewChapters';
 import { ChapterDelivery } from './components/ChapterDelivery';
 import { ChapterAI } from './components/ChapterAI';
@@ -26,7 +26,7 @@ export function App() {
       />
 
       <main className="yir-main">
-        <HeroCanvas2026 />
+        <HeroEditorial />
         <OverviewChapters />
         <ChapterDelivery />
         <ChapterAI />
