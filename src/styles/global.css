@@ -277,16 +277,16 @@ button {
   overflow-y: auto;
 }
 
-/* Precision Architectural Hero (No top navbar on desktop) */
+/* Precision Architectural Hero (No top navbar on desktop, strictly full viewport) */
 .yir-hero {
   position: relative;
-  min-height: 100svh;
-  min-height: 680px;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 52px 24px 44px;
+  padding: 56px 24px 48px;
   background:
     radial-gradient(ellipse 95% 28svh at 50% 100%, rgba(255, 94, 31, 0.28), transparent 72%),
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -406,14 +406,14 @@ button {
 
 /* 5-Chapter Overview */
 .yir-cc {
-  max-width: 1264px;
+  max-width: var(--yir-max);
   margin: 0 auto;
-  padding: 96px 24px 80px;
+  padding: 96px 28px 80px;
 }
 
 .yir-cc__header {
-  max-width: 760px;
-  margin: 0 auto 64px;
+  max-width: 720px;
+  margin: 0 auto 60px;
   text-align: center;
 }
 
@@ -437,7 +437,7 @@ button {
 .yir-cc__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 32px 33px;
+  gap: 28px 28px;
 }
 
 @media (max-width: 1024px) {
@@ -458,7 +458,7 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 8px 6px;
+  padding: 8px 4px;
   transition: transform 0.2s ease;
 }
 
@@ -470,7 +470,7 @@ button {
   .yir-cc__item + .yir-cc__item::before {
     content: '';
     position: absolute;
-    left: -17px;
+    left: -14px;
     top: 12px;
     bottom: 12px;
     width: 1px;
@@ -479,9 +479,9 @@ button {
 }
 
 .yir-cc__icon {
-  width: 140px;
-  height: 112px;
-  margin-bottom: 18px;
+  width: 128px;
+  height: 100px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -490,28 +490,32 @@ button {
 .yir-cc__chap {
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  justify-content: center;
+  gap: 6px;
   margin-bottom: 8px;
+  min-height: 26px;
+  white-space: nowrap;
 }
 
 .yir-cc__num {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--www-text-3);
 }
 
 .yir-cc__name {
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 500;
   color: var(--mk-fg-strong);
   letter-spacing: -0.015em;
 }
 
 .yir-cc__sub {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--mk-fg);
+  min-height: 20px;
 }
 
 .yir-cc__desc {
@@ -521,22 +525,30 @@ button {
   color: var(--www-text-2);
 }
 
-/* Main Content Area (with desktop TOC offset) */
+/* Main Content Area (Unified alignment for Overview + Chapters + Footer) */
 .yir-main {
   width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .yir-chapter-wrap {
-    margin-left: var(--yir-toc-space);
-    padding-right: 32px;
+.yir-post-hero {
+  width: 100%;
+}
+
+@media (min-width: 1024px) and (max-width: 1519px) {
+  .yir-post-hero {
+    padding-left: 224px;
+    padding-right: 16px;
   }
+}
+
+.yir-chapter-wrap {
+  width: 100%;
 }
 
 .yir-container {
   max-width: var(--yir-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
 .yir-rule-top {

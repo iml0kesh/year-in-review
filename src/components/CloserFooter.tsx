@@ -18,16 +18,12 @@ export function CloserFooter({
         {/* Asymmetric Closer */}
         <section className="yir-closer" id="appendix">
           <div className="yir-closer__left">
-            <h2 className="yir-closer__title">Ready for 2027</h2>
-            <p style={{ margin: 0, maxWidth: 460, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
-              Replace the placeholder story points, Prod/Non-Prod change counts, and VIT closure figures in{' '}
-              <code className="mono" style={{ fontSize: 13, color: 'var(--mk-accent)' }}>
-                src/data/companyStats.ts
-              </code>
-              .
+            <h2 className="yir-closer__title">Same energy into 2027</h2>
+            <p style={{ margin: 0, maxWidth: 480, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
+              What a year it has been. Thank you to every squad across SecOps, Vulnerability Management, and our client partners for the ownership and resilience shown all year — let&apos;s bring the exact same energy into 2027.
             </p>
             <button type="button" className="yir-cta-pill" onClick={onOpenAppendix}>
-              <span>View Metrics Appendix</span>
+              <span>View 2026 Metrics Appendix</span>
               <ArrowRight size={15} />
             </button>
           </div>
@@ -35,10 +31,13 @@ export function CloserFooter({
           <div className="yir-closer__right">
             <div className="yir-closer__card">
               <h3 className="yir-h3" style={{ fontSize: 22, marginBottom: 10 }}>
-                Appendix
+                Appendix &amp; Data File
               </h3>
               <p style={{ margin: '0 0 14px', color: 'var(--www-text-2)', fontSize: 14 }}>
-                Story points closed, Prod vs. Non-Prod change counts, and methodology across all five SecOps chapters.
+                Update exact story points, Prod/Non-Prod change counts, and VIT numbers in{' '}
+                <code className="mono" style={{ fontSize: 12, color: 'var(--mk-accent)' }}>
+                  src/data/companyStats.ts
+                </code>.
               </p>
               <button
                 type="button"
@@ -59,10 +58,10 @@ export function CloserFooter({
 
             <div className="yir-closer__card">
               <h3 className="yir-h3" style={{ fontSize: 22, marginBottom: 10 }}>
-                Executive presentation
+                Looking ahead to 2027
               </h3>
               <p style={{ margin: '0 0 14px', color: 'var(--www-text-2)', fontSize: 14 }}>
-                Built for client QBRs and annual Wipro × nbn Australia SecOps reviews.
+                Faster Critical VIT closure, zero-impact Prod releases, and continued operational excellence across every sprint.
               </p>
               <a
                 href="#top"

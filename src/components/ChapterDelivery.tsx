@@ -217,9 +217,9 @@ export function ChapterDelivery() {
 
         {/* Clean Executive Deep Dives (No overkill spinning animations) */}
         <div id="deep-dives" className="yir-rule-top">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginBottom: 32 }}>
-            <h2 className="yir-h2" style={{ margin: 0 }}>Change &amp; delivery deep dives</h2>
-            <p style={{ margin: 0, maxWidth: 520, color: 'var(--www-text-2)' }}>
+          <div style={{ marginBottom: 32 }}>
+            <h2 className="yir-h2" style={{ margin: '0 0 12px' }}>Change &amp; delivery deep dives</h2>
+            <p className="yir-lede">
               A closer look at how Prod and Non-Prod changes moved through CAB validation, 24/7 AEST–IST shift coverage, and success rates by risk tier.
             </p>
           </div>

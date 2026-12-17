@@ -86,7 +86,7 @@ export const companyStats = {
     year: 2026,
     heroTitle: 'Year in Review',
     heroSubtitle:
-      'How our SecOps and Vulnerability Management teams closed story points, executed Prod and Non-Prod changes, and remediated VITs in 2026.',
+      'What a year it has been for our SecOps & Vulnerability Management teams — celebrating our 2026 achievements, key adoptions, and carrying the same energy into 2027.',
     heroHighlights: [
       { label: 'Story Points Closed', value: '11,480 pts' },
       { label: 'Prod + Non-Prod Changes', value: '3,842' },
@@ -97,15 +97,15 @@ export const companyStats = {
   },
 
   overview: {
-    title: 'Our 2026, in five chapters',
+    title: 'What a year it has been, in five chapters',
     lede:
-      'Across 26 sprints, 3,842 ServiceNow changes, and 18,420 closed Vulnerable Items (VITs), here is how our delivery and vulnerability teams performed in 2026.',
+      'Across 26 sprints, 3,842 Prod and Non-Prod changes, and 18,420 closed Vulnerable Items (VITs), 2026 was defined by disciplined execution, new operational adoptions, and strong collaboration — setting the momentum for an even bigger 2027.',
     chapters: [
       {
         num: '01',
         id: 'delivery',
         title: 'Story Points',
-        subtitle: 'Sprints, epics & deliveries',
+        subtitle: 'What we achieved',
         description:
           '11,480 story points closed across 26 two-week sprints, major epics, and platform hardening milestones.',
       },
@@ -113,9 +113,9 @@ export const companyStats = {
         num: '02',
         id: 'ai-automation',
         title: 'Changes',
-        subtitle: 'Prod & Non-Prod CRQs',
+        subtitle: 'What we adopted',
         description:
-          '1,412 Prod (97.9% success) and 2,430 Non-Prod (99.2% success) changes delivered cleanly through CAB.',
+          '1,412 Prod (97.9% success) and 2,430 Non-Prod (99.2% success) changes shipped with stronger pre-CAB validation.',
       },
       {
         num: '03',
@@ -129,17 +129,17 @@ export const companyStats = {
         num: '04',
         id: 'reliability',
         title: 'Incidents',
-        subtitle: 'Change impact & MTTR',
+        subtitle: 'Resilience under pressure',
         description:
           '18 total incidents across Prod and Non-Prod environments, 0 P1 SLA breaches, and 21m median MTTR.',
       },
       {
         num: '05',
         id: 'security',
-        title: 'Patching & CVEs',
-        subtitle: 'Remediation & posture',
+        title: 'Patching',
+        subtitle: 'Energy into 2027',
         description:
-          'Year-over-year vulnerability volume, daily patch heatmap, and top mitigated CVE families.',
+          'Year-over-year patching scale, daily remediation cadence, and top CVE families cleared.',
       },
     ],
   },

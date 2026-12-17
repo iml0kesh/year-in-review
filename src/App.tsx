@@ -27,17 +27,19 @@ export function App() {
 
       <main className="yir-main">
         <HeroEditorial />
-        <OverviewChapters />
-        <ChapterDelivery />
-        <ChapterAI />
-        <ChapterArchitecture />
-        <ChapterReliability />
-        <ChapterSecurity />
-        <CloserFooter
-          appendixOpen={appendixOpen}
-          onOpenAppendix={() => setAppendixOpen(true)}
-          onCloseAppendix={() => setAppendixOpen(false)}
-        />
+        <div className="yir-post-hero">
+          <OverviewChapters />
+          <ChapterDelivery />
+          <ChapterAI />
+          <ChapterArchitecture />
+          <ChapterReliability />
+          <ChapterSecurity />
+          <CloserFooter
+            appendixOpen={appendixOpen}
+            onOpenAppendix={() => setAppendixOpen(true)}
+            onCloseAppendix={() => setAppendixOpen(false)}
+          />
+        </div>
       </main>
     </div>
   );
