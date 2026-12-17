@@ -1,178 +1,194 @@
 import { ArrowDown } from 'lucide-react';
 import { companyStats } from '../data/companyStats';
 
-function Doodle2026() {
+const DIGIT_GRIDS: Record<string, string[]> = {
+  '2': [
+    '.11111.',
+    '11...11',
+    '.....11',
+    '....11.',
+    '..111..',
+    '.11....',
+    '11.....',
+    '1111111',
+  ],
+  '0': [
+    '.11111.',
+    '11...11',
+    '11..111',
+    '11.1.11',
+    '111..11',
+    '11...11',
+    '11...11',
+    '.11111.',
+  ],
+  '6': [
+    '.11111.',
+    '11...11',
+    '11.....',
+    '111111.',
+    '11...11',
+    '11...11',
+    '11...11',
+    '.11111.',
+  ],
+};
+
+function PrecisionMatrix2026() {
+  const digits = String(companyStats.company.year).split('');
+  const cols = 7;
+  const rows = 8;
+  const cell = 18;
+  const gap = 5;
+  const digitW = cols * (cell + gap) - gap;
+  const digitGap = 38;
+  const totalW = digits.length * digitW + (digits.length - 1) * digitGap;
+  const totalH = rows * (cell + gap) - gap;
+  const padX = 56;
+  const padY = 34;
+
+  const rowColors = [
+    '#ffffff',
+    '#fff1e8',
+    '#ffe0cf',
+    '#ffc7a8',
+    '#ffa87a',
+    '#ff884d',
+    '#ff6b2b',
+    '#ff5e1f',
+  ];
+
   return (
-    <div className="yir-hero__doodle-wrap" aria-label={String(companyStats.company.year)}>
+    <div className="yir-hero__artwork" aria-label={String(companyStats.company.year)}>
       <svg
-        viewBox="0 0 760 220"
+        viewBox={`0 0 ${totalW + padX * 2} ${totalH + padY * 2}`}
         width="100%"
         height="100%"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="doodleOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="55%" stopColor="#ffd4bd" />
-            <stop offset="100%" stopColor="#ff5e1f" />
-          </linearGradient>
+          <radialGradient id="heroHorizonGlow" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stopColor="rgba(255, 94, 31, 0.22)" />
+            <stop offset="65%" stopColor="rgba(255, 94, 31, 0.05)" />
+            <stop offset="100%" stopColor="rgba(255, 94, 31, 0)" />
+          </radialGradient>
         </defs>
 
-        {/* Subtle doodle grid accents & hand-drawn sparkles */}
-        <path
-          d="M44 52 C52 44, 62 44, 70 52"
-          stroke="#ff5e1f"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeDasharray="4 6"
-          opacity="0.7"
-        />
-        <path
-          d="M74 156 L82 140 L90 156 L106 164 L90 172 L82 188 L74 172 L58 164 Z"
-          stroke="#ff5e1f"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          fill="rgba(255, 94, 31, 0.16)"
-        />
-        <circle cx="696" cy="46" r="14" stroke="#60a5fa" strokeWidth="2" strokeDasharray="4 4" opacity="0.75" />
-        <path
-          d="M664 166 Q692 184 722 158"
-          stroke="#ff5e1f"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          opacity="0.75"
-        />
-        {/* Small hand-drawn shield doodle top-left */}
-        <path
-          d="M116 34 L132 40 V54 C132 64 125 71 116 75 C107 71 100 64 100 54 V40 L116 34 Z"
-          stroke="rgba(255,255,255,0.45)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          fill="rgba(255,255,255,0.04)"
-        />
-        <path d="M110 54 L114.5 58.5 L123 49" stroke="#22c55e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-
-        {/* Small ticket/tag doodle bottom-center */}
+        {/* Subtle architectural blueprint frame & corner ticks */}
         <rect
-          x="356"
-          y="184"
-          width="48"
-          height="20"
-          rx="10"
-          stroke="rgba(255,255,255,0.3)"
-          strokeWidth="1.6"
-          strokeDasharray="3 3"
+          x="12"
+          y="10"
+          width={totalW + padX * 2 - 24}
+          height={totalH + padY * 2 - 20}
+          rx="12"
+          fill="url(#heroHorizonGlow)"
+          stroke="rgba(255,255,255,0.08)"
+          strokeWidth="1"
         />
-        <circle cx="368" cy="194" r="2.5" fill="#ff5e1f" />
-        <line x1="376" y1="194" x2="394" y2="194" stroke="rgba(255,255,255,0.5)" strokeWidth="1.8" strokeLinecap="round" />
 
-        {/* Digit "2" (first) — layered sketch shadow + bold doodle stroke */}
-        <g transform="translate(128, 32)">
-          <path
-            d="M14 42 C14 14, 42 4, 66 6 C94 8, 108 26, 104 48 C100 72, 68 88, 36 112 L14 132 H108"
-            stroke="rgba(255, 94, 31, 0.35)"
-            strokeWidth="14"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            transform="translate(5, 6)"
-          />
-          <path
-            d="M14 42 C14 14, 42 4, 66 6 C94 8, 108 26, 104 48 C100 72, 68 88, 36 112 L14 132 H108"
-            stroke="url(#doodleOrange)"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M20 38 C22 18, 44 12, 64 13"
-            stroke="rgba(255,255,255,0.6)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="6 6"
-          />
-        </g>
+        {/* Corner micro-crosshairs */}
+        {[
+          [24, 22],
+          [totalW + padX * 2 - 24, 22],
+          [24, totalH + padY * 2 - 22],
+          [totalW + padX * 2 - 24, totalH + padY * 2 - 22],
+        ].map(([cx, cy], idx) => (
+          <g key={idx} stroke="rgba(255, 94, 31, 0.55)" strokeWidth="1.2">
+            <line x1={cx - 5} y1={cy} x2={cx + 5} y2={cy} />
+            <line x1={cx} y1={cy - 5} x2={cx} y2={cy + 5} />
+          </g>
+        ))}
 
-        {/* Digit "0" — double-ring doodle with diagonal hash */}
-        <g transform="translate(268, 32)">
-          <ellipse
-            cx="58"
-            cy="70"
-            rx="46"
-            ry="64"
-            stroke="rgba(96, 165, 250, 0.32)"
-            strokeWidth="14"
-            transform="translate(5, 6)"
-          />
-          <ellipse
-            cx="58"
-            cy="70"
-            rx="46"
-            ry="64"
-            stroke="url(#doodleOrange)"
-            strokeWidth="12"
-          />
-          <path
-            d="M36 96 L80 44"
-            stroke="#ff5e1f"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeDasharray="5 7"
-            opacity="0.8"
-          />
-        </g>
+        {/* Micro telemetry corner labels */}
+        <text
+          x="38"
+          y="25"
+          fill="rgba(255,255,255,0.38)"
+          fontSize="9.5"
+          fontFamily="JetBrains Mono, monospace"
+          letterSpacing="1.4"
+        >
+          JAN 01 — NOV 30
+        </text>
+        <text
+          x={totalW + padX * 2 - 38}
+          y="25"
+          textAnchor="end"
+          fill="rgba(255, 94, 31, 0.78)"
+          fontSize="9.5"
+          fontFamily="JetBrains Mono, monospace"
+          letterSpacing="1.4"
+        >
+          26 SPRINTS · ANNUAL REPORT
+        </text>
 
-        {/* Digit "2" (second) */}
-        <g transform="translate(404, 32)">
-          <path
-            d="M14 42 C14 14, 42 4, 66 6 C94 8, 108 26, 104 48 C100 72, 68 88, 36 112 L14 132 H108"
-            stroke="rgba(255, 94, 31, 0.35)"
-            strokeWidth="14"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            transform="translate(5, 6)"
-          />
-          <path
-            d="M14 42 C14 14, 42 4, 66 6 C94 8, 108 26, 104 48 C100 72, 68 88, 36 112 L14 132 H108"
-            stroke="url(#doodleOrange)"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="98" cy="18" r="5" fill="#22c55e" />
-        </g>
+        {/* Precision capsule matrix digits */}
+        {digits.map((digit, dIdx) => {
+          const grid = DIGIT_GRIDS[digit] ?? DIGIT_GRIDS['0'];
+          const ox = padX + dIdx * (digitW + digitGap);
+          const oy = padY;
 
-        {/* Digit "6" — curved loop doodle */}
-        <g transform="translate(540, 32)">
-          <path
-            d="M92 16 C76 2, 40 4, 24 28 C8 52, 8 102, 26 122 C44 140, 88 136, 98 108 C106 84, 86 64, 56 66 C32 68, 16 84, 16 102"
-            stroke="rgba(255, 94, 31, 0.35)"
-            strokeWidth="14"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            transform="translate(5, 6)"
-          />
-          <path
-            d="M92 16 C76 2, 40 4, 24 28 C8 52, 8 102, 26 122 C44 140, 88 136, 98 108 C106 84, 86 64, 56 66 C32 68, 16 84, 16 102"
-            stroke="url(#doodleOrange)"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
+          return (
+            <g key={`${digit}-${dIdx}`}>
+              {grid.map((rowStr, r) =>
+                rowStr.split('').map((ch, c) => {
+                  const x = ox + c * (cell + gap);
+                  const y = oy + r * (cell + gap);
+                  const isOn = ch === '1';
 
-        {/* Hand-drawn underline swoosh */}
-        <path
-          d="M168 182 Q380 202 608 180"
-          stroke="rgba(255, 94, 31, 0.55)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray="8 8"
-        />
+                  if (!isOn) {
+                    return (
+                      <rect
+                        key={`${r}-${c}`}
+                        x={x + 6}
+                        y={y + 6}
+                        width={cell - 12}
+                        height={cell - 12}
+                        rx="2"
+                        fill="rgba(255, 255, 255, 0.045)"
+                      />
+                    );
+                  }
+
+                  return (
+                    <g key={`${r}-${c}`}>
+                      <rect
+                        x={x}
+                        y={y}
+                        width={cell}
+                        height={cell}
+                        rx="4.5"
+                        fill={rowColors[r] ?? '#ff5e1f'}
+                        fillOpacity={0.94}
+                      />
+                      <rect
+                        x={x + 0.5}
+                        y={y + 0.5}
+                        width={cell - 1}
+                        height={cell - 1}
+                        rx="4"
+                        stroke="rgba(255,255,255,0.22)"
+                        strokeWidth="1"
+                      />
+                    </g>
+                  );
+                })
+              )}
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
 }
+
+const KPI_SUBLABELS = [
+  '26 sprints completed',
+  '1,412 Prod · 2,430 Non-Prod',
+  '99.2% Non-Prod · 97.9% Prod',
+  '97.4% SLA compliance',
+];
 
 export function HeroEditorial() {
   return (
@@ -180,15 +196,16 @@ export function HeroEditorial() {
       <div className="yir-hero__inner">
         <h1 className="yir-hero__title">{companyStats.company.heroTitle}</h1>
 
-        <Doodle2026 />
+        <PrecisionMatrix2026 />
 
         <p className="yir-hero__subtitle">{companyStats.company.heroSubtitle}</p>
 
         <div className="yir-hero__meta">
-          {companyStats.company.heroHighlights.map((stat) => (
-            <div key={stat.label}>
-              <div className="yir-hero__stat-val">{stat.value}</div>
+          {companyStats.company.heroHighlights.map((stat, idx) => (
+            <div key={stat.label} className="yir-hero__stat">
               <div className="yir-hero__stat-lbl">{stat.label}</div>
+              <div className="yir-hero__stat-val">{stat.value}</div>
+              <div className="yir-hero__stat-sub">{KPI_SUBLABELS[idx] ?? ''}</div>
             </div>
           ))}
         </div>
