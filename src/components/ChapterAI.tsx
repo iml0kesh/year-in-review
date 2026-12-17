@@ -4,13 +4,15 @@ import { companyStats } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
 export function ChapterAI() {
-  const [hoverMonthIdx, setHoverMonthIdx] = useState<number>(companyStats.chapter02.trendMonths.length - 1);
   const [changeTab, setChangeTab] = useState<'Prod Changes' | 'Non-Prod Changes'>('Prod Changes');
+  const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
 
-  const { flow, trendMonths, trendSeries, readiness, changeTabs } = companyStats.chapter02;
+  const monthly = companyStats.monthly;
+  const maxChanges = Math.max(...monthly.map((m) => m.nonProdChanges));
+  const { tiers, changeTabs } = companyStats.chapter02;
 
   return (
-    <section id="ai-automation" className="yir-chapter-wrap">
+    <section id="changes" className="yir-chapter-wrap">
       <div className="yir-container">
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
@@ -21,235 +23,102 @@ export function ChapterAI() {
           <p className="yir-lede">{companyStats.chapter02.lede}</p>
         </div>
 
-        {/* Non-Prod Validation to Prod Release Flow Diagram */}
-        <div id="agents-engineers" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
-          <div className="yir-deepdive__split">
-            <div>
-              <SectionToolbar
-                title={flow.title}
-                anchorId="agents-engineers"
-                methodology="ServiceNow Change Request (CRQ) telemetry comparing Non-Production staging/SVT executions against Production promotions."
-              />
-              <p style={{ color: 'var(--www-text-2)', lineHeight: '22px', marginTop: 12 }}>
-                <strong style={{ color: 'var(--mk-accent)' }}>{flow.subtitle}.</strong> {flow.description}
-              </p>
-
-              <div style={{ display: 'flex', gap: 24, marginTop: 24 }}>
-                <div>
-                  <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
-                    {flow.nonProdSuccess}
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Non-Prod change success</div>
-                </div>
-                <div>
-                  <div className="mono" style={{ fontSize: 28, color: 'var(--mk-fg-strong)' }}>
-                    {flow.prodSuccess}
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--www-text-3)' }}>Prod change success</div>
-                </div>
+        {/* Grouped Prod vs Non-Prod Monthly Bar Chart */}
+        <div id="change-overview" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 44 }}>
+          <SectionToolbar
+            title="Prod vs. Non-Prod changes by month"
+            methodology="ServiceNow Change Requests (CRQs) grouped by environment across 2026 (2,430 Non-Prod · 1,412 Prod)."
+            rightSlot={
+              <div style={{ display: 'flex', gap: 16, fontSize: 12, alignItems: 'center' }} className="mono">
+                <span style={{ color: '#60a5fa' }}>■ Non-Prod (99.2% pass)</span>
+                <span style={{ color: '#22c55e' }}>■ Prod (97.9% pass)</span>
               </div>
-            </div>
+            }
+          />
 
-            {/* Clean Change Pipeline -> Non-Prod vs Prod */}
-            <div className="yir-card" style={{ padding: '24px 20px', overflow: 'hidden' }}>
-              <svg viewBox="0 0 600 280" width="100%" height="260">
-                <rect x="24" y="54" width="136" height="124" rx="8" fill="var(--mk-surface)" stroke="var(--mk-line)" />
-                <line x1="24" y1="74" x2="160" y2="74" stroke="var(--mk-line)" />
-                <circle cx="38" cy="64" r="3.5" fill="#ef4444" />
-                <circle cx="50" cy="64" r="3.5" fill="#eab308" />
-                <circle cx="62" cy="64" r="3.5" fill="#22c55e" />
-                {[0, 1, 2, 3, 4, 5, 6].map((line) => (
-                  <rect
-                    key={line}
-                    x="36"
-                    y={86 + line * 12}
-                    width={60 + ((line * 29) % 50)}
-                    height="5"
-                    rx="2"
-                    fill="var(--www-text-3)"
-                    fillOpacity="0.28"
-                  />
-                ))}
-
-                {Array.from({ length: 10 }).map((_, idx) => {
-                  const yEnd = 22 + idx * 26;
-                  const yStart = 96 + idx * 4.5;
-                  const isProd = idx >= 6;
-                  return (
-                    <g key={idx}>
-                      <path
-                        d={`M 164 ${yStart} C 300 ${yStart}, 340 ${yEnd}, 530 ${yEnd}`}
-                        fill="none"
-                        stroke={isProd ? '#22c55e' : '#60a5fa'}
-                        strokeOpacity={0.65}
-                        strokeWidth="1.6"
-                        strokeDasharray="2 5"
-                      />
-                      <circle
-                        cx="552"
-                        cy={yEnd}
-                        r="9"
-                        fill={isProd ? 'rgba(34,197,94,0.16)' : 'rgba(96,165,250,0.16)'}
-                        stroke={isProd ? '#22c55e' : '#60a5fa'}
-                      />
-                      <text
-                        x="552"
-                        y={yEnd + 3}
-                        textAnchor="middle"
-                        fontSize="8"
-                        fontFamily="JetBrains Mono, monospace"
-                        fill={isProd ? '#22c55e' : '#60a5fa'}
-                      >
-                        {isProd ? 'PR' : 'NP'}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                <text x="24" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.nonProdCount.toLocaleString()}
-                </text>
-                <rect x="24" y="232" width="8" height="8" rx="2" fill="#60a5fa" />
-                <text x="38" y="240" fill="var(--www-text-2)" fontSize="11">
-                  Non-Prod changes
-                </text>
-
-                <text x="164" y="218" fill="var(--mk-fg-strong)" fontSize="26" fontFamily="JetBrains Mono, monospace">
-                  {flow.prodCount.toLocaleString()}
-                </text>
-                <rect x="164" y="232" width="8" height="8" rx="2" fill="#22c55e" />
-                <text x="178" y="240" fill="var(--www-text-2)" fontSize="11">
-                  Prod changes
-                </text>
-              </svg>
-            </div>
-          </div>
-
-          {/* Monthly Change Success Trend Chart */}
-          <div className="yir-card" style={{ marginTop: 28 }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-              <span style={{ fontWeight: 500, color: 'var(--mk-fg-strong)' }}>
-                {companyStats.chapter02.trendTitle}
+          <div className="yir-card" style={{ padding: '24px 24px 18px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
+              <span style={{ fontSize: 13, color: 'var(--www-text-2)' }}>
+                Hover any month to inspect Prod, Non-Prod, and monthly success rate
               </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, fontSize: 12 }} className="mono">
-                {trendSeries.map((s) => (
-                  <span key={s.name} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ width: 8, height: 8, borderRadius: 2, background: s.color }} />
-                    {s.name}: <strong>{s.data[hoverMonthIdx]}%</strong>
-                  </span>
-                ))}
-                <span style={{ color: 'var(--mk-accent)' }}>({trendMonths[hoverMonthIdx]})</span>
-              </div>
+              <span className="mono" style={{ fontSize: 12.5, color: 'var(--mk-accent)' }}>
+                {hoveredMonth !== null
+                  ? `${monthly[hoveredMonth].month}: ${monthly[hoveredMonth].nonProdChanges} Non-Prod · ${monthly[hoveredMonth].prodChanges} Prod · ${monthly[hoveredMonth].successRate}% pass`
+                  : 'Total: 2,430 Non-Prod · 1,412 Prod'}
+              </span>
             </div>
 
-            <svg viewBox="0 0 700 180" width="100%" height="180" style={{ overflow: 'visible' }}>
-              {[96, 98, 100].map((val) => {
-                const y = 150 - ((val - 95) / 5.5) * 130;
-                return (
-                  <g key={val}>
-                    <line x1="34" y1={y} x2="690" y2={y} stroke="var(--yir-rule)" />
-                    <text x="0" y={y + 4} fontSize="10" fill="var(--www-text-3)" fontFamily="JetBrains Mono, monospace">
-                      {val}%
-                    </text>
-                  </g>
-                );
-              })}
-
-              {trendSeries.map((series) => {
-                const points = series.data
-                  .map((v, i) => {
-                    const x = 42 + (i / (trendMonths.length - 1)) * 638;
-                    const y = 150 - ((v - 95) / 5.5) * 130;
-                    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-                  })
-                  .join(' ');
-                return (
-                  <path
-                    key={series.name}
-                    d={points}
-                    fill="none"
-                    stroke={series.color}
-                    strokeWidth="2.4"
-                  />
-                );
-              })}
-
-              {trendMonths.map((mo, i) => {
-                const x = 42 + (i / (trendMonths.length - 1)) * 638;
-                return (
-                  <g key={mo} onMouseEnter={() => setHoverMonthIdx(i)} style={{ cursor: 'pointer' }}>
-                    <rect x={x - 24} y="10" width="48" height="150" fill="transparent" />
-                    {hoverMonthIdx === i && (
-                      <line x1={x} y1="15" x2={x} y2="150" stroke="var(--mk-accent)" strokeDasharray="3 3" />
-                    )}
-                    <text
-                      x={x}
-                      y="172"
-                      textAnchor="middle"
-                      fontSize="11"
-                      fontFamily="JetBrains Mono, monospace"
-                      fill={hoverMonthIdx === i ? 'var(--mk-accent)' : 'var(--www-text-3)'}
-                    >
-                      {mo}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+            <div className="yir-vbars" style={{ height: 195 }}>
+              {monthly.map((m, idx) => (
+                <div
+                  key={m.month}
+                  className="yir-vbar-col"
+                  onMouseEnter={() => setHoveredMonth(idx)}
+                  onMouseLeave={() => setHoveredMonth(null)}
+                >
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: '100%', width: '100%', justifyContent: 'center' }}>
+                    <div
+                      className="yir-vbar-fill"
+                      style={{
+                        width: '38%',
+                        height: `${(m.nonProdChanges / maxChanges) * 100}%`,
+                        background: hoveredMonth === idx ? '#93c5fd' : '#60a5fa',
+                        borderRadius: '3px 3px 0 0',
+                      }}
+                    />
+                    <div
+                      className="yir-vbar-fill"
+                      style={{
+                        width: '38%',
+                        height: `${(m.prodChanges / maxChanges) * 100}%`,
+                        background: hoveredMonth === idx ? '#4ade80' : '#22c55e',
+                        borderRadius: '3px 3px 0 0',
+                      }}
+                    />
+                  </div>
+                  <span className="yir-vbar-lbl mono">{m.month}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* 6-Card Change Hygiene Sparklines */}
-        <div id="repo-readiness" className="yir-rule-top">
-          <SectionToolbar
-            title={companyStats.chapter02.readinessTitle}
-            anchorId="repo-readiness"
-            methodology="Change management KPIs tracked across ServiceNow CAB reviews, rollback readiness checks, and post-change verification."
-          />
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: 16,
-              marginTop: 18,
-            }}
-          >
-            {readiness.map((card) => {
-              const path = card.series
-                .map((v, i) => {
-                  const x = (i / (card.series.length - 1)) * 220;
-                  const y = 52 - (Math.max(0, v - 80) / 22) * 44;
-                  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${Math.max(4, Math.min(50, y)).toFixed(1)}`;
-                })
-                .join(' ');
-              return (
-                <div key={card.id} className="yir-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
-                    <span style={{ fontSize: 14, color: 'var(--www-text-2)' }}>{card.label}</span>
-                    <span className="mono" style={{ fontSize: 22, color: 'var(--mk-fg-strong)' }}>
-                      {card.value}
+        {/* Change Success Rate by Risk Tier (Clean Horizontal Bars) */}
+        <div id="change-tiers" className="yir-rule-top">
+          <div id="scene-pitch" className="yir-deepdive__pitch-bg">
+            <SectionToolbar
+              title="Change success rate by environment &amp; tier"
+              methodology="First-attempt change completion without rollback or incident across 3,842 ServiceNow CRQs."
+            />
+            <div style={{ display: 'grid', gap: 16, marginTop: 18 }}>
+              {tiers.map((tier) => (
+                <div key={tier.label}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13.5, gap: 12 }}>
+                    <span style={{ color: '#fff', fontWeight: 500 }}>{tier.label}</span>
+                    <span className="mono" style={{ color: '#ffa04d', whiteSpace: 'nowrap' }}>
+                      {tier.successPct.toFixed(1)}% · {tier.count}
                     </span>
                   </div>
-                  <div className="mono" style={{ fontSize: 11, color: 'var(--www-text-3)', marginBottom: 12 }}>
-                    {card.previous}
+                  <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                    <div
+                      className="yir-hbar-fill"
+                      style={{
+                        width: `${tier.successPct}%`,
+                        background: 'linear-gradient(90deg, #ff5e1f, #22c55e)',
+                      }}
+                    />
                   </div>
-                  <svg viewBox="0 0 220 56" width="100%" height="56">
-                    <path d={`${path} L220,56 L0,56 Z`} fill="rgba(255, 94, 31, 0.14)" />
-                    <path d={path} fill="none" stroke="#ff5e1f" strokeWidth="2" />
-                  </svg>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Top Prod & Non-Prod Change Tracks */}
-        <div id="ai-models" className="yir-rule-top">
+        <div id="change-leaders" className="yir-rule-top">
           <SectionToolbar
             title={companyStats.chapter02.changesLeaderboardTitle}
-            anchorId="ai-models"
-            methodology="Highest-impact ServiceNow Change Requests segmented by Production and Non-Production execution."
+            methodology="Key Production and Non-Production ServiceNow change tracks completed in 2026."
             rightSlot={
               <div className="yir-seg">
                 {(['Prod Changes', 'Non-Prod Changes'] as const).map((tab) => {

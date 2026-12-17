@@ -13,7 +13,7 @@ const CAUSE_COLORS: Record<IncidentCause, string> = {
 };
 
 export function ChapterReliability() {
-  const [view, setView] = useState<'Summary' | 'List'>('List');
+  const [view, setView] = useState<'Summary' | 'List'>('Summary');
   const [envFilter, setEnvFilter] = useState<'All' | 'Prod' | 'Non-Prod'>('All');
   const [causeFilter, setCauseFilter] = useState<IncidentCause | 'All'>('All');
 
@@ -51,7 +51,6 @@ export function ChapterReliability() {
         <div id="incidents-map" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
           <SectionToolbar
             title="Change impact, incidents &amp; MTTR"
-            anchorId="incidents-map"
             methodology="Derived from ServiceNow P1–P3 incident records and post-incident Jira hardening stories closed across Prod and Non-Prod in 2026."
             rightSlot={
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -132,11 +131,10 @@ export function ChapterReliability() {
                     </div>
                     <div style={{ height: 10, borderRadius: 999, background: 'var(--mk-surface)', overflow: 'hidden' }}>
                       <div
+                        className="yir-hbar-fill"
                         style={{
                           width: `${(count / maxCount) * 100}%`,
-                          height: '100%',
                           background: CAUSE_COLORS[cause],
-                          borderRadius: 999,
                         }}
                       />
                     </div>

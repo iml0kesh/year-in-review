@@ -163,8 +163,8 @@ button {
 .yir-otp__rail {
   position: absolute;
   left: 0;
-  top: 4px;
-  bottom: 4px;
+  top: 0;
+  bottom: 0;
   width: 2px;
   background: var(--yir-rule);
 }
@@ -174,7 +174,8 @@ button {
   left: 0;
   width: 2px;
   background: var(--mk-accent);
-  transition: top 0.2s ease, height 0.2s ease;
+  border-radius: 999px;
+  transition: top 0.25s cubic-bezier(0.22, 1, 0.36, 1), height 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .yir-otp__chapter {
@@ -1065,6 +1066,62 @@ button {
   background: #ffffff;
   border: 2px solid var(--mk-accent);
   cursor: pointer;
+}
+
+/* Fluid Vertical & Horizontal Bar Graphs */
+.yir-vbars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+  gap: 10px;
+  height: 200px;
+  align-items: end;
+}
+
+.yir-vbar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.yir-vbar-val {
+  font-size: 10.5px;
+  color: var(--www-text-2);
+  transition: color 0.2s ease;
+}
+
+.yir-vbar-col:hover .yir-vbar-val {
+  color: var(--mk-fg-strong);
+}
+
+.yir-vbar-track {
+  width: 100%;
+  max-width: 36px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 4px 4px 0 0;
+  background: var(--mk-surface);
+  overflow: hidden;
+}
+
+.yir-vbar-fill {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.yir-vbar-lbl {
+  font-size: 11px;
+  color: var(--www-text-3);
+}
+
+.yir-hbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Modal */

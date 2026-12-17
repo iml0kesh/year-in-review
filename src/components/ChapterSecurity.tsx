@@ -4,7 +4,7 @@ import { companyStats } from '../data/companyStats';
 import { SectionToolbar } from './SectionToolbar';
 
 export function ChapterSecurity() {
-  const { passkeyTrend, yearlyVulns, dailyHeatmapNote, mitigatedRows } = companyStats.chapter05;
+  const { yearlyVulns, mitigatedRows } = companyStats.chapter05;
   const [maxYearIdx, setMaxYearIdx] = useState(yearlyVulns.length - 1);
   const [playing, setPlaying] = useState(false);
 
@@ -23,15 +23,9 @@ export function ChapterSecurity() {
   }, [playing, yearlyVulns.length]);
 
   const maxBarTotal = Math.max(
-    ...yearlyVulns.map((y) => y.critical + y.high + y.medium + y.low + y.info)
+    ...yearlyVulns.map((y) => y.critical + y.high + y.medium + y.low)
   );
-
-  // Deterministic 11 months x 28 days heatmap grid
-  const heatmapCells = Array.from({ length: 11 * 28 }, (_, i) => {
-    const intensity = ((i * 37 + 13) % 100) / 100;
-    const isPatchDay = i % 14 === 3 || i % 29 === 7;
-    return isPatchDay ? 0.92 : intensity * 0.55;
-  });
+  const maxFamilyCount = Math.max(...mitigatedRows.map((r) => r.count), 1);
 
   return (
     <section id="security" className="yir-chapter-wrap">
@@ -45,73 +39,19 @@ export function ChapterSecurity() {
           <p className="yir-lede">{companyStats.chapter05.lede}</p>
         </div>
 
-        {/* Compliance & MFA Adoption */}
-        <div id="passkey-adoption" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 48 }}>
+        {/* Stacked Annual VITs & CVEs Bar Chart + Scrubber */}
+        <div id="cve-yearly" className="yir-rule-top" style={{ marginTop: 0, paddingTop: 44 }}>
           <SectionToolbar
-            title={passkeyTrend.title}
-            anchorId="passkey-adoption"
-            methodology="Combined percentage of production assets meeting Essential Eight patch compliance and zero-trust MFA requirements."
-          />
-          <p style={{ color: 'var(--www-text-2)', margin: '4px 0 18px', maxWidth: 660 }}>
-            Coverage rose from <strong style={{ color: 'var(--mk-fg-strong)' }}>{passkeyTrend.startPct}%</strong> in January to{' '}
-            <strong style={{ color: 'var(--mk-accent)' }}>{passkeyTrend.endPct}%</strong> by November 30 across Production and Non-Production estates.
-          </p>
-
-          <div className="yir-card">
-            <svg viewBox="0 0 700 170" width="100%" height="170">
-              {[25, 50, 75].map((pct) => {
-                const y = 140 - (pct / 100) * 120;
-                return (
-                  <g key={pct}>
-                    <line x1="34" y1={y} x2="688" y2={y} stroke="var(--yir-rule)" />
-                    <text x="0" y={y + 4} fontSize="10" fill="var(--www-text-3)" fontFamily="JetBrains Mono, monospace">
-                      {pct}%
-                    </text>
-                  </g>
-                );
-              })}
-              {(() => {
-                const path = passkeyTrend.series
-                  .map((v, i) => {
-                    const x = 40 + (i / (passkeyTrend.months.length - 1)) * 640;
-                    const y = 140 - (v / 100) * 120;
-                    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-                  })
-                  .join(' ');
-                return (
-                  <>
-                    <path d={`${path} L680,140 L40,140 Z`} fill="rgba(255, 94, 31, 0.16)" />
-                    <path d={path} fill="none" stroke="#ff5e1f" strokeWidth="2.5" />
-                  </>
-                );
-              })()}
-              {passkeyTrend.months.map((m, i) => {
-                const x = 40 + (i / (passkeyTrend.months.length - 1)) * 640;
-                return (
-                  <text key={m} x={x} y="162" textAnchor="middle" fontSize="10" fill="var(--www-text-3)" fontFamily="JetBrains Mono, monospace">
-                    {m}
-                  </text>
-                );
-              })}
-            </svg>
-          </div>
-        </div>
-
-        {/* Stacked Annual VITs & CVEs Bar Chart + Interactive Play Scrubber */}
-        <div id="cve-yearly" className="yir-rule-top">
-          <SectionToolbar
-            title="VITs &amp; CVEs closed by severity"
-            anchorId="cve-yearly"
-            methodology="Annual count of Vulnerable Items (VITs) and CVE advisories remediated across internal and production estates, grouped by severity."
+            title="VITs &amp; CVEs closed by year"
+            methodology="Annual count of Vulnerable Items (VITs) and CVE advisories remediated across Production and Non-Production estates."
           />
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, margin: '10px 0 18px', fontSize: 12 }} className="mono">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, margin: '8px 0 18px', fontSize: 12 }} className="mono">
             {[
               { label: 'Critical', color: '#ef4444' },
               { label: 'High', color: '#f97316' },
               { label: 'Medium', color: '#eab308' },
-              { label: 'Low', color: '#fde047' },
-              { label: 'Info', color: '#22c55e' },
+              { label: 'Low', color: '#22c55e' },
             ].map((item) => (
               <span key={item.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 8, height: 8, borderRadius: 2, background: item.color }} />
@@ -126,28 +66,27 @@ export function ChapterSecurity() {
                 const y = 185 - r * 160;
                 return (
                   <g key={r}>
-                    <line x1="36" y1={y} x2="680" y2={y} stroke="var(--yir-rule)" />
+                    <line x1="42" y1={y} x2="680" y2={y} stroke="var(--yir-rule)" />
                     <text x="0" y={y + 4} fontSize="10" fill="var(--www-text-3)" fontFamily="JetBrains Mono, monospace">
-                      {Math.round(maxBarTotal * r)}
+                      {Math.round(maxBarTotal * r).toLocaleString()}
                     </text>
                   </g>
                 );
               })}
 
               {yearlyVulns.map((row, idx) => {
-                const barW = 46;
-                const x = 66 + idx * 78;
+                const barW = 54;
+                const x = 74 + idx * 88;
                 const visible = idx <= maxYearIdx;
                 const segments = [
                   { val: row.critical, color: '#ef4444' },
                   { val: row.high, color: '#f97316' },
                   { val: row.medium, color: '#eab308' },
-                  { val: row.low, color: '#fde047' },
-                  { val: row.info, color: '#22c55e' },
+                  { val: row.low, color: '#22c55e' },
                 ];
                 let cursorY = 185;
                 return (
-                  <g key={row.year} opacity={visible ? 1 : 0.18}>
+                  <g key={row.year} opacity={visible ? 1 : 0.18} style={{ transition: 'opacity 0.35s ease' }}>
                     {segments.map((seg, sIdx) => {
                       const h = (seg.val / maxBarTotal) * 160;
                       cursorY -= h;
@@ -177,7 +116,6 @@ export function ChapterSecurity() {
               })}
             </svg>
 
-            {/* Scrubber Pill */}
             <div
               style={{
                 display: 'flex',
@@ -218,93 +156,36 @@ export function ChapterSecurity() {
               </span>
             </div>
           </div>
-
-          {/* Daily Patch Heatmap */}
-          <div style={{ marginTop: 32 }}>
-            <h4 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 400, color: 'var(--mk-fg-strong)' }}>
-              VITs closed &amp; patches applied each day
-            </h4>
-            <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--www-text-2)' }}>{dailyHeatmapNote}</p>
-            <div className="yir-card" style={{ overflowX: 'auto' }}>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(44, minmax(10px, 1fr))',
-                  gap: 3,
-                  minWidth: 520,
-                }}
-              >
-                {heatmapCells.map((v, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      aspectRatio: '1 / 1',
-                      borderRadius: 2,
-                      background: `rgba(255, 94, 31, ${Math.max(0.08, v)})`,
-                    }}
-                  />
-                ))}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }} className="mono">
-                {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m) => (
-                  <span key={m} style={{ fontSize: 11, color: 'var(--www-text-3)' }}>{m}</span>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Small-Multiple Mitigated Exposures Sparklines */}
+        {/* Top Remediated CVE Families (Clean Horizontal Bar Chart) */}
         <div id="cve-mitigations" className="yir-rule-top">
           <SectionToolbar
             title="Top remediated VIT &amp; CVE families"
-            anchorId="cve-mitigations"
-            methodology="Each row shows monthly VIT closures for a major vulnerability family, scaled to its peak remediation month."
+            methodology="Largest vulnerability families closed across Windows, Kubernetes, OpenSSL, Network, and Endpoint estates in 2026."
           />
 
-          <div className="yir-card" style={{ marginTop: 18, display: 'grid', gap: 14 }}>
-            {mitigatedRows.map((row) => {
-              const maxVal = Math.max(...row.series, 1);
-              const path = row.series
-                .map((v, i) => {
-                  const x = (i / (row.series.length - 1)) * 300;
-                  const y = 34 - (v / maxVal) * 28;
-                  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-                })
-                .join(' ');
-              const peakIdx = row.series.indexOf(maxVal);
-              const px = (peakIdx / (row.series.length - 1)) * 300;
-              const py = 34 - (maxVal / maxVal) * 28;
-
-              return (
-                <div
-                  key={row.id}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(180px, 1fr) minmax(180px, 320px)',
-                    alignItems: 'center',
-                    gap: 16,
-                    paddingBottom: 12,
-                    borderBottom: '1px dashed var(--yir-rule-dashed)',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 500, color: 'var(--mk-fg-strong)' }}>{row.name}</div>
-                    <div className="mono" style={{ fontSize: 11, color: 'var(--www-text-3)' }}>{row.cve}</div>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <svg viewBox="0 0 300 40" width="100%" height="38">
-                      <line x1="0" y1="34" x2="300" y2="34" stroke="var(--yir-rule)" />
-                      <path d={path} fill="none" stroke="#ff5e1f" strokeWidth="2" />
-                      <circle cx={px} cy={py} r="3.5" fill="#111" stroke="#ff5e1f" strokeWidth="2" />
-                    </svg>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--mk-accent)', minWidth: 42, textAlign: 'right' }}>
-                      {row.peakValue}
-                    </span>
-                  </div>
+          <div className="yir-card" style={{ marginTop: 18, display: 'grid', gap: 16 }}>
+            {mitigatedRows.map((row) => (
+              <div key={row.id}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13.5, gap: 12, flexWrap: 'wrap' }}>
+                  <span>
+                    <strong style={{ color: 'var(--mk-fg-strong)' }}>{row.name}</strong>{' '}
+                    <span className="mono" style={{ fontSize: 11, color: 'var(--www-text-3)' }}>· {row.cve}</span>
+                  </span>
+                  <span className="mono" style={{ color: 'var(--mk-accent)' }}>{row.label}</span>
                 </div>
-              );
-            })}
+                <div style={{ height: 10, borderRadius: 999, background: 'var(--mk-surface)', overflow: 'hidden' }}>
+                  <div
+                    className="yir-hbar-fill"
+                    style={{
+                      width: `${(row.count / maxFamilyCount) * 100}%`,
+                      background: 'linear-gradient(90deg, #ff5e1f, #ffa04d)',
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

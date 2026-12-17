@@ -16,7 +16,7 @@ export function ChapterArchitecture() {
   }, [query]);
 
   return (
-    <section id="architecture" className="yir-chapter-wrap">
+    <section id="vits" className="yir-chapter-wrap">
       <div className="yir-container">
         <div className="yir-chapter-header">
           <div className="yir-chapter-kicker">
@@ -29,7 +29,7 @@ export function ChapterArchitecture() {
 
         {/* Headline KPI Strip */}
         <div
-          id="service-concentration"
+          id="vit-summary"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -48,11 +48,10 @@ export function ChapterArchitecture() {
         </div>
 
         {/* VIT Remediation Breakdown */}
-        <div id="regional-map" className="yir-rule-top">
+        <div id="vit-categories" className="yir-rule-top">
           <SectionToolbar
-            title="VITs remediated by infrastructure &amp; app category"
-            anchorId="regional-map"
-            methodology="Closed Vulnerable Items (VITs) tracked in ServiceNow Vulnerability Response across OS, containers, network appliances, and endpoints."
+            title="VITs remediated by category"
+            methodology="Closed Vulnerable Items (VITs) tracked in ServiceNow Vulnerability Response across OS, containers, network, and endpoints."
             rightSlot={
               <div className="yir-seg">
                 {(['Bar chart', 'Table'] as const).map((mode) => {
@@ -80,7 +79,7 @@ export function ChapterArchitecture() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search VIT category or platform..."
+                placeholder="Filter VIT category..."
               />
             </div>
           </div>
@@ -100,11 +99,10 @@ export function ChapterArchitecture() {
                   </div>
                   <div style={{ height: 10, borderRadius: 999, background: 'var(--mk-surface)', overflow: 'hidden' }}>
                     <div
+                      className="yir-hbar-fill"
                       style={{
                         width: `${(item.sharePct / 34) * 100}%`,
-                        height: '100%',
                         background: 'linear-gradient(90deg, #ff5e1f, #ffa04d)',
-                        borderRadius: 999,
                       }}
                     />
                   </div>

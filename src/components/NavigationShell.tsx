@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Globe, Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
 import { companyStats } from '../data/companyStats';
 
@@ -15,44 +15,43 @@ export const TOC_SECTIONS: TocSection[] = [
     num: '01',
     title: 'Story Points',
     subs: [
-      { id: 'milestones', label: 'Key deliveries' },
+      { id: 'sprint-velocity', label: 'Monthly story points' },
       { id: 'velocity-leaders', label: 'Sprints, epics & squads' },
-      { id: 'deep-dives', label: 'Execution deep dives' },
+      { id: 'deep-dives', label: 'Operations & coverage' },
     ],
   },
   {
-    id: 'ai-automation',
+    id: 'changes',
     num: '02',
     title: 'Changes',
     subs: [
-      { id: 'agents-engineers', label: 'Prod vs. Non-Prod' },
-      { id: 'repo-readiness', label: 'Change hygiene & CAB' },
-      { id: 'ai-models', label: 'Top change tracks' },
+      { id: 'change-overview', label: 'Prod vs. Non-Prod' },
+      { id: 'change-tiers', label: 'Success rate by tier' },
+      { id: 'change-leaders', label: 'Top change tracks' },
     ],
   },
   {
-    id: 'architecture',
+    id: 'vits',
     num: '03',
     title: 'VITs & Vulns',
     subs: [
-      { id: 'service-concentration', label: 'VIT summary' },
-      { id: 'regional-map', label: 'Remediation by category' },
+      { id: 'vit-summary', label: 'VIT summary' },
+      { id: 'vit-categories', label: 'By category' },
     ],
   },
   {
     id: 'reliability',
     num: '04',
     title: 'Incidents',
-    subs: [{ id: 'incidents-map', label: 'Change impact & MTTR' }],
+    subs: [{ id: 'incidents-map', label: 'Root cause & MTTR' }],
   },
   {
     id: 'security',
     num: '05',
     title: 'Patching & CVEs',
     subs: [
-      { id: 'passkey-adoption', label: 'Compliance & MFA' },
-      { id: 'cve-yearly', label: 'VITs & CVEs closed' },
-      { id: 'cve-mitigations', label: 'Top remediated families' },
+      { id: 'cve-yearly', label: 'VITs closed by year' },
+      { id: 'cve-mitigations', label: 'Top CVE families' },
     ],
   },
 ];
@@ -68,6 +67,8 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
   const [tocVisible, setTocVisible] = useState(false);
   const [activeId, setActiveId] = useState<string>('delivery');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [railPos, setRailPos] = useState<{ top: number; height: number }>({ top: 0, height: 24 });
+  const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const allIds = TOC_SECTIONS.flatMap((c) => [c.id, ...c.subs.map((s) => s.id)]);
@@ -78,21 +79,25 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0);
       setTocVisible(scrollY > window.innerHeight * 0.72);
 
-      let current = TOC_SECTIONS[0].id;
-      for (const id of allIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.36) {
-            current = id;
+      // If at very bottom of page, activate last section
+      if (docHeight > 0 && scrollY >= docHeight - 80) {
+        setActiveId('cve-mitigations');
+      } else {
+        let current = TOC_SECTIONS[0].id;
+        for (const id of allIds) {
+          const el = document.getElementById(id);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= window.innerHeight * 0.35) {
+              current = id;
+            }
           }
         }
+        setActiveId(current);
       }
-      setActiveId(current);
 
       const pitchEl = document.getElementById('scene-pitch');
       const eclipseEl = document.getElementById('scene-eclipse');
-      const sunsetEl = document.getElementById('scene-sunset');
       const mid = window.innerHeight * 0.45;
 
       const inView = (el: HTMLElement | null) => {
@@ -105,8 +110,6 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
         document.body.setAttribute('data-scene', 'pitch');
       } else if (inView(eclipseEl)) {
         document.body.setAttribute('data-scene', 'eclipse');
-      } else if (inView(sunsetEl)) {
-        document.body.setAttribute('data-scene', 'sunset');
       } else {
         document.body.removeAttribute('data-scene');
       }
@@ -117,11 +120,18 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const activeChapterIdx = TOC_SECTIONS.findIndex(
-    (c) => c.id === activeId || c.subs.some((s) => s.id === activeId)
-  );
-  const railTopPct = activeChapterIdx >= 0 ? (activeChapterIdx / TOC_SECTIONS.length) * 100 : 0;
-  const railHeightPct = 100 / TOC_SECTIONS.length;
+  // Pixel-exact orange indicator aligned with the actual active link DOM element
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const activeEl = nav.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (activeEl) {
+      setRailPos({
+        top: activeEl.offsetTop,
+        height: activeEl.offsetHeight,
+      });
+    }
+  }, [activeId, tocVisible]);
 
   const ringRadius = 18;
   const ringCirc = 2 * Math.PI * ringRadius;
@@ -129,7 +139,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
 
   return (
     <>
-      {/* Mobile-Only Sticky Bar (Hidden on Desktop >= 1024px) */}
+      {/* Mobile-Only Sticky Bar */}
       <header className="yir-mobile-bar">
         <button
           type="button"
@@ -158,7 +168,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
         </button>
       </header>
 
-      {/* Desktop Left Sticky TOC (No top navbar) */}
+      {/* Desktop Left Sticky TOC */}
       <aside className={`yir-otp ${tocVisible ? 'is-visible' : ''}`} aria-label="Table of contents">
         <a href="#top" className="yir-otp__brand">
           <svg width="20" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true">
@@ -174,11 +184,11 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
         </a>
 
         <div className="yir-otp__label">CONTENTS</div>
-        <nav className="yir-otp__nav">
+        <nav ref={navRef} className="yir-otp__nav">
           <div className="yir-otp__rail">
             <div
               className="yir-otp__rail-fill"
-              style={{ top: `${railTopPct}%`, height: `${railHeightPct}%` }}
+              style={{ top: `${railPos.top}px`, height: `${railPos.height}px` }}
             />
           </div>
 
@@ -189,6 +199,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
               <div key={ch.id} style={{ marginBottom: 8 }}>
                 <a
                   href={`#${ch.id}`}
+                  data-toc-id={ch.id}
                   className={`yir-otp__chapter ${isChActive ? 'is-active' : ''}`}
                 >
                   <span className="yir-otp__num">{ch.num}</span>
@@ -198,6 +209,7 @@ export function NavigationShell({ mode, onToggleMode, onOpenAppendix }: Navigati
                   <a
                     key={sub.id}
                     href={`#${sub.id}`}
+                    data-toc-id={sub.id}
                     className={`yir-otp__sub ${activeId === sub.id ? 'is-active' : ''}`}
                   >
                     {sub.label}

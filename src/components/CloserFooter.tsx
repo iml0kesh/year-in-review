@@ -18,9 +18,9 @@ export function CloserFooter({
         {/* Asymmetric Closer */}
         <section className="yir-closer" id="appendix">
           <div className="yir-closer__left">
-            <h2 className="yir-closer__title">Same energy into 2027</h2>
+            <h2 className="yir-closer__title">Carrying the momentum into 2027</h2>
             <p style={{ margin: 0, maxWidth: 480, color: 'var(--www-text-2)', fontSize: 16, lineHeight: '24px' }}>
-              What a year it has been. Thank you to every squad across SecOps, Vulnerability Management, and our client partners for the ownership and resilience shown all year — let&apos;s bring the exact same energy into 2027.
+              Thank you to every squad across SecOps, Vulnerability Management, and our client partners for the ownership and resilience shown all year — ready to bring the same energy into 2027.
             </p>
             <button type="button" className="yir-cta-pill" onClick={onOpenAppendix}>
               <span>View 2026 Metrics Appendix</span>
@@ -98,10 +98,10 @@ export function CloserFooter({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', alignItems: 'center' }}>
             <span>{companyStats.company.copyright}</span>
             <a href="#delivery">Story Points</a>
-            <a href="#ai-automation">Changes</a>
-            <a href="#architecture">VITs &amp; Vulns</a>
+            <a href="#changes">Changes</a>
+            <a href="#vits">VITs &amp; Vulns</a>
             <a href="#reliability">Incidents</a>
-            <a href="#security">Patching &amp; CVEs</a>
+            <a href="#security">Patching</a>
           </div>
         </footer>
       </div>
